@@ -1,0 +1,186 @@
+:root {
+  font-family: Georgia, 'Times New Roman', serif;
+  color: #20201e;
+  background-color: #faf8f4;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button {
+  font: inherit;
+}
+
+.site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 4%;
+  border-bottom: 1px solid #d6d2cb;
+}
+
+.brand {
+  color: inherit;
+  font-size: 36px;
+  text-decoration: none;
+}
+
+.sign-in-button {
+  padding: 10px 22px;
+  color: #214c32;
+  background: transparent;
+  border: 1px solid #214c32;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.sign-in-button:hover {
+  background-color: #edf1eb;
+}
+
+:focus-visible {
+  outline: 2px solid #214c32;
+  outline-offset: 4px;
+}
+
+.hero {
+  padding: 48px 4% 36px;
+  text-align: center;
+}
+
+.hero h1 {
+  margin: 0 0 12px;
+  font-size: clamp(32px, 4vw, 56px);
+  font-weight: 400;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+}
+
+.hero p {
+  margin: 0;
+  font-size: clamp(18px, 2vw, 24px);
+  line-height: 1.5;
+}
+
+.clothing-section {
+  padding: 0 4% 56px;
+}
+
+.clothing-section h2 {
+  margin: 0 0 24px;
+  font-size: 32px;
+  font-weight: 400;
+}
+
+.clothing-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.clothing-card {
+  min-width: 0;
+}
+
+.clothing-image {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  background-color: #e9e4dc;
+}
+
+.clothing-card h3 {
+  margin: 12px 0 6px;
+  font-size: 21px;
+  font-weight: 400;
+}
+
+.clothing-details {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.clothing-price {
+  margin: 6px 0 0;
+  color: #214c32;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+@media (max-width: 1024px) {
+  .clothing-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .clothing-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px 16px;
+  }
+
+  .clothing-section h2 {
+    font-size: 28px;
+  }
+
+  .clothing-card h3 {
+    font-size: 18px;
+  }
+}
+
+@media (max-width: 480px) {
+  .clothing-details {
+    font-size: 14px;
+  }
+
+  .clothing-price {
+    font-size: 18px;
+  }
+}
+
+#root {
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+}
+
+main {
+  flex: 1;
+}
+
+.site-footer {
+  padding: 24px 4%;
+  border-top: 1px solid #d6d2cb;
+}
+
+.footer-brand {
+  color: inherit;
+  font-size: 28px;
+  text-decoration: none;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+}
+
+.brand-logo {
+  display: block;
+  height: 52px;
+  width: auto;
+  object-fit: contain;
+}
+
