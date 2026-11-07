@@ -113,6 +113,75 @@ const userDisplayStrings = {
 
         exploreOutfits: 'Explore Outfits',
     },
+    howItWorks: {
+        eyebrow: 'HOW IT WORKS',
+        title: 'Rent or List Clothes in Simple Steps',
+        introduction:
+            'Discover an outfit for your next occasion or share clothing from your wardrobe with local customers.',
+        navigationLabel: 'Rental guides',
+        rentTab: 'Rent an Outfit',
+        listTab: 'List Your Outfit',
+
+        rentTitle: 'Rent an Outfit',
+        rentDescription:
+            'Find something you love, arrange your dates and return it after your occasion.',
+        rentSteps: [
+            {
+                id: 'choose',
+                icon: 'search',
+                title: 'Explore & Choose',
+                description: 'Discover clothing and review its size, location and rental price.',
+            },
+            {
+                id: 'request',
+                icon: 'calendar',
+                title: 'Request Your Dates',
+                description: 'Choose your rental dates and wait for the owner to confirm availability.',
+            },
+            {
+                id: 'collect',
+                icon: 'bag',
+                title: 'Pay & Collect',
+                description: 'After acceptance, pay the owner directly and arrange collection.',
+            },
+            {
+                id: 'return',
+                icon: 'return',
+                title: 'Wear & Return',
+                description: 'Enjoy your outfit and return it on the agreed date.',
+            },
+        ],
+
+        listTitle: 'List Your Outfit',
+        listDescription:
+            'Give your clothing another moment by making it available to local customers.',
+        listSteps: [
+            {
+                id: 'create',
+                icon: 'bag',
+                title: 'Add Your Outfit',
+                description: 'Add clear photos, sizing, location and your daily rental price.',
+            },
+            {
+                id: 'confirm',
+                icon: 'calendar',
+                title: 'Review Requests',
+                description: 'Check the requested dates and accept when your outfit is available.',
+            },
+            {
+                id: 'handover',
+                icon: 'search',
+                title: 'Confirm & Hand Over',
+                description: 'Confirm receipt of payment and arrange collection with the customer.',
+            },
+            {
+                id: 'receive',
+                icon: 'return',
+                title: 'Receive & Repeat',
+                description: 'Check the returned outfit and prepare it for its next rental.',
+            },
+        ],
+    },
     signIn: {
         eyebrow: 'RENTANORA',
         headline: 'Rent, Wear and Share More',

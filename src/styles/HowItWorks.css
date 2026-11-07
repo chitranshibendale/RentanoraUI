@@ -1,0 +1,223 @@
+.how-page {
+    color: var(--color-text);
+    background-color: var(--color-page);
+}
+
+.how-hero {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: stretch;
+}
+
+.how-hero-copy {
+    align-self: center;
+    padding: 48px 8%;
+}
+
+.how-eyebrow {
+    margin: 0 0 16px;
+    font-family: system-ui, sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+}
+
+.how-hero h1 {
+    max-width: 620px;
+    margin: 0 0 24px;
+    font-size: clamp(36px, 4.2vw, 64px);
+    font-weight: 400;
+    line-height: 1.1;
+    letter-spacing: -0.035em;
+}
+
+.how-introduction {
+    max-width: 600px;
+    margin: 0;
+    color: #665444;
+    font-family: system-ui, sans-serif;
+    font-size: 18px;
+    line-height: 1.7;
+}
+
+.how-hero-image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-height: 340px;
+    max-height: 440px;
+    object-fit: cover;
+    border-top-left-radius: 180px;
+}
+
+.how-content {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 24px 5% 56px;
+}
+
+.how-guide-navigation {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 28px;
+}
+
+.how-guide-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    min-width: 240px;
+    padding: 16px 28px;
+    color: var(--color-text);
+    background-color: #fffaf4;
+    border: 1px solid #e4d5c4;
+    border-radius: 24px;
+    font-family: system-ui, sans-serif;
+    font-size: 17px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.how-guide-button svg {
+    width: 25px;
+    height: 25px;
+}
+
+.how-guide-button-primary {
+    color: #fffaf3;
+    background-color: var(--color-accent);
+    border-color: var(--color-accent);
+}
+
+.how-guide-button:hover {
+    box-shadow: 0 4px 14px rgb(69 48 31 / 10%);
+}
+
+.how-guide-button:focus-visible {
+    outline: 2px solid var(--color-text);
+    outline-offset: 4px;
+}
+
+.guide-panel {
+    padding: 32px;
+    background-color: #fffaf4;
+    border: 1px solid #f0e3d4;
+    border-radius: 32px;
+    scroll-margin-top: 24px;
+    text-align: center;
+}
+
+.guide-panel + .guide-panel {
+    margin-top: 28px;
+}
+
+.guide-panel h2 {
+    margin: 0 0 10px;
+    font-size: clamp(28px, 3vw, 40px);
+    font-weight: 400;
+}
+
+.guide-panel-description {
+    margin: 0 auto;
+    max-width: 800px;
+    font-family: system-ui, sans-serif;
+    font-size: 16px;
+    line-height: 1.7;
+}
+
+.guide-steps {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 36px;
+    margin: 28px 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.guide-step {
+    position: relative;
+    min-width: 0;
+}
+
+.guide-step:not(:last-child)::after {
+    position: absolute;
+    top: 40px;
+    right: -23px;
+    width: 12px;
+    height: 12px;
+    border-top: 1.5px solid currentColor;
+    border-right: 1.5px solid currentColor;
+    transform: rotate(45deg);
+    content: '';
+}
+
+.guide-icon {
+    display: grid;
+    place-items: center;
+    width: 80px;
+    height: 80px;
+    margin: 0 auto 16px;
+    color: #80502c;
+    background-color: #f7e8d6;
+    border-radius: 24px;
+}
+
+.guide-step h3 {
+    margin: 0 0 10px;
+    font-family: system-ui, sans-serif;
+    font-size: 18px;
+    line-height: 1.4;
+}
+
+.guide-step p {
+    max-width: 250px;
+    margin: 0 auto;
+    color: #665444;
+    font-family: system-ui, sans-serif;
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+@media (max-width: 900px) {
+    .how-hero {
+        grid-template-columns: 1fr;
+    }
+
+    .how-hero-copy {
+        padding: 36px 6%;
+    }
+
+    .how-hero-image {
+        height: 260px;
+        min-height: 0;
+        border-top-left-radius: 100px;
+    }
+
+    .guide-steps {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 32px;
+    }
+
+    .guide-step::after {
+        display: none;
+    }
+}
+
+@media (max-width: 480px) {
+    .how-guide-button {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .guide-panel {
+        padding: 28px 20px;
+        border-radius: 24px;
+    }
+
+    .guide-steps {
+        grid-template-columns: 1fr;
+    }
+}

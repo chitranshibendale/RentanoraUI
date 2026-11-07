@@ -25,9 +25,9 @@ export default function Header() {
                     {text.about}
                 </a>
 
-                <span className="header-link">
-          {text.howItWorks}
-        </span>
+                <a className="header-link" href={urls.howItWorks}>
+                    {text.howItWorks}
+                </a>
             </nav>
 
             <a className="sign-in-button" href={urls.signIn}>

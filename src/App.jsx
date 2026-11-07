@@ -7,6 +7,7 @@ import About from './pages/About.jsx';
 import clothes from './data/Clothes.js';
 import urls from './constants/urls.js';
 import SignIn from './pages/SignIn.jsx';
+import HowItWorks from './pages/HowItWorks.jsx';
 
 export default function App() {
     const [path, setPath] = useState(window.location.hash);
@@ -31,6 +32,8 @@ export default function App() {
             <main>
                 {path === urls.about ? (
                     <About />
+                ) : path === urls.howItWorks ? (
+                    <HowItWorks />
                 ) : path === urls.signIn ? (
                     <SignIn />
                 ) : (
