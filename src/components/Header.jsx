@@ -1,10 +1,14 @@
-import userDisplayStrings from "../constants/userDisplayStrings.jsx";
 import logo from '../assets/rentanoraLogo.png';
+import userDisplayStrings from '../constants/userDisplayStrings.jsx';
+import urls from '../constants/urls.js';
+import '../styles/Header.css';
 
 export default function Header() {
+    const text = userDisplayStrings.header;
+
     return (
         <header className="site-header">
-            <a className="brand" href="/">
+            <a className="brand" href={urls.home}>
                 <img
                     className="brand-logo"
                     src={logo}
@@ -12,9 +16,23 @@ export default function Header() {
                 />
             </a>
 
-            <button className="sign-in-button" type="button">
-                {userDisplayStrings.header.signIn}
-            </button>
+            <nav className="header-navigation" aria-label={text.navigationLabel}>
+                <a className="header-link" href={urls.home}>
+                    {text.home}
+                </a>
+
+                <a className="header-link" href={urls.about}>
+                    {text.about}
+                </a>
+
+                <span className="header-link">
+          {text.howItWorks}
+        </span>
+            </nav>
+
+            <a className="sign-in-button" href={urls.signIn}>
+                {text.signIn}
+            </a>
         </header>
-    )
+    );
 }

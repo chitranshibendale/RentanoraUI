@@ -1,7 +1,12 @@
 :root {
   font-family: Georgia, 'Times New Roman', serif;
   color: #20201e;
-  background-color: #faf8f4;
+  background-color: var(--color-page);
+  --color-page: #faf7f2;
+  --color-text: #45301f;
+  --color-accent: #854719;
+  --color-border: #e3d5c4;
+  --color-header-footer: #f5ebde;
 }
 
 * {
@@ -10,6 +15,7 @@
 
 body {
   margin: 0;
+  background-color: var(--color-page);
 }
 
 button,
@@ -46,6 +52,10 @@ button {
 
 .sign-in-button:hover {
   background-color: #edf1eb;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
 }
 
 :focus-visible {

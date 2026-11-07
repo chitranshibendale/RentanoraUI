@@ -1,0 +1,139 @@
+.site-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 14px 4%;
+    color: var(--color-text);
+    background-color: var(--color-header-footer);
+    border-bottom: 1px solid var(--color-border);
+}
+
+.brand {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+}
+
+.brand-logo {
+    display: block;
+    width: auto;
+    height: 52px;
+    max-width: 220px;
+    object-fit: contain;
+}
+
+.header-navigation {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px 28px;
+}
+
+.header-link {
+    display: inline-block;
+    padding: 8px 0;
+    color: inherit;
+    background: transparent;
+    border: 0;
+    font-family: system-ui, sans-serif;
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 1.5;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+a.header-link:hover {
+    color: var(--color-accent);
+    text-decoration: underline;
+    text-underline-offset: 7px;
+}
+
+.header-upcoming {
+    position: relative;
+}
+
+.header-inactive {
+    cursor: default;
+}
+
+.header-tooltip {
+    position: absolute;
+    z-index: 10;
+    top: calc(100% + 6px);
+    left: 50%;
+    padding: 8px 12px;
+    color: #fffaf3;
+    background-color: var(--color-text);
+    border-radius: 6px;
+    font-family: system-ui, sans-serif;
+    font-size: 12px;
+    white-space: nowrap;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateX(-50%);
+    pointer-events: none;
+}
+
+.header-upcoming:hover .header-tooltip,
+.header-upcoming:focus-within .header-tooltip {
+    opacity: 1;
+    visibility: visible;
+}
+
+.sign-in-button {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    padding: 11px 24px;
+    color: #fffaf3;
+    background-color: var(--color-accent);
+    border: 1px solid var(--color-accent);
+    border-radius: 12px;
+    font-family: system-ui, sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.sign-in-button:hover {
+    background-color: #663914;
+    border-color: #663914;
+}
+
+@media (max-width: 1000px) {
+    .site-header {
+        flex-wrap: wrap;
+        gap: 14px;
+    }
+
+    .header-navigation {
+        order: 3;
+        width: 100%;
+        gap: 8px 22px;
+    }
+}
+
+@media (max-width: 480px) {
+    .brand-logo {
+        height: 42px;
+        max-width: 175px;
+    }
+
+    .sign-in-button {
+        padding: 10px 16px;
+        font-size: 14px;
+    }
+
+    .header-navigation {
+        gap: 6px 16px;
+    }
+
+    .header-link {
+        font-size: 13px;
+    }
+}

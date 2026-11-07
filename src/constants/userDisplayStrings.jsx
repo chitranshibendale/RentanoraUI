@@ -3,7 +3,14 @@ const userDisplayStrings = {
         name: 'rentanora',
     },
     header: {
-        signIn: 'Sign in',
+        home: 'Home',
+        about: 'About Us',
+        howItWorks: 'How It Works',
+        browse: 'Browse',
+        listItem: 'List an Item',
+        signIn: 'Sign In',
+        navigationLabel: 'Main navigation',
+        featureInProgress: 'Feature in progress',
     },
     home: {
         title: 'Your next outfit. Yours to rent.',
@@ -11,13 +18,121 @@ const userDisplayStrings = {
         exploreClothes: 'Explore clothes',
     },
     footer: {
-        help: 'Help',
-        terms: 'Terms',
-        privacy: 'Privacy',
+        aboutTitle: 'About Us',
+        aboutDescription:
+            'Rentanora is a rental marketplace for stylish, high-quality outfits for every occasion. Rent, list, and give fashion a longer, more sustainable life.',
+        supportTitle: 'Support',
+        help: 'Help & FAQs',
+        contact: 'Contact Us',
+        newsletterTitle: 'Stay in the Loop',
+        newsletterDescription:
+            'Get the latest outfits, deals and rental offers straight to your inbox.',
+        emailLabel: 'Email address',
+        emailPlaceholder: 'Enter your email',
+        subscribe: 'Subscribe',
+        newsletterUnavailable: 'Email subscriptions are coming soon.',
+        followTitle: 'Follow Us',
+        instagram: 'Instagram',
+        youtube: 'YouTube',
+        pinterest: 'Pinterest',
+        linkedin: 'LinkedIn',
+        privacy: 'Privacy Policy',
+        terms: 'Terms & Conditions',
+        rentalPolicy: 'Rental Policy',
+        sellerPolicy: 'Seller Policy',
+        copyright: year => `© ${year} Rentanora. All rights reserved.`,
     },
     clothing: {
         size: 'Size',
         perDay: '/ day',
+    },
+    about: {
+        eyebrow: 'ABOUT US',
+        title: 'The Story Behind Rentanora',
+        introduction:
+            'A clothing rental marketplace being built to make dressing for special moments more accessible, affordable and thoughtful.',
+
+        founderEyebrow: 'MEET THE FOUNDER',
+        founderName: 'Chitranshi Bendale',
+        founderRole: 'Founder, Rentanora',
+        founderImageAlt: 'Chitranshi Bendale, founder of Rentanora',
+        founderParagraphs: [
+            'Hi, I’m Chitranshi, the founder of Rentanora. I’m building a simpler way for people to discover clothes to rent and for clothing owners to connect with local customers.',
+            'We’re starting small, listening to our first users and improving the experience one step at a time.',
+        ],
+
+        highlights: [
+            {
+                id: 'problem',
+                title: 'The Problem',
+                description:
+                    'Special-occasion outfits can be expensive and may spend more time in the wardrobe than being worn.',
+            },
+            {
+                id: 'solution',
+                title: 'Our Solution',
+                description:
+                    'Bring customers and clothing owners together through a simple local rental experience.',
+            },
+            {
+                id: 'purpose',
+                title: 'Our Purpose',
+                description:
+                    'Help people enjoy more outfit choices while giving existing clothes more opportunities to be worn.',
+            },
+            {
+                id: 'vision',
+                title: 'Our Vision',
+                description:
+                    'Build a dependable clothing rental community that grows through clear information and helpful service.',
+            },
+        ],
+
+        stepsTitle: 'How Rentanora Works',
+        steps: [
+            {
+                id: 'list',
+                title: 'List',
+                description: 'Owners share their outfits and rental details.',
+            },
+            {
+                id: 'rent',
+                title: 'Rent',
+                description: 'Customers discover an outfit and request their dates.',
+            },
+            {
+                id: 'repeat',
+                title: 'Repeat',
+                description: 'Wear, return and discover something for the next occasion.',
+            },
+        ],
+
+        scopeTitle: 'Starting Local. Growing Thoughtfully.',
+        scopeDescription:
+            'Our initial focus is Bhopal, with clothing for women, men and children. We’re developing the rental experience step by step before expanding to more cities.',
+
+        exploreOutfits: 'Explore Outfits',
+    },
+    signIn: {
+        eyebrow: 'RENTANORA',
+        headline: 'Rent, Wear and Share More',
+        description:
+            'Discover clothing for your special moments and give your wardrobe another story.',
+        title: 'Welcome Back to Rentanora',
+        subtitle: 'Sign in to rent and manage your outfits.',
+        emailLabel: 'Email Address',
+        emailPlaceholder: 'Enter your email',
+        passwordLabel: 'Password',
+        passwordPlaceholder: 'Enter your password',
+        showPassword: 'Show password',
+        hidePassword: 'Hide password',
+        submit: 'Sign In',
+        forgotPassword: 'Forgot Password?',
+        continueWith: 'or continue with',
+        google: 'Google',
+        apple: 'Apple',
+        noAccount: 'Don’t have an account?',
+        signUp: 'Sign Up',
     },
 };
 

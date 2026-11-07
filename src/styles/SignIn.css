@@ -1,0 +1,252 @@
+.signin-page {
+    --signin-text: #45301f;
+    --signin-accent: #80502c;
+    --signin-border: #cdbca9;
+
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 64px;
+    min-height: 80svh;
+    padding: 64px 8%;
+    overflow: hidden;
+    color: var(--signin-text);
+    background: var(--color-page);
+}
+
+.signin-introduction {
+    max-width: 500px;
+}
+
+.signin-eyebrow {
+    margin: 0 0 20px;
+    font-family: system-ui, sans-serif;
+    font-size: 14px;
+    letter-spacing: 0.2em;
+}
+
+.signin-introduction h1 {
+    margin: 0 0 24px;
+    font-size: clamp(40px, 4.5vw, 68px);
+    font-weight: 400;
+    line-height: 1.08;
+    letter-spacing: -0.035em;
+}
+
+.signin-description {
+    margin: 0;
+    font-family: system-ui, sans-serif;
+    font-size: 19px;
+    line-height: 1.7;
+}
+
+.signin-image {
+    display: block;
+    width: 100%;
+    height: 380px;
+    margin-top: 32px;
+    object-fit: cover;
+    border-radius: 24px;
+}
+
+@media (max-width: 900px) {
+    .signin-image {
+        height: 240px;
+    }
+}
+
+.signin-card {
+    width: 100%;
+    max-width: 560px;
+    justify-self: center;
+    padding: 36px;
+    border: 1px solid #fffaf2;
+    border-radius: 28px;
+    background: rgb(255 251 246 / 85%);
+    box-shadow: 0 16px 48px rgb(91 57 24 / 6%);
+}
+
+.signin-heading {
+    text-align: center;
+}
+
+.signin-heading h2 {
+    margin: 0 0 14px;
+    font-size: clamp(30px, 3vw, 42px);
+    font-weight: 400;
+    line-height: 1.15;
+}
+
+.signin-heading p {
+    margin: 0;
+    font-family: system-ui, sans-serif;
+    line-height: 1.6;
+}
+
+.signin-form {
+    display: grid;
+    gap: 20px;
+    margin-top: 32px;
+    font-family: system-ui, sans-serif;
+}
+
+.signin-field {
+    display: grid;
+    gap: 8px;
+}
+
+.signin-field label {
+    font-weight: 500;
+}
+
+.signin-field input {
+    width: 100%;
+    min-width: 0;
+    padding: 15px 16px;
+    border: 1px solid var(--signin-border);
+    border-radius: 12px;
+    color: var(--signin-text);
+    background: transparent;
+    font: inherit;
+}
+
+.signin-field input::placeholder {
+    color: #786c60;
+}
+
+.signin-password {
+    display: flex;
+    align-items: center;
+    border: 1px solid var(--signin-border);
+    border-radius: 12px;
+}
+
+.signin-password input {
+    flex: 1;
+    border: 0;
+}
+
+.signin-password-toggle {
+    flex-shrink: 0;
+    max-width: 100px;
+    padding: 10px;
+    border: 0;
+    border-radius: 8px;
+    color: var(--signin-accent);
+    background: transparent;
+    font: inherit;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.signin-forgot {
+    justify-self: end;
+    padding: 0;
+    border: 0;
+    color: var(--signin-accent);
+    background: transparent;
+    font: inherit;
+}
+
+.signin-submit {
+    width: 100%;
+    padding: 16px;
+    border: 0;
+    border-radius: 999px;
+    color: #fffaf2;
+    background: var(--signin-accent);
+    font: inherit;
+    font-size: 18px;
+}
+
+.signin-divider {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin: 8px 0;
+    font-size: 14px;
+}
+
+.signin-divider::before,
+.signin-divider::after {
+    flex: 1;
+    height: 1px;
+    background: var(--signin-border);
+    content: '';
+}
+
+.signin-social {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+.signin-social button {
+    padding: 14px;
+    border: 1px solid var(--signin-border);
+    border-radius: 12px;
+    color: var(--signin-text);
+    background: transparent;
+    font: inherit;
+}
+
+.signin-register {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: baseline;
+    gap: 10px;
+    margin: 8px 0 0;
+    text-align: center;
+}
+
+.signin-register button {
+    padding: 0;
+    border: 0;
+    color: var(--signin-accent);
+    background: transparent;
+    font: inherit;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+.signin-form button:disabled {
+    cursor: not-allowed;
+    opacity: 0.65;
+}
+
+.signin-page :focus-visible {
+    outline: 2px solid var(--signin-accent);
+    outline-offset: 3px;
+}
+
+@media (max-width: 900px) {
+    .signin-page {
+        grid-template-columns: 1fr;
+        gap: 32px;
+        padding: 40px 6%;
+    }
+
+    .signin-introduction {
+        max-width: 560px;
+        margin: 0 auto;
+        text-align: center;
+    }
+
+    .signin-decoration {
+        display: none;
+    }
+}
+
+@media (max-width: 480px) {
+    .signin-card {
+        padding: 28px 20px;
+        border-radius: 20px;
+    }
+
+    .signin-description {
+        font-size: 17px;
+    }
+}
