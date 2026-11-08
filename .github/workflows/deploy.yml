@@ -38,6 +38,11 @@ jobs:
       - name: Build production frontend
         run: npm run build
 
+      - name: Debug Github OIDC claims
+        uses: github/actions-oidc-debugger@main
+        with:
+            audience: sts.amazonaws.com
+
       - name: Configure AWS credentials
         uses: aws-actions/configure-aws-credentials@v4
         with:
