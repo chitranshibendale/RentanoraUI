@@ -222,6 +222,24 @@
     outline-offset: 3px;
 }
 
+.signin-feedback {
+    margin: 0;
+    padding: 12px 14px;
+    border-radius: 8px;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.signin-feedback-error {
+    color: #842d25;
+    background-color: #fae9e5;
+}
+
+.signin-feedback-success {
+    color: #315336;
+    background-color: #eaf2e7;
+}
+
 @media (max-width: 900px) {
     .signin-page {
         grid-template-columns: 1fr;

@@ -2,10 +2,46 @@ import { useState } from 'react';
 import userDisplayStrings from '../constants/userDisplayStrings.jsx';
 import '../styles/SignIn.css';
 import signInImage from '../assets/signin-background.png';
+import { useAuth } from '../context/AuthContext.jsx';
+import urls from '../constants/urls.js';
 
 export default function SignIn() {
     const text = userDisplayStrings.signIn;
     const [showPassword, setShowPassword] = useState(false);
+    const [isSubmitting, setIsSubmitting] = useState(false);
+    const [feedback, setFeedback] = useState(null);
+    const { login } = useAuth();
+
+    async function handleSubmit(event) {
+        event.preventDefault();
+
+        if (isSubmitting) return;
+
+        const form = event.currentTarget;
+        const formData = new FormData(form);
+
+        const email = String(formData.get('email') ?? '').trim();
+        const password = String(formData.get('password') ?? '');
+
+        setIsSubmitting(true);
+        setFeedback(null);
+
+        try {
+            await login(email, password);
+            form.reset();
+            window.location.hash = urls.home;
+        } catch {
+            setFeedback('error');
+        } finally {
+            const passwordInput = form.elements.namedItem('password');
+
+            if (passwordInput instanceof HTMLInputElement) {
+                passwordInput.value = '';
+            }
+
+            setIsSubmitting(false);
+        }
+    }
 
     return (
         <section className="signin-page">
@@ -30,7 +66,8 @@ export default function SignIn() {
 
                 <form
                     className="signin-form"
-                    onSubmit={event => event.preventDefault()}
+                    onSubmit={handleSubmit}
+                    aria-busy={isSubmitting}
                 >
                     <div className="signin-field">
                         <label htmlFor="signin-email">{text.emailLabel}</label>
@@ -77,8 +114,21 @@ export default function SignIn() {
                         {text.forgotPassword}
                     </button>
 
-                    <button className="signin-submit" type="submit" disabled>
-                        {text.submit}
+                    {feedback && (
+                        <p
+                            className={`signin-feedback signin-feedback-${feedback}`}
+                            role={feedback === 'error' ? 'alert' : 'status'}
+                        >
+                            {text[feedback]}
+                        </p>
+                    )}
+
+                    <button
+                        className="signin-submit"
+                        type="submit"
+                        disabled={isSubmitting}
+                    >
+                        {isSubmitting ? text.submitting : text.submit}
                     </button>
 
                     <div className="signin-divider">
