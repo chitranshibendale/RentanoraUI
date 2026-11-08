@@ -19,6 +19,7 @@ export default function SignIn() {
             window.location.replace(urls.home);
         }
     }, [user, isLoading]);
+
     async function handleSubmit(event) {
         event.preventDefault();
 
