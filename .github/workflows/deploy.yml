@@ -1,4 +1,3 @@
-
 name: Deploy RentanoraUI to AWS
 
 on:
@@ -7,7 +6,6 @@ on:
       - main
 
 permissions:
-  id-token: write
   contents: read
 
 concurrency:
@@ -15,13 +13,15 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  deploy:
-    name: Build and Deploy
+  build:
+    name: Build frontend
     runs-on: ubuntu-latest
 
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          persist-credentials: false
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
@@ -38,10 +38,68 @@ jobs:
       - name: Build production frontend
         run: npm run build
 
-      - name: Debug Github OIDC claims
-        uses: github/actions-oidc-debugger@main
+      - name: Upload production frontend
+        uses: actions/upload-artifact@v4
         with:
-            audience: sts.amazonaws.com
+          name: rentanora-ui-dist
+          path: dist/
+          if-no-files-found: error
+          retention-days: 1
+
+  deploy:
+    name: Deploy frontend
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+
+    steps:
+      - name: Download production frontend
+        uses: actions/download-artifact@v4
+        with:
+          name: rentanora-ui-dist
+          path: dist/
+
+      - name: Validate deployment configuration
+        shell: bash
+        env:
+          AWS_ROLE_ARN: ${{ vars.AWS_ROLE_ARN }}
+          AWS_REGION: ${{ vars.AWS_REGION }}
+          S3_BUCKET_NAME: ${{ vars.S3_BUCKET_NAME }}
+          CLOUDFRONT_DISTRIBUTION_ID: ${{ vars.CLOUDFRONT_DISTRIBUTION_ID }}
+        run: |
+          : "${AWS_ROLE_ARN:?Set the AWS_ROLE_ARN repository variable}"
+          : "${AWS_REGION:?Set the AWS_REGION repository variable}"
+          : "${S3_BUCKET_NAME:?Set the S3_BUCKET_NAME repository variable}"
+          : "${CLOUDFRONT_DISTRIBUTION_ID:?Set the CLOUDFRONT_DISTRIBUTION_ID repository variable}"
+          test -s dist/index.html
+
+      - name: Debug GitHub OIDC claims
+        shell: bash
+        run: |
+          response=$(curl --fail --silent --show-error \
+            --connect-timeout 10 --max-time 30 \
+            -H "Authorization: bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" \
+            "${ACTIONS_ID_TOKEN_REQUEST_URL}&audience=sts.amazonaws.com")
+          token=$(printf '%s' "$response" | jq -er '.value | select(type == "string" and length > 0)')
+          printf '::add-mask::%s\n' "$token"
+
+          OIDC_TOKEN="$token" python3 - <<'PY'
+          import base64
+          import json
+          import os
+
+          # Decode selected claims for diagnostics; AWS STS verifies the signature.
+          parts = os.environ["OIDC_TOKEN"].split(".")
+          if len(parts) != 3 or not all(parts):
+              raise ValueError("Invalid OIDC token format")
+          payload = parts[1]
+          payload += "=" * (-len(payload) % 4)
+          claims = json.loads(base64.b64decode(payload, altchars=b"-_", validate=True))
+          keys = ("sub", "aud", "repository", "ref", "workflow_ref", "job_workflow_ref")
+          print(json.dumps({key: claims.get(key) for key in keys}, indent=2))
+          PY
 
       - name: Configure AWS credentials
         uses: aws-actions/configure-aws-credentials@v4
@@ -50,11 +108,15 @@ jobs:
           aws-region: ${{ vars.AWS_REGION }}
 
       - name: Deploy to S3
+        env:
+          S3_BUCKET_NAME: ${{ vars.S3_BUCKET_NAME }}
         run: |
-          aws s3 sync dist/ s3://${{ vars.S3_BUCKET_NAME }}/ --delete
+          aws s3 sync dist/ "s3://${S3_BUCKET_NAME}/" --delete
 
       - name: Invalidate CloudFront cache
+        env:
+          CLOUDFRONT_DISTRIBUTION_ID: ${{ vars.CLOUDFRONT_DISTRIBUTION_ID }}
         run: |
           aws cloudfront create-invalidation \
-            --distribution-id ${{ vars.CLOUDFRONT_DISTRIBUTION_ID }} \
+            --distribution-id "$CLOUDFRONT_DISTRIBUTION_ID" \
             --paths "/*"
