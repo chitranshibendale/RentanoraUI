@@ -11,6 +11,11 @@ const userDisplayStrings = {
         signIn: 'Sign In',
         navigationLabel: 'Main navigation',
         featureInProgress: 'Feature in progress',
+        signedIn: 'Signed in',
+        checkingSession: 'Checking session…',
+        signOut: 'Sign Out',
+        signingOut: 'Signing out…',
+        signOutError: 'Could not sign out. Please try again.',
     },
     home: {
         title: 'Your next outfit. Yours to rent.',
@@ -42,8 +47,12 @@ const userDisplayStrings = {
         sellerPolicy: 'Seller Policy',
         copyright: year => `© ${year} Rentanora. All rights reserved.`,
     },
+    backendStatus: {
+        checking: 'Checking backend connection…',
+        connected: 'Backend connected successfully.',
+        unavailable: 'Backend unavailable. Check that Spring Boot is running.',
+    },
     clothing: {
-        size: 'Size',
         perDay: '/ day',
     },
     about: {
@@ -183,6 +192,9 @@ const userDisplayStrings = {
         ],
     },
     signIn: {
+        submitting: 'Signing in…',
+        success: 'You are signed in.',
+        error: 'Unable to sign in. Check your email and password, then try again.',
         eyebrow: 'RENTANORA',
         headline: 'Rent, Wear and Share More',
         description:

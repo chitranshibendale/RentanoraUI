@@ -15,8 +15,6 @@ export default function ClothingCard({ clothing }) {
 
             <p className="clothing-details">
                 {userDisplayStrings.clothing.size} {clothing.size}
-                {' · '}
-                {clothing.city}
             </p>
 
             <p className="clothing-price">
