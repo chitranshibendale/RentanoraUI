@@ -1,0 +1,43 @@
+import urls from './urls.js';
+
+export const SITE_URL = 'https://rentanora.com/';
+
+export const SEO_ROBOTS = {
+    INDEX: 'index, follow',
+    NO_INDEX: 'noindex, follow',
+};
+
+export const PAGE_SEO = {
+    [urls.home]: {
+        title: 'Rentanora | Rent Anything. Own Less. Live More.',
+        description:
+            'Rent furniture, TVs, sofas, mirrors, electronics, appliances, clothing, tools and more on Rentanora. Find what you need or list your own items for others to rent.',
+        indexable: true,
+    },
+
+    [urls.about]: {
+        title: 'About Rentanora | Our Story and Vision',
+        description:
+            'Discover the story behind Rentanora and our vision for making renting and sharing everyday items easier.',
+        indexable: true,
+    },
+
+    [urls.howItWorks]: {
+        title: 'How Rentanora Works | Rent or List Your Items',
+        description:
+            'Learn how to rent items or list your own on Rentanora. Explore the steps for getting started as a renter or an owner.',
+        indexable: true,
+    },
+
+    [urls.signIn]: {
+        title: 'Sign In | Rentanora',
+        description: 'Sign in to your Rentanora account to get started.',
+        indexable: false,
+    },
+};
+
+export const NOT_FOUND_SEO = {
+    title: 'Page Not Found | Rentanora',
+    description: 'The requested Rentanora page could not be found.',
+    indexable: false,
+};

@@ -4,6 +4,7 @@ import Header from './components/Header.jsx';
 import Hero from './components/Hero.jsx';
 import ClothingGrid from './components/ClothingGrid.jsx';
 import Footer from './components/Footer.jsx';
+import Seo from './components/Seo.jsx';
 
 import About from './pages/About.jsx';
 import SignIn from './pages/SignIn.jsx';
@@ -15,6 +16,7 @@ import urls from './constants/urls.js';
 export default function App() {
     return (
         <>
+            <Seo />
             <Header />
 
             <main>
