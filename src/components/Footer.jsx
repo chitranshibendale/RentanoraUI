@@ -2,6 +2,7 @@ import logo from '../assets/rentanoraLogo.png';
 import userDisplayStrings from '../constants/userDisplayStrings.jsx';
 import '../styles/Footer.css';
 import urls from '../constants/urls.js';
+import { Link } from 'react-router-dom';
 
 function FooterLink({ href, children, ...props }) {
     return href ? (
@@ -39,16 +40,16 @@ export default function Footer({ links = {} }) {
         <footer className="site-footer">
             <div className="footer-content">
                 <section className="footer-about">
-                    <a className="footer-logo-link" href={urls.home}>
+                    <Link className="footer-logo-link" to={urls.home}>
                         <img
                             className="footer-logo"
                             src={logo}
                             alt={userDisplayStrings.brand.name}
                         />
-                    </a>
+                    </Link>
 
                     <h2 className="footer-heading">
-                        <a href={urls.about}>{text.aboutTitle}</a>
+                        <Link to={urls.about}>{text.aboutTitle}</Link>
                     </h2>
                     <p>{text.aboutDescription}</p>
                 </section>

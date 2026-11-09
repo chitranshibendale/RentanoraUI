@@ -5,8 +5,10 @@ import '../styles/SignIn.css';
 import signInImage from '../assets/signin-background.png';
 import { useAuth } from '../context/AuthContext.jsx';
 import urls from '../constants/urls.js';
+import { useNavigate } from 'react-router-dom';
 
 export default function SignIn() {
+    const navigate = useNavigate();
     const text = userDisplayStrings.signIn;
     const [showPassword, setShowPassword] = useState(false);
     const [isSubmitting, setIsSubmitting] = useState(false);
@@ -16,9 +18,9 @@ export default function SignIn() {
 
     useEffect(() => {
         if (!isLoading && user) {
-            window.location.replace(urls.home);
+            navigate(urls.home, { replace: true });
         }
-    }, [user, isLoading]);
+    }, [user, isLoading, navigate]);
 
     async function handleSubmit(event) {
         event.preventDefault();
@@ -37,7 +39,6 @@ export default function SignIn() {
         try {
             await login(email, password);
             form.reset();
-            window.location.hash = urls.home;
         } catch {
             setFeedback('error');
         } finally {

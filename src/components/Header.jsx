@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
 
 import logo from '../assets/rentanoraLogo.png';
 import userDisplayStrings from '../constants/userDisplayStrings.jsx';
@@ -7,8 +8,10 @@ import '../styles/Header.css';
 import { useAuth } from '../context/AuthContext.jsx';
 
 export default function Header() {
+    const navigate = useNavigate();
     const text = userDisplayStrings.header;
     const { user, isLoading, logout } = useAuth();
+
     const [isSigningOut, setIsSigningOut] = useState(false);
     const [logoutError, setLogoutError] = useState(false);
 
@@ -20,7 +23,7 @@ export default function Header() {
 
         try {
             await logout();
-            window.location.hash = urls.home;
+            navigate(urls.home, { replace: true });
         } catch {
             setLogoutError(true);
         } finally {
@@ -30,26 +33,29 @@ export default function Header() {
 
     return (
         <header className="site-header">
-            <a className="brand" href={urls.home}>
+            <Link className="brand" to={urls.home}>
                 <img
                     className="brand-logo"
                     src={logo}
                     alt={userDisplayStrings.brand.name}
                 />
-            </a>
+            </Link>
 
-            <nav className="header-navigation" aria-label={text.navigationLabel}>
-                <a className="header-link" href={urls.home}>
+            <nav
+                className="header-navigation"
+                aria-label={text.navigationLabel}
+            >
+                <Link className="header-link" to={urls.home}>
                     {text.home}
-                </a>
+                </Link>
 
-                <a className="header-link" href={urls.about}>
+                <Link className="header-link" to={urls.about}>
                     {text.about}
-                </a>
+                </Link>
 
-                <a className="header-link" href={urls.howItWorks}>
+                <Link className="header-link" to={urls.howItWorks}>
                     {text.howItWorks}
-                </a>
+                </Link>
             </nav>
 
             <div className="header-auth">
@@ -67,9 +73,9 @@ export default function Header() {
                         {isSigningOut ? text.signingOut : text.signOut}
                     </button>
                 ) : (
-                    <a className="sign-in-button" href={urls.signIn}>
+                    <Link className="sign-in-button" to={urls.signIn}>
                         {text.signIn}
-                    </a>
+                    </Link>
                 )}
 
                 {logoutError && (

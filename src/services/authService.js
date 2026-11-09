@@ -1,31 +1,49 @@
+import {
+    AUTH_API_PATHS,
+    HTTP_HEADERS,
+    HTTP_METHODS,
+    JSON_CONTENT_TYPE,
+} from '../constants/apiConstants.js';
+
 import { apiRequest } from './api.js';
 
+import {
+    clearAccessToken,
+    getAccessToken,
+    setAccessToken,
+} from './tokenStore.js';
+
 export async function signIn(email, password) {
-    const csrf = await apiRequest('/auth/csrf');
+    clearAccessToken();
 
-    await apiRequest('/auth/login', {
-        method: 'POST',
-        headers: {
-            'Content-Type': 'application/json',
-            [csrf.headerName]: csrf.token,
-        },
-        body: JSON.stringify({ email, password }),
-    });
+    try {
+        const result = await apiRequest(AUTH_API_PATHS.LOGIN, {
+            method: HTTP_METHODS.POST,
+            headers: {
+                [HTTP_HEADERS.CONTENT_TYPE]: JSON_CONTENT_TYPE,
+            },
+            body: JSON.stringify({ email, password }),
+        });
 
-    return getCurrentUser();
+        setAccessToken(result?.accessToken, result?.expiresIn);
+
+        return await getCurrentUser();
+    } catch (error) {
+        clearAccessToken();
+        throw error;
+    }
 }
 
 export async function signOut() {
-    const csrf = await apiRequest('/auth/csrf');
-
-    await apiRequest('/auth/logout', {
-        method: 'POST',
-        headers: {
-            [csrf.headerName]: csrf.token,
-        },
-    });
+    clearAccessToken();
 }
 
-export function getCurrentUser() {
-    return apiRequest('/auth/me');
+export async function getCurrentUser() {
+    if (getAccessToken() === null) {
+        return null;
+    }
+
+    return apiRequest(AUTH_API_PATHS.CURRENT_USER, {
+        method: HTTP_METHODS.GET,
+    });
 }

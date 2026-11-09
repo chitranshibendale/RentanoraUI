@@ -3,6 +3,7 @@ import founderImage from '../assets/chitranshi.jpeg';
 import userDisplayStrings from '../constants/userDisplayStrings.jsx';
 import urls from '../constants/urls.js';
 import '../styles/About.css';
+import { Link } from 'react-router-dom';
 
 function StoryCard({ title, description }) {
     return (
@@ -87,10 +88,10 @@ export default function About() {
                 </section>
 
                 <div className="about-actions">
-                    <a className="about-explore-link" href={urls.home}>
+                    <Link className="about-explore-link" to={urls.home}>
                         {text.exploreOutfits}
                         <span aria-hidden="true">→</span>
-                    </a>
+                    </Link>
                 </div>
             </div>
         </article>

@@ -1,18 +1,57 @@
+import {
+    API_BASE_PATH,
+    API_CREDENTIALS_MODE,
+    API_ERROR_PREFIX,
+    BEARER_TOKEN_PREFIX,
+    HTTP_HEADERS,
+    HTTP_STATUS,
+    JSON_CONTENT_TYPE,
+} from '../constants/apiConstants.js';
+
+import {
+    clearAccessToken,
+    getAccessToken,
+} from './tokenStore.js';
+
 export async function apiRequest(path, options = {}) {
-    const response = await fetch(`/api${path}`, {
+    const token = getAccessToken();
+    const headers = new Headers(options.headers);
+
+    if (!headers.has(HTTP_HEADERS.ACCEPT)) {
+        headers.set(HTTP_HEADERS.ACCEPT, JSON_CONTENT_TYPE);
+    }
+
+    if (token !== null) {
+        headers.set(
+            HTTP_HEADERS.AUTHORIZATION,
+            `${BEARER_TOKEN_PREFIX}${token}`
+        );
+    }
+
+    const response = await fetch(`${API_BASE_PATH}${path}`, {
         ...options,
-        credentials: 'include',
-        headers: {
-            Accept: 'application/json',
-            ...options.headers,
-        },
+        credentials: API_CREDENTIALS_MODE,
+        headers,
     });
 
     if (!response.ok) {
-        throw new Error(`API request failed: ${response.status}`);
+        if (
+            response.status === HTTP_STATUS.UNAUTHORIZED &&
+            token !== null &&
+            getAccessToken() === token
+        ) {
+            clearAccessToken();
+        }
+
+        const error = new Error(
+            `${API_ERROR_PREFIX} ${response.status}`
+        );
+
+        error.status = response.status;
+        throw error;
     }
 
-    if (response.status === 204) {
+    if (response.status === HTTP_STATUS.NO_CONTENT) {
         return null;
     }
 
