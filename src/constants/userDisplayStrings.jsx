@@ -18,20 +18,21 @@ const userDisplayStrings = {
         signOutError: 'Could not sign out. Please try again.',
     },
     home: {
-        title: 'Your next outfit. Yours to rent.',
-        subtitle: 'Discover clothes for your special moments.',
-        exploreClothes: 'Explore clothes',
+        title: 'Rent What You Need. Share What You Own.',
+        subtitle:
+            'A marketplace for renting furniture, electronics, appliances, clothing, tools and more.',
+        exploreClothes: 'Explore Listings',
     },
     footer: {
         aboutTitle: 'About Us',
         aboutDescription:
-            'Rentanora is a rental marketplace for stylish, high-quality outfits for every occasion. Rent, list, and give fashion a longer, more sustainable life.',
+            'Rentanora brings renters and item owners together. Find what you need, share what you own and give everyday items more opportunities to be used.',
         supportTitle: 'Support',
         help: 'Help & FAQs',
         contact: 'Contact Us',
         newsletterTitle: 'Stay in the Loop',
         newsletterDescription:
-            'Get the latest outfits, deals and rental offers straight to your inbox.',
+            'Get updates on new listings, categories and rental offers.',
         emailLabel: 'Email address',
         emailPlaceholder: 'Enter your email',
         subscribe: 'Subscribe',
@@ -55,139 +56,152 @@ const userDisplayStrings = {
     clothing: {
         perDay: '/ day',
     },
-    about: {
-        eyebrow: 'ABOUT US',
-        title: 'The Story Behind Rentanora',
-        introduction:
-            'A clothing rental marketplace being built to make dressing for special moments more accessible, affordable and thoughtful.',
+        about: {
+            eyebrow: 'ABOUT US',
+            title: 'The Story Behind Rentanora',
+            introduction:
+                'A rental marketplace being built to help people access what they need without buying everything they use.',
 
-        founderEyebrow: 'MEET THE FOUNDER',
-        founderName: 'Chitranshi Bendale',
-        founderRole: 'Founder, Rentanora',
-        founderImageAlt: 'Chitranshi Bendale, founder of Rentanora',
-        founderParagraphs: [
-            'Hi, I’m Chitranshi, the founder of Rentanora. I’m building a simpler way for people to discover clothes to rent and for clothing owners to connect with local customers.',
-            'We’re starting small, listening to our first users and improving the experience one step at a time.',
-        ],
+            founderEyebrow: 'MEET THE FOUNDER',
+            founderName: 'Chitranshi Bendale',
+            founderRole: 'Founder, Rentanora',
+            founderImageAlt: 'Chitranshi Bendale, founder of Rentanora',
 
-        highlights: [
-            {
-                id: 'problem',
-                title: 'The Problem',
-                description:
-                    'Special-occasion outfits can be expensive and may spend more time in the wardrobe than being worn.',
-            },
-            {
-                id: 'solution',
-                title: 'Our Solution',
-                description:
-                    'Bring customers and clothing owners together through a simple local rental experience.',
-            },
-            {
-                id: 'purpose',
-                title: 'Our Purpose',
-                description:
-                    'Help people enjoy more outfit choices while giving existing clothes more opportunities to be worn.',
-            },
-            {
-                id: 'vision',
-                title: 'Our Vision',
-                description:
-                    'Build a dependable clothing rental community that grows through clear information and helpful service.',
-            },
-        ],
+            founderParagraphs: [
+                'Hi, I’m Chitranshi, the founder of Rentanora. I’m building a simpler way for people to find items to rent and for owners to connect with local customers.',
+                'From furniture and electronics to clothing, appliances and tools, our vision goes beyond a single category. We’re starting small, listening to our first users and improving the experience one step at a time.',
+            ],
 
-        stepsTitle: 'How Rentanora Works',
-        steps: [
-            {
-                id: 'list',
-                title: 'List',
-                description: 'Owners share their outfits and rental details.',
-            },
-            {
-                id: 'rent',
-                title: 'Rent',
-                description: 'Customers discover an outfit and request their dates.',
-            },
-            {
-                id: 'repeat',
-                title: 'Repeat',
-                description: 'Wear, return and discover something for the next occasion.',
-            },
-        ],
+            highlights: [
+                {
+                    id: 'problem',
+                    title: 'The Problem',
+                    description:
+                        'Buying something for occasional use can be expensive, while many useful items spend most of their time sitting unused.',
+                },
+                {
+                    id: 'solution',
+                    title: 'Our Solution',
+                    description:
+                        'Bring renters and item owners together through a simple local rental marketplace.',
+                },
+                {
+                    id: 'purpose',
+                    title: 'Our Purpose',
+                    description:
+                        'Help people access more while making better use of items that already exist.',
+                },
+                {
+                    id: 'vision',
+                    title: 'Our Vision',
+                    description:
+                        'Build a rental community across categories, supported by clear information and helpful service.',
+                },
+            ],
 
-        scopeTitle: 'Starting Local. Growing Thoughtfully.',
-        scopeDescription:
-            'Our initial focus is Bhopal, with clothing for women, men and children. We’re developing the rental experience step by step before expanding to more cities.',
+            stepsTitle: 'How Rentanora Works',
+            steps: [
+                {
+                    id: 'list',
+                    title: 'List',
+                    description:
+                        'Owners share their items, photos, availability and rental details.',
+                },
+                {
+                    id: 'rent',
+                    title: 'Rent',
+                    description:
+                        'Renters explore listings and request the dates they need.',
+                },
+                {
+                    id: 'repeat',
+                    title: 'Repeat',
+                    description:
+                        'Use the item, return it as agreed and make it available for its next rental.',
+                },
+            ],
 
-        exploreOutfits: 'Explore Outfits',
-    },
+            scopeTitle: 'Starting Local. Growing Thoughtfully.',
+            scopeDescription:
+                'Our initial focus is Bhopal. We’re building the rental experience step by step, with a vision that spans categories and grows to serve more communities.',
+
+            exploreOutfits: 'Explore Listings',
+        },
+
     howItWorks: {
         eyebrow: 'HOW IT WORKS',
-        title: 'Rent or List Clothes in Simple Steps',
+        title: 'Rent or List Anything in Simple Steps',
         introduction:
-            'Discover an outfit for your next occasion or share clothing from your wardrobe with local customers.',
+            'Find an item for your next project, everyday needs or a special occasion—or offer your own items for others to rent.',
         navigationLabel: 'Rental guides',
-        rentTab: 'Rent an Outfit',
-        listTab: 'List Your Outfit',
+        rentTab: 'Rent an Item',
+        listTab: 'List Your Item',
 
-        rentTitle: 'Rent an Outfit',
+        rentTitle: 'Rent an Item',
         rentDescription:
-            'Find something you love, arrange your dates and return it after your occasion.',
+            'Explore available listings, arrange your rental dates and return the item as agreed.',
         rentSteps: [
             {
                 id: 'choose',
                 icon: 'search',
                 title: 'Explore & Choose',
-                description: 'Discover clothing and review its size, location and rental price.',
+                description:
+                    'Browse listings and review the item’s details, condition, location and rental price.',
             },
             {
                 id: 'request',
                 icon: 'calendar',
                 title: 'Request Your Dates',
-                description: 'Choose your rental dates and wait for the owner to confirm availability.',
+                description:
+                    'Choose your rental dates and wait for the owner to confirm availability.',
             },
             {
                 id: 'collect',
                 icon: 'bag',
                 title: 'Pay & Collect',
-                description: 'After acceptance, pay the owner directly and arrange collection.',
+                description:
+                    'After acceptance, agree on payment and arrange collection with the owner.',
             },
             {
                 id: 'return',
                 icon: 'return',
-                title: 'Wear & Return',
-                description: 'Enjoy your outfit and return it on the agreed date.',
+                title: 'Use & Return',
+                description:
+                    'Use the item with care and return it in the agreed condition and on the agreed date.',
             },
         ],
 
-        listTitle: 'List Your Outfit',
+        listTitle: 'List Your Item',
         listDescription:
-            'Give your clothing another moment by making it available to local customers.',
+            'Give items you own more opportunities to be used by making them available to local renters.',
         listSteps: [
             {
                 id: 'create',
                 icon: 'bag',
-                title: 'Add Your Outfit',
-                description: 'Add clear photos, sizing, location and your daily rental price.',
+                title: 'Add Your Item',
+                description:
+                    'Add clear photos, an accurate description, condition, location and rental price.',
             },
             {
                 id: 'confirm',
                 icon: 'calendar',
                 title: 'Review Requests',
-                description: 'Check the requested dates and accept when your outfit is available.',
+                description:
+                    'Check the requested dates and accept when your item is available.',
             },
             {
                 id: 'handover',
                 icon: 'search',
                 title: 'Confirm & Hand Over',
-                description: 'Confirm receipt of payment and arrange collection with the customer.',
+                description:
+                    'Agree on payment, collection and return arrangements with the renter.',
             },
             {
                 id: 'receive',
                 icon: 'return',
                 title: 'Receive & Repeat',
-                description: 'Check the returned outfit and prepare it for its next rental.',
+                description:
+                    'Check the returned item and prepare it for its next rental.',
             },
         ],
     },
@@ -196,11 +210,11 @@ const userDisplayStrings = {
         success: 'You are signed in.',
         error: 'Unable to sign in. Check your email and password, then try again.',
         eyebrow: 'RENTANORA',
-        headline: 'Rent, Wear and Share More',
+        headline: 'Rent, Use and Share More',
         description:
-            'Discover clothing for your special moments and give your wardrobe another story.',
+            'Find what you need or give items you own a new purpose by sharing them with others.',
         title: 'Welcome Back to Rentanora',
-        subtitle: 'Sign in to rent and manage your outfits.',
+        subtitle: 'Sign in to explore rentals and manage your account.',
         emailLabel: 'Email Address',
         emailPlaceholder: 'Enter your email',
         passwordLabel: 'Password',
