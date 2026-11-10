@@ -18,10 +18,98 @@ const userDisplayStrings = {
         signOutError: 'Could not sign out. Please try again.',
     },
     home: {
-        title: 'Rent What You Need. Share What You Own.',
+        title: 'Rent what you need.',
+        titleSecondLine: 'Share what you own.',
         subtitle:
-            'A marketplace for renting furniture, electronics, appliances, clothing, tools and more.',
-        exploreClothes: 'Explore Listings',
+            'Furniture, electronics, clothing, homes and more. Find your next rental in one place.',
+
+        heroImageAlt:
+            'An armchair, side table and camera representing everyday rentals',
+
+        search: {
+            label: 'Search rentals',
+            placeholder: 'What would you like to rent?',
+            locationLabel: 'Rental location',
+            locationPlaceholder: 'Choose location',
+            submit: 'Search',
+        },
+
+        categoriesTitle: 'What would you like to rent?',
+        categoriesSubtitle: 'Choose a category to start exploring.',
+
+        categories: [
+            {
+                id: 'furniture',
+                title: 'Furniture',
+                imageAlt: 'Comfortable seating and a wooden table',
+            },
+            {
+                id: 'electronics',
+                title: 'Electronics',
+                imageAlt: 'A television, camera and headphones',
+            },
+            {
+                id: 'appliances',
+                title: 'Appliances',
+                imageAlt: 'A refrigerator and washing machine',
+            },
+            {
+                id: 'homes-spaces',
+                title: 'Homes & Spaces',
+                imageAlt: 'A bright furnished apartment',
+            },
+            {
+                id: 'clothing',
+                title: 'Clothing & Accessories',
+                imageAlt: 'A dress and handbag',
+            },
+            {
+                id: 'tools-equipment',
+                title: 'Tools & Equipment',
+                imageAlt: 'A drill, toolbox and ladder',
+            },
+            {
+                id: 'vehicles',
+                title: 'Vehicles',
+                imageAlt: 'A bicycle and scooter',
+            },
+            {
+                id: 'sports-outdoors',
+                title: 'Sports & Outdoors',
+                imageAlt: 'A camping tent and sports equipment',
+            },
+        ],
+
+        ownerTitle: 'Something sitting unused?',
+        ownerDescription:
+            'Give your belongings a second life. List them on Rentanora.',
+        ownerButton: 'List an item',
+        ownerImageAlt:
+            'An armchair, camera and plant ready for their next home',
+
+        stepsTitle: 'Renting made simple',
+        steps: [
+            {
+                id: 'explore',
+                title: 'Explore a category',
+                description:
+                    'Browse rental categories to find what you need.',
+            },
+            {
+                id: 'find',
+                title: 'Find your rental',
+                description:
+                    'Compare listings, locations and rental details.',
+            },
+            {
+                id: 'connect',
+                title: 'Connect with the owner',
+                description:
+                    'Confirm availability, dates and rental arrangements.',
+            },
+        ],
+
+        exploreClothes: 'Explore Clothing',
     },
     footer: {
         aboutTitle: 'About Us',

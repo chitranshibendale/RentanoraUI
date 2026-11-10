@@ -11,7 +11,7 @@ export const PAGE_SEO = {
     [urls.home]: {
         title: 'Rentanora | Rent Anything. Own Less. Live More.',
         description:
-            'Rent furniture, TVs, sofas, mirrors, electronics, appliances, clothing, tools and more on Rentanora. Find what you need or list your own items for others to rent.',
+            'Rent furniture, electronics, appliances, clothing, tools, homes and more on Rentanora. Find what you need or list your own items for others to rent.',
         indexable: true,
     },
 
@@ -29,15 +29,24 @@ export const PAGE_SEO = {
         indexable: true,
     },
 
+    [urls.browse]: {
+        title: 'Explore Rentals | Rentanora',
+        description:
+            'Explore rental categories and search listings by item and location.',
+        indexable: false,
+    },
+
     [urls.signIn]: {
         title: 'Sign In | Rentanora',
-        description: 'Sign in to your Rentanora account to get started.',
+        description:
+            'Sign in to your Rentanora account to get started.',
         indexable: false,
     },
 };
 
 export const NOT_FOUND_SEO = {
     title: 'Page Not Found | Rentanora',
-    description: 'The requested Rentanora page could not be found.',
+    description:
+        'The requested Rentanora page could not be found.',
     indexable: false,
 };
