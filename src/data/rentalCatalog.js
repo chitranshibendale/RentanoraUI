@@ -3,31 +3,34 @@ import userDisplayStrings from '../constants/userDisplayStrings.jsx';
 import urls from '../constants/urls.js';
 import { SEARCH_PARAMS } from '../constants/marketplaceConstants.js';
 
-import categoryImage from '../assets/rental-categories.png';
-import heroImage from '../assets/rental-hero.png';
+import heroImage from '../assets/rental-hero.webp';
+
+import clothingImage from '../assets/categories/clothing.webp';
+import furnitureImage from '../assets/categories/furniture.webp';
+import electronicsAppliancesImage from '../assets/categories/electronics-appliances.webp';
+import homesSpacesImage from '../assets/categories/homes-spaces.webp';
+import toolsEquipmentImage from '../assets/categories/tools-equipment.webp';
+import vehiclesImage from '../assets/categories/vehicles.webp';
 
 export const homeImages = {
     hero: heroImage,
-    categories: categoryImage,
 };
 
-// Match categories to their photographs in the existing image sheet.
-const categoryImagePositions = {
-    'home-essentials': '0% 0%',
-    'homes-spaces': '100% 0%',
-    clothing: '0% 100%',
-    'tools-equipment': '33.333333% 100%',
-    vehicles: '66.666667% 100%',
+const categoryImages = {
+    clothing: clothingImage,
+    furniture: furnitureImage,
+    'electronics-appliances': electronicsAppliancesImage,
+    'homes-spaces': homesSpacesImage,
+    'tools-equipment': toolsEquipmentImage,
+    vehicles: vehiclesImage,
 };
 
 export const rentalCategories =
     userDisplayStrings.home.categories.map(category => ({
         ...category,
-        imagePosition:
-            categoryImagePositions[category.id] ?? '0% 0%',
+        image: categoryImages[category.id],
     }));
 
-// Use the existing clothing data as an example for the UI.
 export const rentalListings = clothes.map(item => ({
     ...item,
     categoryId: 'clothing',

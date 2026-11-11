@@ -117,13 +117,12 @@ export default function Home() {
                 <div
                     className="grid grid-cols-1 gap-5
                                min-[400px]:grid-cols-2
-                               lg:grid-cols-3 xl:grid-cols-5"
+                               lg:grid-cols-3"
                 >
                     {rentalCategories.map(category => (
                         <CategoryCard
                             key={category.id}
                             category={category}
-                            image={homeImages.categories}
                             to={categoryUrl(category.id)}
                         />
                     ))}

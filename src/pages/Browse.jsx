@@ -2,6 +2,8 @@ import { Link, useSearchParams } from 'react-router-dom';
 
 import ClothingCard from '../components/ClothingCard.jsx';
 
+import userDisplayStrings from '../constants/userDisplayStrings.jsx';
+
 import {
     marketplaceText as text,
     SEARCH_PARAMS,
@@ -26,22 +28,23 @@ export default function Browse() {
 
     const unknownCategory = Boolean(categoryId && !category);
 
-    const listings = rentalListings.filter(item => (
-        !unknownCategory &&
-        (!categoryId || item.categoryId === categoryId)
-    ));
+    const isComingSoon = Boolean(
+        category && !category.isLaunched,
+    );
 
-    function categoryLinkClass(isActive) {
-        return `
-            rounded-full border border-solid border-[#d9c9bb]
-            px-4 py-2 text-sm no-underline
-            ${
-            isActive
-                ? 'bg-[#570b24] text-white'
-                : 'bg-white text-[#570b24]'
-        }
-        `;
-    }
+    const listings = rentalListings.filter(item => {
+        const itemCategory = rentalCategories.find(
+            entry => entry.id === item.categoryId,
+        );
+
+        return (
+            !unknownCategory &&
+            itemCategory?.isLaunched === true &&
+            (!categoryId || item.categoryId === categoryId)
+        );
+    });
+
+    const comingSoonText = userDisplayStrings.home.comingSoon;
 
     return (
         <section
@@ -83,7 +86,7 @@ export default function Browse() {
                 {
                     unknownCategory
                         ? text.unknownCategoryDescription
-                        : text.browseDescription
+                        : userDisplayStrings.home.categoriesSubtitle
                 }
             </p>
 
@@ -91,46 +94,55 @@ export default function Browse() {
                 aria-label={text.categoriesNavigation}
                 className="my-7 flex flex-wrap gap-3 font-sans"
             >
-                <Link
-                    to={urls.browse}
-                    aria-current={!categoryId ? 'page' : undefined}
-                    className={categoryLinkClass(!categoryId)}
-                >
-                    {text.allCategories}
-                </Link>
-
                 {rentalCategories.map(item => (
-                    <Link
-                        key={item.id}
-                        to={categoryUrl(item.id)}
-                        aria-current={
-                            categoryId === item.id ? 'page' : undefined
-                        }
-                        className={categoryLinkClass(
-                            categoryId === item.id,
-                        )}
-                    >
-                        {item.title}
-                    </Link>
+                    item.isLaunched ? (
+                        <Link
+                            key={item.id}
+                            to={categoryUrl(item.id)}
+                            aria-current={
+                                categoryId === item.id
+                                    ? 'page'
+                                    : undefined
+                            }
+                            className="
+                                rounded-full border border-solid
+                                border-[#570b24] bg-[#570b24]
+                                px-4 py-2 text-sm
+                                text-white no-underline
+                            "
+                        >
+                            {item.title}
+                        </Link>
+                    ) : (
+                        <span
+                            key={item.id}
+                            className="
+                                inline-flex flex-wrap items-center
+                                gap-2 rounded-full
+                                border border-solid border-[#e3d5c4]
+                                bg-[#f2ece4] px-4 py-2
+                                text-sm text-[#62554d]
+                            "
+                        >
+                            {item.title}
+
+                            <span className="text-xs">
+                                {comingSoonText}
+                            </span>
+                        </span>
+                    )
                 ))}
             </nav>
-
-            <p
-                role="status"
-                className="my-5 font-sans text-sm text-[#62554d]"
-            >
-                {text.resultsCount(listings.length)}
-            </p>
 
             {listings.length > 0 ? (
                 <>
                     <p
+                        role="status"
                         className="
-                            mb-6 rounded-xl bg-[#f2e8da] p-4
-                            font-sans text-sm leading-relaxed
+                            my-5 font-sans text-sm text-[#62554d]
                         "
                     >
-                        {text.exampleNotice}
+                        {text.resultsCount(listings.length)}
                     </p>
 
                     <div
@@ -141,16 +153,6 @@ export default function Browse() {
                     >
                         {listings.map(item => (
                             <div key={item.id}>
-                                <p
-                                    className="
-                                        mt-0 mb-3 font-sans text-xs
-                                        font-semibold tracking-wide
-                                        text-[#570b24]
-                                    "
-                                >
-                                    {text.exampleLabel}
-                                </p>
-
                                 <ClothingCard clothing={item} />
 
                                 <p
@@ -174,7 +176,11 @@ export default function Browse() {
                     "
                 >
                     <h2 className="m-0 text-2xl text-[#570b24]">
-                        {text.noResultsTitle}
+                        {
+                            isComingSoon
+                                ? comingSoonText
+                                : text.noResultsTitle
+                        }
                     </h2>
 
                     <p
@@ -183,18 +189,22 @@ export default function Browse() {
                             font-sans leading-relaxed text-[#62554d]
                         "
                     >
-                        {text.noResultsDescription}
+                        {
+                            isComingSoon
+                                ? userDisplayStrings.home.categoriesSubtitle
+                                : text.noResultsDescription
+                        }
                     </p>
 
                     <Link
-                        to={urls.browse}
+                        to={urls.categories}
                         className="
                             inline-flex rounded-xl bg-[#570b24]
                             px-6 py-3 font-sans font-semibold
                             text-white no-underline
                         "
                     >
-                        {text.clearFilters}
+                        {text.backToCategories}
                     </Link>
                 </div>
             )}

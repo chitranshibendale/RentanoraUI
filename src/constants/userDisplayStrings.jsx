@@ -27,34 +27,44 @@ const userDisplayStrings = {
             'An armchair, side table and camera representing everyday rentals',
 
         categoriesTitle: 'More possibilities. Within your budget.',
-        categoriesSubtitle:
-            'Choose a category and explore rentals that suit your needs.',
+        comingSoon: 'Coming soon',
 
         categories: [
             {
-                id: 'home-essentials',
-                title: 'Furniture, Electronics & Appliances',
+                id: 'clothing',
+                title: 'Clothing & Accessories',
+                imageAlt: 'A dress and handbag',
+                isLaunched: true,
+            },
+            {
+                id: 'furniture',
+                title: 'Furniture',
                 imageAlt: 'Comfortable seating and a wooden table',
+                isLaunched: false,
+            },
+            {
+                id: 'electronics-appliances',
+                title: 'Electronics & Appliances',
+                imageAlt: 'A television, camera and headphones',
+                isLaunched: false,
             },
             {
                 id: 'homes-spaces',
                 title: 'Homes & Spaces',
                 imageAlt: 'A bright furnished apartment',
-            },
-            {
-                id: 'clothing',
-                title: 'Clothing & Accessories',
-                imageAlt: 'A dress and handbag',
+                isLaunched: false,
             },
             {
                 id: 'tools-equipment',
                 title: 'Tools & Equipment',
                 imageAlt: 'A drill, toolbox and ladder',
+                isLaunched: false,
             },
             {
                 id: 'vehicles',
                 title: 'Vehicles',
                 imageAlt: 'A bicycle and scooter',
+                isLaunched: false,
             },
         ],
 
