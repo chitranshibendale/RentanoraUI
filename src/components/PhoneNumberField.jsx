@@ -7,7 +7,7 @@ import countryOptions, {
 
 import userDisplayStrings from '../constants/userDisplayStrings.jsx';
 
-export default function PhoneNumberField({ inputClassName }) {
+export default function PhoneNumberField({inputClassName, onPhoneChange, verificationAction}) {
     const text = userDisplayStrings.signUp;
 
     const [phoneCountry, setPhoneCountry] = useState(
@@ -56,7 +56,19 @@ export default function PhoneNumberField({ inputClassName }) {
                         autoComplete="tel-country-code"
                         value={phoneCountry}
                         onChange={event => {
-                            setPhoneCountry(event.target.value);
+                            const countryCode = event.target.value;
+
+                            const country = countryOptions.find(
+                                item => item.code === countryCode
+                            );
+
+                            setPhoneCountry(countryCode);
+
+                            onPhoneChange?.(
+                                nationalNumber
+                                    ? `${country.dialCode}${nationalNumber}`
+                                    : ''
+                            );
                         }}
                         aria-describedby="signup-phone-hint"
                         className={`${inputClassName} appearance-none cursor-pointer pr-10`}
@@ -81,25 +93,37 @@ export default function PhoneNumberField({ inputClassName }) {
                     />
                 </div>
 
-                <input
-                    id="signup-phone"
-                    name="nationalPhone"
-                    type="tel"
-                    inputMode="numeric"
-                    autoComplete="tel-national"
-                    value={nationalNumber}
-                    onChange={event => {
-                        setNationalNumber(
-                            event.target.value.replace(/\D/g, '')
-                        );
-                    }}
-                    placeholder={text.phonePlaceholder}
-                    aria-describedby="signup-phone-hint"
-                    maxLength={maxNationalLength}
-                    pattern={`[0-9]{1,${maxNationalLength}}`}
-                    className={inputClassName}
-                    required
-                />
+                <div className="flex min-w-0 items-start gap-2">
+                    <input
+                        id="signup-phone"
+                        name="nationalPhone"
+                        type="tel"
+                        inputMode="numeric"
+                        autoComplete="tel-national"
+                        value={nationalNumber}
+                        onChange={event => {
+                            const digits = event.target.value.replace(/\D/g, '');
+
+                            setNationalNumber(digits);
+
+                            onPhoneChange?.(
+                                digits ? `${dialCode}${digits}` : ''
+                            );
+                        }}
+                        placeholder={text.phonePlaceholder}
+                        aria-describedby="signup-phone-hint"
+                        maxLength={maxNationalLength}
+                        pattern={`[0-9]{1,${maxNationalLength}}`}
+                        className={`${inputClassName} flex-1`}
+                        required
+                    />
+
+                    {verificationAction && (
+                        <div className="shrink-0">
+                            {verificationAction}
+                        </div>
+                    )}
+                </div>
             </div>
 
             <input

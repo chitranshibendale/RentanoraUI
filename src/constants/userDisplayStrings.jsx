@@ -411,6 +411,46 @@ const userDisplayStrings = {
         signupUnavailable:
             'Sign-up is coming soon. Your account has not been created yet.',
     },
+    contactVerification: {
+        emailTitle: 'Verify your email address',
+        phoneTitle: 'Verify your phone number',
+        verifyContact: 'Verify',
+        verified: 'Verified',
+        closeDialog: 'Close verification dialog',
+        requiredBeforeCreate:
+            'Verify your phone number and email address to create your account.',
+
+        emailDescription:
+            'Verify your email so you can receive account updates.',
+        phoneDescription:
+            'Verify your phone number so we can confirm it belongs to you.',
+
+        sendCode: 'Send code',
+        sendingCode: 'Sending…',
+
+        codeLabel: 'Verification code',
+        codePlaceholder: 'Enter your code',
+
+        codeSent: destination =>
+            `We’ve sent a verification code to ${destination}.`,
+
+        verifyCode: 'Verify code',
+        verifyingCode: 'Verifying…',
+
+        resendCode: 'Resend code',
+        resendCountdown: seconds =>
+            `Resend in ${seconds}s`,
+
+        emailVerified: 'Email address verified',
+        phoneVerified: 'Phone number verified',
+
+        invalidCode: 'Check your verification code and try again.',
+        sendError: 'We couldn’t send the code. Please try again.',
+        verifyError:
+            'We couldn’t verify the code. Please try again.',
+        unavailable:
+            'Verification is currently unavailable. Please try again later.',
+    },
     signIn: {
         submitting: 'Signing in…',
         success: 'You are signed in.',

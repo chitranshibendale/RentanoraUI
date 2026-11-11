@@ -1,13 +1,17 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { State } from 'country-state-city';
 
 import userDisplayStrings from '../../constants/userDisplayStrings.jsx';
 import countryOptions from '../../constants/countryOptions.js';
 import validatePincode from '../../utils/validatePincode.js';
+import ContactVerificationModal from './ContactVerificationModal.jsx';
 
 import MarketplaceIcon from '../MarketplaceIcon.jsx';
 import PhoneNumberField from '../PhoneNumberField.jsx';
 import CityField from '../CityField.jsx';
+
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@.]+(?:\.[^\s@.]+)+$/;
+const RESEND_COOLDOWN_SECONDS = 60;
 
 const inputClassName = `
     box-border block h-14 w-full min-w-0 shrink-0 rounded-xl
@@ -21,7 +25,13 @@ const inputClassName = `
     focus-visible:outline-[#570b24]
 `;
 
-function SignUpField({ id, label, hint, ...inputProps }) {
+function SignUpField({
+                         id,
+                         label,
+                         hint,
+                         verificationAction,
+                         ...inputProps
+                     }) {
     const hintId = hint ? `${id}-hint` : undefined;
 
     return (
@@ -33,12 +43,20 @@ function SignUpField({ id, label, hint, ...inputProps }) {
                 {label}
             </label>
 
-            <input
-                {...inputProps}
-                id={id}
-                aria-describedby={hintId}
-                className={inputClassName}
-            />
+            <div className="flex min-w-0 items-start gap-2">
+                <input
+                    {...inputProps}
+                    id={id}
+                    aria-describedby={hintId}
+                    className={`${inputClassName} flex-1`}
+                />
+
+                {verificationAction && (
+                    <div className="shrink-0">
+                        {verificationAction}
+                    </div>
+                )}
+            </div>
 
             {hint && (
                 <p
@@ -52,6 +70,15 @@ function SignUpField({ id, label, hint, ...inputProps }) {
     );
 }
 
+function createVerificationState() {
+    return {
+        destination: '',
+        status: 'idle',
+        code: '',
+        error: '',
+    };
+}
+
 export default function SignUpForm({ onSignIn }) {
     const text = userDisplayStrings.signUp;
 
@@ -59,6 +86,226 @@ export default function SignUpForm({ onSignIn }) {
     const [showFeedback, setShowFeedback] = useState(false);
     const [selectedCountry, setSelectedCountry] = useState('');
     const [selectedState, setSelectedState] = useState('');
+    const verificationText = userDisplayStrings.contactVerification;
+
+    const [contacts, setContacts] = useState({
+        email: '',
+        phone: '',
+    });
+
+    const [verification, setVerification] = useState(() => ({
+        email: createVerificationState(),
+        phone: createVerificationState(),
+    }));
+
+    const emailVerified =
+        verification.email.status === 'verified' &&
+        verification.email.destination === contacts.email.trim() &&
+        Boolean(contacts.email.trim());
+
+    const phoneVerified =
+        verification.phone.status === 'verified' &&
+        verification.phone.destination === contacts.phone &&
+        Boolean(contacts.phone);
+
+    const bothContactsVerified = emailVerified && phoneVerified;
+
+    const [activeVerification, setActiveVerification] = useState(null);
+
+    const resendDeadlines = useRef({
+        email: 0,
+        phone: 0,
+    });
+
+    const [resendSeconds, setResendSeconds] = useState({
+        email: 0,
+        phone: 0,
+    });
+
+    useEffect(() => {
+        const timer = window.setInterval(() => {
+            const now = Date.now();
+
+            const next = {
+                email: Math.max(
+                    0,
+                    Math.ceil(
+                        (resendDeadlines.current.email - now) / 1000
+                    ),
+                ),
+                phone: Math.max(
+                    0,
+                    Math.ceil(
+                        (resendDeadlines.current.phone - now) / 1000
+                    ),
+                ),
+            };
+
+            setResendSeconds(current =>
+                current.email === next.email &&
+                current.phone === next.phone
+                    ? current
+                    : next
+            );
+        }, 1000);
+
+        return () => window.clearInterval(timer);
+    }, []);
+
+    function sendVerificationCode(channel, now) {
+        const destination =
+            channel === 'email'
+                ? contacts.email.trim()
+                : contacts.phone;
+
+        const status = verification[channel].status;
+
+        if (
+            !destination ||
+            status === 'sending' ||
+            status === 'verifying' ||
+            resendDeadlines.current[channel] > now
+        ) {
+            return;
+        }
+
+        resendDeadlines.current[channel] =
+            now + RESEND_COOLDOWN_SECONDS * 1000;
+
+        setResendSeconds(current => ({
+            ...current,
+            [channel]: RESEND_COOLDOWN_SECONDS,
+        }));
+
+        // Replace this placeholder with the backend send-code request later.
+        // Set status to 'codeSent' only after that request succeeds.
+        handleVerificationUnavailable(channel);
+    }
+
+    function openVerification(channel, form, now) {
+        if (
+            channel === 'email' &&
+            !EMAIL_PATTERN.test(contacts.email.trim())
+        ) {
+            return;
+        }
+        const field = form?.elements.namedItem(
+            channel === 'email' ? 'email' : 'nationalPhone'
+        );
+
+        if (!field || !field.reportValidity()) {
+            return;
+        }
+
+        if (!contacts[channel].trim()) {
+            return;
+        }
+
+        setActiveVerification(channel);
+
+        const destination =
+            channel === 'email'
+                ? contacts.email.trim()
+                : contacts.phone;
+
+        const currentVerification = verification[channel];
+
+        const alreadySent =
+            currentVerification.destination === destination &&
+            (
+                currentVerification.status === 'codeSent' ||
+                currentVerification.status === 'verifying' ||
+                currentVerification.status === 'verified'
+            );
+
+        if (!alreadySent) {
+            sendVerificationCode(channel, now);
+        }
+    }
+
+    function renderVerificationAction(channel) {
+        const isVerified =
+            channel === 'email' ? emailVerified : phoneVerified;
+
+        const label = isVerified
+            ? verificationText.verified
+            : verificationText.verifyContact;
+
+        const contactLabel =
+            channel === 'email' ? text.emailLabel : text.phoneLabel;
+
+        const isContactValid =
+            channel === 'email'
+                ? EMAIL_PATTERN.test(contacts.email.trim()) &&
+                contacts.email.trim().length <= 254
+                : Boolean(contacts.phone.trim());
+
+        return (
+            <button
+                type="button"
+                aria-haspopup="dialog"
+                aria-label={`${contactLabel}: ${label}`}
+                disabled={isVerified || !isContactValid}
+                onClick={event =>
+                    openVerification(channel, event.currentTarget.form, Date.now())
+                }
+                className="
+                box-border h-14 shrink-0 whitespace-nowrap
+                rounded-xl border border-solid border-[#570b24]
+                bg-transparent px-3
+                font-sans text-sm font-semibold text-[#570b24]
+                enabled:cursor-pointer enabled:hover:bg-[#f5e1dc]
+                disabled:cursor-default disabled:opacity-60
+                focus-visible:outline-2
+                focus-visible:outline-offset-2
+                focus-visible:outline-[#570b24]
+            "
+            >
+                {label}
+            </button>
+        );
+    }
+
+    function updateContact(channel, value) {
+        setContacts(current => ({
+            ...current,
+            [channel]: value,
+        }));
+
+        // Changing a contact clears its previous verification.
+        setVerification(current => ({
+            ...current,
+            [channel]: createVerificationState(),
+        }));
+    }
+
+    function updateVerification(channel, changes) {
+        setVerification(current => ({
+            ...current,
+            [channel]: {
+                ...current[channel],
+                ...changes,
+            },
+        }));
+    }
+
+    function handleVerificationUnavailable(channel, form) {
+        if (form) {
+            const field = form.elements.namedItem(
+                channel === 'email' ? 'email' : 'nationalPhone'
+            );
+
+            if (field && !field.reportValidity()) {
+                return;
+            }
+        }
+
+        // Replace this with backend calls during backend integration.
+        // Do not simulate sent codes or successful verification.
+        updateVerification(channel, {
+            error: verificationText.unavailable,
+        });
+    }
 
     const stateOptions = State.getStatesOfCountry(selectedCountry);
 
@@ -76,6 +323,9 @@ export default function SignUpForm({ onSignIn }) {
 
     function handleSubmit(event) {
         event.preventDefault();
+        if (!bothContactsVerified) {
+            return;
+        }
 
         const form = event.currentTarget;
         validatePostalCode(form);
@@ -138,7 +388,11 @@ export default function SignUpForm({ onSignIn }) {
                     />
                 </div>
 
-                <PhoneNumberField inputClassName={inputClassName} />
+                <PhoneNumberField
+                    inputClassName={inputClassName}
+                    onPhoneChange={value => updateContact('phone', value)}
+                    verificationAction={renderVerificationAction('phone')}
+                />
 
                 <SignUpField
                     id="signup-email"
@@ -146,11 +400,16 @@ export default function SignUpForm({ onSignIn }) {
                     type="email"
                     autoComplete="username"
                     autoCapitalize="none"
+                    value={contacts.email}
+                    onChange={event =>
+                        updateContact('email', event.target.value)
+                    }
                     spellCheck={false}
                     label={text.emailLabel}
                     placeholder={text.emailPlaceholder}
                     hint={text.usernameNote}
                     maxLength={254}
+                    verificationAction={renderVerificationAction('email')}
                     required
                 />
 
@@ -328,14 +587,25 @@ export default function SignUpForm({ onSignIn }) {
                     </div>
                 </div>
 
+                {!bothContactsVerified && (
+                    <p
+                        id="signup-verification-requirement"
+                        className="m-0 font-sans text-xs leading-relaxed text-[#75675c]"
+                    >
+                        {verificationText.requiredBeforeCreate}
+                    </p>
+                )}
+
                 <button
                     type="submit"
+                    disabled={!bothContactsVerified}
                     className="
-                        mt-2 w-full cursor-pointer rounded-xl
+                        mt-2 w-full rounded-xl
                         border-0 bg-[#570b24] px-6 py-4
                         font-sans text-base font-semibold text-white
-                        transition-colors hover:bg-[#760f32]
-                    "
+                        transition-colors
+                        enabled:cursor-pointer enabled:hover:bg-[#760f32]
+                        disabled:cursor-not-allowed disabled:opacity-50"
                 >
                     {text.submit}
                 </button>
@@ -374,6 +644,37 @@ export default function SignUpForm({ onSignIn }) {
                     </button>
                 </p>
             </form>
+            {activeVerification && (
+                <ContactVerificationModal
+                    isOpen
+                    onClose={() => setActiveVerification(null)}
+                    channel={activeVerification}
+                    destination={
+                        activeVerification === 'email'
+                            ? contacts.email.trim()
+                            : contacts.phone
+                    }
+                    status={verification[activeVerification].status}
+                    code={verification[activeVerification].code}
+                    error={verification[activeVerification].error}
+                    onCodeChange={code =>
+                        updateVerification(activeVerification, {
+                            code,
+                            error: '',
+                        })
+                    }
+                    onSendCode={() =>
+                        sendVerificationCode(
+                            activeVerification,
+                            Date.now(),
+                        )
+                    }
+                    onVerifyCode={() =>
+                        handleVerificationUnavailable(activeVerification)
+                    }
+                    resendSeconds={resendSeconds[activeVerification]}
+                />
+            )}
         </>
     );
 }
