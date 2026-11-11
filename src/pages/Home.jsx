@@ -2,8 +2,6 @@ import { Link } from 'react-router-dom';
 
 import CategoryCard from '../components/CategoryCard.jsx';
 import MarketplaceIcon from '../components/MarketplaceIcon.jsx';
-import RentalSearch from '../components/RentalSearch.jsx';
-
 import userDisplayStrings from '../constants/userDisplayStrings.jsx';
 import { marketplaceText } from '../constants/marketplaceConstants.js';
 import urls from '../constants/urls.js';
@@ -82,10 +80,6 @@ export default function Home() {
                                 bg-[#ad7a20]
                             "
                         />
-
-                        <div className="mt-10">
-                            <RentalSearch />
-                        </div>
                     </div>
                 </div>
             </section>

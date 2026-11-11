@@ -9,13 +9,14 @@ export const marketplaceText = {
     allCategories: 'All categories',
     browseTitle: 'Explore rentals',
     browseDescription:
-        'Choose a category or search by item and location.',
-    backToCategories: 'Back to categories',
-    clearFilters: 'Clear filters',
+        'Choose a category to explore rental listings.',
 
-    noResultsTitle: 'No matching listings yet',
+    clearFilters: 'View all listings',
+
+    noResultsTitle: 'No listings available yet',
+
     noResultsDescription:
-        'Try another search or explore a different category. More listings will appear as owners add their items.',
+        'Explore another category. More listings will appear as owners add their items.',
 
     unknownCategoryTitle: 'Category not found',
     unknownCategoryDescription:

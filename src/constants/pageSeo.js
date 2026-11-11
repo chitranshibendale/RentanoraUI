@@ -32,7 +32,7 @@ export const PAGE_SEO = {
     [urls.browse]: {
         title: 'Explore Rentals | Rentanora',
         description:
-            'Explore rental categories and search listings by item and location.',
+            'Explore furniture, electronics, appliances, clothing, homes and more by category on Rentanora.',
         indexable: false,
     },
 

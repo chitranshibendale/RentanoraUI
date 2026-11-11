@@ -1,7 +1,6 @@
 import { Link, useSearchParams } from 'react-router-dom';
 
 import ClothingCard from '../components/ClothingCard.jsx';
-import RentalSearch from '../components/RentalSearch.jsx';
 
 import {
     marketplaceText as text,
@@ -20,8 +19,6 @@ export default function Browse() {
     const [params] = useSearchParams();
 
     const categoryId = params.get(SEARCH_PARAMS.category) ?? '';
-    const query = (params.get(SEARCH_PARAMS.query) ?? '').trim();
-    const location = (params.get(SEARCH_PARAMS.location) ?? '').trim();
 
     const category = rentalCategories.find(
         item => item.id === categoryId,
@@ -29,26 +26,10 @@ export default function Browse() {
 
     const unknownCategory = Boolean(categoryId && !category);
 
-    const listings = rentalListings.filter(item => {
-        const itemCategory = rentalCategories.find(
-            entry => entry.id === item.categoryId,
-        );
-
-        const searchable =
-            `${item.name} ${itemCategory?.title ?? ''}`.toLowerCase();
-
-        return (
-            !unknownCategory &&
-            (!categoryId || item.categoryId === categoryId) &&
-            (!query || searchable.includes(query.toLowerCase())) &&
-            (
-                !location ||
-                (item.city ?? '')
-                    .toLowerCase()
-                    .includes(location.toLowerCase())
-            )
-        );
-    });
+    const listings = rentalListings.filter(item => (
+        !unknownCategory &&
+        (!categoryId || item.categoryId === categoryId)
+    ));
 
     function categoryLinkClass(isActive) {
         return `
@@ -105,13 +86,6 @@ export default function Browse() {
                         : text.browseDescription
                 }
             </p>
-
-            <RentalSearch
-                key={params.toString()}
-                query={query}
-                location={location}
-                category={unknownCategory ? '' : categoryId}
-            />
 
             <nav
                 aria-label={text.categoriesNavigation}
