@@ -9,9 +9,9 @@ export const SEO_ROBOTS = {
 
 export const PAGE_SEO = {
     [urls.home]: {
-        title: 'Rentanora | Rent Anything. Own Less. Live More.',
+        title: 'Rentanora | Affordable Rentals for Everyday Living',
         description:
-            'Rent furniture, electronics, appliances, clothing, tools, homes and more on Rentanora. Find what you need or list your own items for others to rent.',
+            'Explore affordable rentals for furniture, electronics, appliances, homes, clothing, tools and vehicles. Rent what you need or list your items on Rentanora.',
         indexable: true,
     },
 

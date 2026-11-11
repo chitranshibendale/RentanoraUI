@@ -7,7 +7,7 @@ export default function CategoryCard({ category, image, to }) {
         <Link
             to={to}
             className="
-                group block overflow-hidden rounded-2xl
+                group flex h-full flex-col overflow-hidden rounded-2xl
                 border border-solid border-[#e3d5c4]
                 bg-[#fffaf3] text-[#570b24] no-underline
                 shadow-sm transition duration-200
@@ -37,14 +37,14 @@ export default function CategoryCard({ category, image, to }) {
 
             <div
                 className="
-                    flex min-h-20 items-center justify-between
+                    flex min-h-28 flex-1 items-center justify-between
                     gap-3 px-4 py-4 lg:px-5
                 "
             >
                 <h3
                     className="
-                        m-0 text-lg font-semibold
-                        leading-snug lg:text-xl
+                        m-0 min-w-0 wrap-break-word text-base font-semibold
+                        leading-snug lg:text-lg
                     "
                 >
                     {category.title}

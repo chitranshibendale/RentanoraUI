@@ -11,11 +11,20 @@ export const homeImages = {
     categories: categoryImage,
 };
 
+// Match categories to their photographs in the existing image sheet.
+const categoryImagePositions = {
+    'home-essentials': '0% 0%',
+    'homes-spaces': '100% 0%',
+    clothing: '0% 100%',
+    'tools-equipment': '33.333333% 100%',
+    vehicles: '66.666667% 100%',
+};
+
 export const rentalCategories =
-    userDisplayStrings.home.categories.map((category, index) => ({
+    userDisplayStrings.home.categories.map(category => ({
         ...category,
         imagePosition:
-            `${((index % 4) / 3) * 100}% ${Math.floor(index / 4) * 100}%`,
+            categoryImagePositions[category.id] ?? '0% 0%',
     }));
 
 // Use the existing clothing data as an example for the UI.

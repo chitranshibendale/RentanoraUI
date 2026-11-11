@@ -21,37 +21,20 @@ const userDisplayStrings = {
         title: 'Rent what you need.',
         titleSecondLine: 'Share what you own.',
         subtitle:
-            'Furniture, electronics, clothing, homes and more. Find your next rental in one place.',
+            'Discover affordable rental options for furniture, electronics, appliances, homes, clothing, tools and vehicles. Enjoy what you need without buying it all.',
 
         heroImageAlt:
             'An armchair, side table and camera representing everyday rentals',
 
-        search: {
-            label: 'Search rentals',
-            placeholder: 'What would you like to rent?',
-            locationLabel: 'Rental location',
-            locationPlaceholder: 'Choose location',
-            submit: 'Search',
-        },
-
-        categoriesTitle: 'What would you like to rent?',
-        categoriesSubtitle: 'Choose a category to start exploring.',
+        categoriesTitle: 'More possibilities. Within your budget.',
+        categoriesSubtitle:
+            'Choose a category and explore rentals that suit your needs.',
 
         categories: [
             {
-                id: 'furniture',
-                title: 'Furniture',
+                id: 'home-essentials',
+                title: 'Furniture, Electronics & Appliances',
                 imageAlt: 'Comfortable seating and a wooden table',
-            },
-            {
-                id: 'electronics',
-                title: 'Electronics',
-                imageAlt: 'A television, camera and headphones',
-            },
-            {
-                id: 'appliances',
-                title: 'Appliances',
-                imageAlt: 'A refrigerator and washing machine',
             },
             {
                 id: 'homes-spaces',
@@ -73,39 +56,34 @@ const userDisplayStrings = {
                 title: 'Vehicles',
                 imageAlt: 'A bicycle and scooter',
             },
-            {
-                id: 'sports-outdoors',
-                title: 'Sports & Outdoors',
-                imageAlt: 'A camping tent and sports equipment',
-            },
         ],
 
-        ownerTitle: 'Something sitting unused?',
+        ownerTitle: 'Have something others could use?',
         ownerDescription:
-            'Give your belongings a second life. List them on Rentanora.',
+            'Give your unused items a new purpose. Help someone rent affordably while creating an opportunity to earn.',
         ownerButton: 'List an item',
         ownerImageAlt:
-            'An armchair, camera and plant ready for their next home',
+            'An armchair, camera and plant representing items owners can share',
 
-        stepsTitle: 'Renting made simple',
+        stepsTitle: 'A simpler way to rent',
         steps: [
             {
                 id: 'explore',
-                title: 'Explore a category',
+                title: 'Choose your category',
                 description:
-                    'Browse rental categories to find what you need.',
+                    'Explore the things you need for your home, plans or everyday life.',
             },
             {
                 id: 'find',
-                title: 'Find your rental',
+                title: 'Find your budget fit',
                 description:
-                    'Compare listings, locations and rental details.',
+                    'Review rental prices, locations and item details to find an option that suits you.',
             },
             {
                 id: 'connect',
-                title: 'Connect with the owner',
+                title: 'Agree and arrange',
                 description:
-                    'Confirm availability, dates and rental arrangements.',
+                    'Connect with the owner to confirm availability, rental costs and collection arrangements.',
             },
         ],
 
@@ -114,13 +92,13 @@ const userDisplayStrings = {
     footer: {
         aboutTitle: 'About Us',
         aboutDescription:
-            'Rentanora brings renters and item owners together. Find what you need, share what you own and give everyday items more opportunities to be used.',
+            'Make your budget go further with Rentanora. Explore affordable rental options for everyday needs, or share what you own with others.',
         supportTitle: 'Support',
         help: 'Help & FAQs',
         contact: 'Contact Us',
         newsletterTitle: 'Stay in the Loop',
         newsletterDescription:
-            'Get updates on new listings, categories and rental offers.',
+            'Stay updated on new listings and rental options that fit your budget.',
         emailLabel: 'Email address',
         emailPlaceholder: 'Enter your email',
         subscribe: 'Subscribe',
