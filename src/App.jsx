@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import {
     Link,
+    Navigate,
     Route,
     Routes,
     useLocation,
@@ -13,9 +14,8 @@ import Seo from './components/Seo.jsx';
 import Home from './pages/Home.jsx';
 import Browse from './pages/Browse.jsx';
 import About from './pages/About.jsx';
-import SignIn from './pages/SignIn.jsx';
 import HowItWorks from './pages/HowItWorks.jsx';
-import SignUp from './pages/SignUp.jsx';
+import AuthPage from './pages/AuthPage.jsx';
 
 import urls from './constants/urls.js';
 import { marketplaceText } from './constants/marketplaceConstants.js';
@@ -98,12 +98,18 @@ export default function App() {
 
                     <Route
                         path={urls.signIn}
-                        element={<SignIn />}
+                        element={<AuthPage />}
                     />
 
                     <Route
                         path={urls.signUp}
-                        element={<SignUp />}
+                        element={
+                            <Navigate
+                                to={urls.signIn}
+                                replace
+                                state={{ authMode: 'signup' }}
+                            />
+                        }
                     />
 
                     <Route

@@ -1,4 +1,7 @@
 const paths = {
+    chevronDown: [
+        'm6 9 6 6 6-6',
+    ],
     search: [
         'M21 21l-4.4-4.4',
         'M19 11a8 8 0 1 1-16 0 8 8 0 0 1 16 0',

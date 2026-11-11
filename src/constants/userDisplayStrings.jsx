@@ -19,6 +19,7 @@ const userDisplayStrings = {
     },
     home: {
         title: 'Rent what you need.',
+        launchLabel: 'Launching soon',
         titleSecondLine: 'Share what you own.',
         subtitle:
             'Discover affordable rental options for furniture, electronics, appliances, homes, clothing, tools and vehicles. Enjoy what you need without buying it all.',
@@ -360,19 +361,41 @@ const userDisplayStrings = {
 
         phoneLabel: 'Phone number',
         phonePlaceholder: 'Enter your phone number',
+        phoneHint:
+            'Select your country code, then enter your number without the country code.',
 
         firstNameLabel: 'First name',
-        firstNamePlaceholder: 'Enter your first name',
+        firstNamePlaceholder: 'First name',
 
         lastNameLabel: 'Last name',
-        lastNamePlaceholder: 'Enter your last name',
+        lastNamePlaceholder: 'Last name',
+
+        middleNameLabel: 'Middle name',
+        middleNamePlaceholder: 'Optional',
+
+        countryLabel: 'Country',
+        countryPlaceholder: 'Select your country',
+        phoneCountryCodeLabel: 'Country calling code',
+
+        stateLabel: 'State',
+        statePlaceholder: 'Select your state',
+        stateCountryHint: 'Select your country first',
+        stateManualPlaceholder: 'Enter your state or region',
+
+        pincodeLabel: 'Pincode / postal code',
+        pincodePlaceholder: 'Enter your postal code',
+        pincodeInvalid:
+            'Enter a valid pincode or postal code for the selected country.',
 
         emailLabel: 'Email address',
         emailPlaceholder: 'Enter your email address',
         usernameNote: 'Your email address will be your username.',
 
         cityLabel: 'City',
-        cityPlaceholder: 'Enter your city',
+        cityPlaceholder: 'Select your city',
+        cityStateHint: 'Select your state first',
+        cityManualPlaceholder: 'Enter your city',
+        cityOtherOption: 'My city is not listed',
 
         passwordLabel: 'Password',
         passwordPlaceholder: 'Create a password',
