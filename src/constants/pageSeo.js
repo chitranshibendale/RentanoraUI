@@ -42,6 +42,13 @@ export const PAGE_SEO = {
             'Sign in to your Rentanora account to get started.',
         indexable: false,
     },
+
+    [urls.signUp]: {
+        title: 'Create an Account | Rentanora',
+        description:
+            'Create your Rentanora account to start renting and sharing items.',
+        indexable: false,
+    },
 };
 
 export const NOT_FOUND_SEO = {

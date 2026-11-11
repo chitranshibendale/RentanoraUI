@@ -26,7 +26,7 @@ const userDisplayStrings = {
         heroImageAlt:
             'An armchair, side table and camera representing everyday rentals',
 
-        categoriesTitle: 'More possibilities. Within your budget.',
+        categoriesTitle: 'What would you like to rent?',
         comingSoon: 'Coming soon',
 
         categories: [
@@ -280,6 +280,44 @@ const userDisplayStrings = {
                     'Check the returned item and prepare it for its next rental.',
             },
         ],
+    },
+    signUp: {
+        eyebrow: 'JOIN RENTANORA',
+        headline: 'Rent what you need. Share what you own.',
+        description:
+            'Join Rentanora to explore affordable rentals and connect with item owners.',
+
+        title: 'Create your account',
+
+        phoneLabel: 'Phone number',
+        phonePlaceholder: 'Enter your phone number',
+
+        firstNameLabel: 'First name',
+        firstNamePlaceholder: 'Enter your first name',
+
+        lastNameLabel: 'Last name',
+        lastNamePlaceholder: 'Enter your last name',
+
+        emailLabel: 'Email address',
+        emailPlaceholder: 'Enter your email address',
+        usernameNote: 'Your email address will be your username.',
+
+        cityLabel: 'City',
+        cityPlaceholder: 'Enter your city',
+
+        passwordLabel: 'Password',
+        passwordPlaceholder: 'Create a password',
+        showPassword: 'Show password',
+        hidePassword: 'Hide password',
+
+        submit: 'Create account',
+        submitting: 'Creating your account…',
+
+        alreadyHaveAccount: 'Already have an account?',
+        signIn: 'Sign in',
+
+        signupUnavailable:
+            'Sign-up is coming soon. Your account has not been created yet.',
     },
     signIn: {
         submitting: 'Signing in…',

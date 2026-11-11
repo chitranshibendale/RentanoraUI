@@ -15,6 +15,7 @@ import Browse from './pages/Browse.jsx';
 import About from './pages/About.jsx';
 import SignIn from './pages/SignIn.jsx';
 import HowItWorks from './pages/HowItWorks.jsx';
+import SignUp from './pages/SignUp.jsx';
 
 import urls from './constants/urls.js';
 import { marketplaceText } from './constants/marketplaceConstants.js';
@@ -97,6 +98,11 @@ export default function App() {
                     <Route
                         path={urls.signIn}
                         element={<SignIn />}
+                    />
+
+                    <Route
+                        path={urls.signUp}
+                        element={<SignUp />}
                     />
 
                     <Route

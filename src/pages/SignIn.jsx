@@ -5,7 +5,7 @@ import '../styles/SignIn.css';
 import signInImage from '../assets/signin-background.png';
 import { useAuth } from '../context/AuthContext.jsx';
 import urls from '../constants/urls.js';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 
 export default function SignIn() {
     const navigate = useNavigate();
@@ -159,10 +159,13 @@ export default function SignIn() {
                     </div>
 
                     <p className="signin-register">
-                        {text.noAccount}
-                        <button type="button" disabled>
+                        {text.noAccount}{' '}
+                        <Link
+                            to={urls.signUp}
+                            className="font-semibold text-[#570b24] underline underline-offset-4"
+                        >
                             {text.signUp}
-                        </button>
+                        </Link>
                     </p>
                 </form>
             </div>
