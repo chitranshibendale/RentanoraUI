@@ -36,6 +36,13 @@ export const PAGE_SEO = {
         indexable: false,
     },
 
+    [urls.help]: {
+        title: 'Help & FAQs | Rentanora',
+        description:
+            'Find answers about Rentanora rentals, available categories, listing enquiries, payments, collection and returns. Contact our team on WhatsApp for help.',
+        indexable: true,
+    },
+
     [urls.signIn]: {
         title: 'Sign In | Rentanora',
         description:

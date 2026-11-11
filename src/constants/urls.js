@@ -7,6 +7,8 @@ const urls = {
     browse: '/browse',
     categories: '/#categories',
     listGuide: '/how-it-works#list-guide',
+    whatsapp: 'https://wa.me/917795485656',
+    help: '/help',
 };
 
 export default urls;

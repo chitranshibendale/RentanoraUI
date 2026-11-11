@@ -19,6 +19,7 @@ import SignUp from './pages/SignUp.jsx';
 
 import urls from './constants/urls.js';
 import { marketplaceText } from './constants/marketplaceConstants.js';
+import Help from "./pages/Help.jsx";
 
 function RouteScroll() {
     const { pathname, search, hash } = useLocation();
@@ -108,6 +109,11 @@ export default function App() {
                     <Route
                         path={urls.howItWorks}
                         element={<HowItWorks />}
+                    />
+
+                    <Route
+                        path={urls.help}
+                        element={<Help />}
                     />
 
                     <Route

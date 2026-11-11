@@ -60,10 +60,26 @@ export default function Footer({ links = {} }) {
                     <ul className="footer-support-list">
                         {supportLinks.map(({ key, label, icon }) => (
                             <li key={key}>
-                <span className="footer-support-icon" aria-hidden="true">
-                  {icon}
-                </span>
-                                <FooterLink href={links[key]}>{label}</FooterLink>
+                        <span
+                            className="footer-support-icon"
+                            aria-hidden="true"
+                        >
+                            {icon}
+                        </span>
+
+                                {key === 'help' ? (
+                                    <Link to={urls.help}>
+                                        {label}
+                                    </Link>
+                                ) : (
+                                    <FooterLink
+                                        href={urls.whatsapp}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                    >
+                                        {label}
+                                    </FooterLink>
+                                )}
                             </li>
                         ))}
                     </ul>
@@ -120,7 +136,9 @@ export default function Footer({ links = {} }) {
                 <ul className="footer-policy-list">
                     {policyLinks.map(({ key, label }) => (
                         <li key={key}>
-                            <FooterLink href={links[key]}>{label}</FooterLink>
+                            <FooterLink href={links[key]}>
+                                {label}
+                            </FooterLink>
                         </li>
                     ))}
                 </ul>

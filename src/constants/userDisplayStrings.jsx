@@ -99,6 +99,75 @@ const userDisplayStrings = {
 
         exploreClothes: 'Explore Clothing',
     },
+    help: {
+        eyebrow: 'HERE TO HELP',
+        title: 'Help & Frequently Asked Questions',
+        description:
+            'Find answers about exploring rentals, listing items and getting started with Rentanora.',
+
+        items: [
+            {
+                id: 'about-rentanora',
+                question: 'What is Rentanora?',
+                answer:
+                    'Rentanora is a rental marketplace that brings renters and item owners together. Our goal is to make everyday needs more affordable by helping people rent what they need and share what they own.',
+            },
+            {
+                id: 'available-categories',
+                question: 'What can I rent on Rentanora?',
+                answer:
+                    'Clothing & Accessories is currently open for browsing. Furniture, Electronics & Appliances, Homes & Spaces, Tools & Equipment, and Vehicles are coming soon.',
+            },
+            {
+                id: 'rental-availability',
+                question: 'How do I check whether an item is available?',
+                answer:
+                    'Open Clothing & Accessories and explore the listings. Contact us on WhatsApp with the item name, your city and your preferred rental dates so we can help with your enquiry.',
+            },
+            {
+                id: 'rental-pricing',
+                question: 'How much does renting cost?',
+                answer:
+                    'Rental prices vary by item and rental duration. Check the price shown on the listing and confirm the total cost, rental period and any additional charges before making arrangements.',
+            },
+            {
+                id: 'list-an-item',
+                question: 'How can I list my own item?',
+                answer:
+                    'Contact us on WhatsApp with the item details, photos, city and your expected rental price. We can explain the current listing process and which categories are accepting enquiries.',
+            },
+            {
+                id: 'payments-deposits',
+                question: 'How do payments and security deposits work?',
+                answer:
+                    'Online checkout is not currently available on Rentanora. Confirm payment arrangements and whether a refundable security deposit applies before agreeing to a rental.',
+            },
+            {
+                id: 'collection-return',
+                question: 'How are collection and returns arranged?',
+                answer:
+                    'Confirm the collection location, return date and any delivery options before the rental begins. Arrangements can vary by item and owner.',
+            },
+            {
+                id: 'changes-cancellations',
+                question: 'What if I need to change or cancel a rental?',
+                answer:
+                    'Contact the owner as early as possible. Confirm cancellation, refund and date-change terms before agreeing to rent, as these can vary between arrangements.',
+            },
+            {
+                id: 'rental-problem',
+                question: 'What should I do if there is a problem?',
+                answer:
+                    'Contact us on WhatsApp with the item name and a description of the issue. Include relevant photos where helpful so we can understand your enquiry.',
+            },
+        ],
+
+        contactTitle: 'Still have a question?',
+        contactDescription:
+            'Chat with us on WhatsApp for help with listings, availability or getting started.',
+        contactButton: 'Chat with us on WhatsApp',
+        browseButton: 'Explore categories',
+    },
     footer: {
         aboutTitle: 'About Us',
         aboutDescription:
