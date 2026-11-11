@@ -1,4 +1,4 @@
-import rackImage from '../assets/about-rack.png';
+import aboutImage from '../assets/about-rentals.webp';
 import founderImage from '../assets/chitranshi.jpeg';
 import userDisplayStrings from '../constants/userDisplayStrings.jsx';
 import urls from '../constants/urls.js';
@@ -28,7 +28,7 @@ export default function About() {
 
                 <img
                     className="about-hero-image"
-                    src={rackImage}
+                    src={aboutImage}
                     alt=""
                 />
             </section>

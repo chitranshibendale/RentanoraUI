@@ -54,7 +54,7 @@ export default function Header() {
         <header
             className="
                 border-0 border-b border-solid
-                border-[#e3d5c4] bg-[#faf7f2]
+                border-[#e3d5c4] bg-[var(--color-header-footer)]
             "
         >
             <div
