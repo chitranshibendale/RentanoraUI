@@ -52,7 +52,7 @@ export default function HomeQuickActions() {
                 <div className="grid gap-4 md:grid-cols-3">
                     <a
                         href="#categories"
-                        className={`${cardClassName} bg-[#e8bcb6]`}
+                        className={`${cardClassName} bg-[#f2d7d3]`}
                     >
                         <span className={iconClassName}>
                             <MarketplaceIcon name="calendar" />
@@ -72,7 +72,7 @@ export default function HomeQuickActions() {
 
                     <div
                         aria-disabled="true"
-                        className={`${cardClassName} bg-[#bdcc9e]`}
+                        className={`${cardClassName} bg-[#dce5c9]`}
                     >
                         <span className={iconClassName}>
                             <MarketplaceIcon name="search" />
@@ -90,7 +90,7 @@ export default function HomeQuickActions() {
 
                     <Link
                         to={urls.listGuide}
-                        className={`${cardClassName} bg-[#edc395]`}
+                        className={`${cardClassName} bg-[#f8e1c6]`}
                     >
                         <span className={iconClassName}>
                             <MarketplaceIcon name="plus" />
