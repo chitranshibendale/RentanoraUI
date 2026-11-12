@@ -5,6 +5,8 @@ import MarketplaceIcon from '../components/MarketplaceIcon.jsx';
 import userDisplayStrings from '../constants/userDisplayStrings.jsx';
 import { marketplaceText } from '../constants/marketplaceConstants.js';
 import urls from '../constants/urls.js';
+import HomeQuickActions from '../components/home/HomeQuickActions.jsx';
+import { useAuth } from '../context/AuthContext.jsx';
 
 import {
     categoryUrl,
@@ -16,6 +18,7 @@ const stepIcons = ['search', 'calendar', 'chat'];
 
 export default function Home() {
     const text = userDisplayStrings.home;
+    const { user } = useAuth();
 
     return (
         <article className="bg-[#faf7f2] text-[#30251f]">
@@ -93,6 +96,8 @@ export default function Home() {
                     </div>
                 </div>
             </section>
+
+            {user && <HomeQuickActions />}
 
             <section
                 id="categories"

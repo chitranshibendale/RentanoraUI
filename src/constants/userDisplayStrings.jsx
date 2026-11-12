@@ -27,6 +27,16 @@ const userDisplayStrings = {
         heroImageAlt:
             'An armchair, side table and camera representing everyday rentals',
 
+        quickActions: {
+            title: 'What do you want to do today?',
+            rentTitle: 'Rent an Item',
+            rentDescription: 'Find something you need',
+            buyTitle: 'Buy an Item',
+            buyDescription: 'Coming soon',
+            listTitle: 'List Your Item',
+            listDescription: 'Share your items with others',
+        },
+
         categoriesTitle: 'What would you like to rent?',
         comingSoon: 'Coming soon',
 
