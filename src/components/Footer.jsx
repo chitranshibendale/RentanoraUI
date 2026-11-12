@@ -86,6 +86,7 @@ export default function Footer({ links = {} }) {
 
                 <section className="footer-newsletter">
                     <h2 className="footer-heading">{text.newsletterTitle}</h2>
+                    <p>{text.newsletterDescription}</p>
 
                     <ul className="footer-social-list">
                         {socialLinks.map(({ key, label, symbol, href }) => (
@@ -98,7 +99,23 @@ export default function Footer({ links = {} }) {
                                     target="_blank"
                                     rel="noopener noreferrer"
                                 >
-                                    <span aria-hidden="true">{symbol}</span>
+                                    {key === 'instagram' ? (
+                                        <svg
+                                            aria-hidden="true"
+                                            width="24"
+                                            height="24"
+                                            viewBox="0 0 24 24"
+                                            fill="none"
+                                            stroke="currentColor"
+                                            strokeWidth="1.8"
+                                        >
+                                            <rect x="3" y="3" width="18" height="18" rx="5" />
+                                            <circle cx="12" cy="12" r="4" />
+                                            <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+                                        </svg>
+                                    ) : (
+                                        <span aria-hidden="true">{symbol}</span>
+                                    )}
                                 </a>
                             </li>
                         ))}

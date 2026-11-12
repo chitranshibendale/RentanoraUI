@@ -189,7 +189,7 @@ const userDisplayStrings = {
         contact: 'Contact Us',
         newsletterTitle: 'Stay in the Loop',
         newsletterDescription:
-            'Stay updated on new listings and rental options that fit your budget.',
+            'Follow Rentanora for updates on new listings, rental options and more.',
         emailLabel: 'Email address',
         emailPlaceholder: 'Enter your email',
         subscribe: 'Subscribe',
