@@ -12,6 +12,7 @@ const userDisplayStrings = {
         navigationLabel: 'Main navigation',
         featureInProgress: 'Feature in progress',
         signedIn: 'Signed in',
+        earn: 'Earn with Rentanora',
         checkingSession: 'Checking session…',
         signOut: 'Sign Out',
         signingOut: 'Signing out…',

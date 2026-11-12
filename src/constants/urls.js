@@ -9,6 +9,7 @@ const urls = {
     listGuide: '/how-it-works#list-guide',
     whatsapp: 'https://wa.me/917795485656',
     help: '/help',
+    earn: '/earn',
 };
 
 export default urls;

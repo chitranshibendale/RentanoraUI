@@ -1,0 +1,204 @@
+import { Link } from 'react-router-dom';
+
+import MarketplaceIcon from '../components/MarketplaceIcon.jsx';
+import text from '../constants/earnPageStrings.js';
+import urls from '../constants/urls.js';
+import { homeImages } from '../data/rentalCatalog.js';
+
+const ways = [
+    {
+        id: 'rent',
+        icon: 'calendar',
+        title: text.rentTitle,
+        description: text.rentDescription,
+        background: 'bg-[#f2d7d3]',
+    },
+    {
+        id: 'sell',
+        icon: 'plus',
+        title: text.sellTitle,
+        description: text.sellDescription,
+        background: 'bg-[#dce5c9]',
+    },
+];
+
+const stepIcons = ['plus', 'calendar', 'chat', 'arrow'];
+
+export default function Earn() {
+    return (
+        <article className="bg-[#faf7f2] text-[#30251f]">
+            <section className="relative isolate overflow-hidden bg-[#f7f0e7]">
+                <img
+                    src={homeImages.hero}
+                    alt=""
+                    className="
+                        absolute inset-0 -z-20 h-full w-full
+                        object-cover object-right opacity-30 lg:opacity-100
+                    "
+                />
+
+                <div
+                    aria-hidden="true"
+                    className="
+                        absolute inset-0 -z-10 bg-linear-to-r
+                        from-[#faf7f2] via-[#faf7f2]/90
+                        to-[#faf7f2]/10 lg:via-[#faf7f2]/75
+                    "
+                />
+
+                <div className="mx-auto max-w-[1440px] px-5 py-16 sm:px-8 lg:px-12 lg:py-24">
+                    <div className="max-w-[650px]">
+                        <p
+                            className="
+                                inline-flex rounded-full bg-[#f2e4ce]
+                                px-4 py-2 font-sans text-sm font-semibold
+                                uppercase tracking-wide text-[#85520e]
+                            "
+                        >
+                            {text.badge}
+                        </p>
+
+                        <h1 className="mt-5 mb-0 text-[clamp(2.5rem,5vw,4.5rem)] font-semibold leading-tight text-[#570b24]">
+                            {text.title}
+                        </h1>
+
+                        <p className="mt-5 max-w-xl font-sans text-lg leading-relaxed">
+                            {text.description}
+                        </p>
+
+                        <div className="mt-7 flex flex-wrap gap-3">
+                            <Link
+                                to={urls.howItWorks}
+                                className="
+                                    inline-flex items-center gap-2 rounded-xl
+                                    bg-[#570b24] px-5 py-3 font-sans font-semibold
+                                    text-white no-underline hover:bg-[#760f32]
+                                "
+                            >
+                                {text.startButton}
+                                <MarketplaceIcon name="arrow" />
+                            </Link>
+
+                            <a
+                                href="#earning-steps"
+                                className="
+                                    inline-flex items-center rounded-xl
+                                    border border-solid border-[#570b24]
+                                    px-5 py-3 font-sans font-semibold
+                                    text-[#570b24] no-underline
+                                "
+                            >
+                                {text.howButton}
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section className="mx-auto max-w-[1440px] px-5 py-12 sm:px-8 lg:px-12">
+                <h2 className="m-0 text-center text-3xl font-semibold text-[#570b24] sm:text-4xl">
+                    {text.waysTitle}
+                </h2>
+
+                <p className="mt-4 text-center font-sans text-sm text-[#62554d]">
+                    {text.availabilityNote}
+                </p>
+
+                <div className="mt-7 grid gap-5 md:grid-cols-2">
+                    {ways.map(way => (
+                        <div
+                            key={way.id}
+                            className={`${way.background} rounded-3xl p-6 sm:p-8`}
+                        >
+                            <div className="flex items-start gap-4">
+                                <span
+                                    className="
+                                        flex h-14 w-14 shrink-0 items-center
+                                        justify-center rounded-xl bg-white/60
+                                        text-[#570b24]
+                                    "
+                                >
+                                    <MarketplaceIcon name={way.icon} />
+                                </span>
+
+                                <div>
+                                    <h3 className="m-0 text-2xl font-semibold text-[#570b24]">
+                                        {way.title}
+                                    </h3>
+
+                                    <p className="mt-2 font-sans leading-relaxed">
+                                        {way.description}
+                                    </p>
+
+                                    <span
+                                        className="
+                                            mt-3 inline-block rounded-full
+                                            bg-white/60 px-4 py-2 font-sans
+                                            text-sm font-semibold text-[#570b24]
+                                        "
+                                    >
+                                        {text.comingSoon}
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    ))}
+                </div>
+            </section>
+
+            <section
+                id="earning-steps"
+                className="mx-auto max-w-[1440px] scroll-mt-6 px-5 pb-16 sm:px-8 lg:px-12"
+            >
+                <h2 className="m-0 text-center text-3xl font-semibold text-[#570b24] sm:text-4xl">
+                    {text.stepsTitle}
+                </h2>
+
+                <ol className="mt-8 grid list-none gap-4 p-0 sm:grid-cols-2 lg:grid-cols-4">
+                    {text.steps.map((step, index) => (
+                        <li
+                            key={step.title}
+                            className="rounded-2xl bg-[#f6eadc] p-5"
+                        >
+                            <span
+                                className="
+                                    flex h-9 w-9 items-center justify-center
+                                    rounded-full bg-[#ad7a20] font-sans
+                                    font-bold text-white
+                                "
+                            >
+                                {index + 1}
+                            </span>
+
+                            <div className="mt-4 text-[#570b24]">
+                                <MarketplaceIcon name={stepIcons[index]} />
+                            </div>
+
+                            <h3 className="mt-3 mb-0 text-xl font-semibold text-[#570b24]">
+                                {step.title}
+                            </h3>
+
+                            <p className="mt-2 mb-0 font-sans text-sm leading-relaxed">
+                                {step.description}
+                            </p>
+                        </li>
+                    ))}
+                </ol>
+
+                <ul
+                    className="
+                        mt-6 grid list-none gap-3 rounded-2xl bg-[#f6eadc]
+                        px-6 py-5 text-center text-[#570b24]
+                        sm:grid-cols-3
+                    "
+                >
+                    {text.benefits.map(benefit => (
+                        <li key={benefit} className="font-semibold">
+                            {benefit}
+                        </li>
+                    ))}
+                </ul>
+            </section>
+        </article>
+    );
+}

@@ -89,7 +89,7 @@ export default function HomeQuickActions() {
                     </div>
 
                     <Link
-                        to={urls.listGuide}
+                        to={urls.earn}
                         className={`${cardClassName} bg-[#f8e1c6]`}
                     >
                         <span className={iconClassName}>
