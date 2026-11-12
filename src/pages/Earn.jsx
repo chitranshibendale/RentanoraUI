@@ -3,11 +3,14 @@ import { Link } from 'react-router-dom';
 import MarketplaceIcon from '../components/MarketplaceIcon.jsx';
 import text from '../constants/earnPageStrings.js';
 import urls from '../constants/urls.js';
-import { homeImages } from '../data/rentalCatalog.js';
+import earnHero from '../assets/earn-hero.webp';
+import earnRent from '../assets/earn-rent.webp';
+import earnSell from '../assets/earn-sell.webp';
 
 const ways = [
     {
         id: 'rent',
+        image: earnRent,
         icon: 'calendar',
         title: text.rentTitle,
         description: text.rentDescription,
@@ -15,6 +18,7 @@ const ways = [
     },
     {
         id: 'sell',
+        image: earnSell,
         icon: 'plus',
         title: text.sellTitle,
         description: text.sellDescription,
@@ -29,11 +33,12 @@ export default function Earn() {
         <article className="bg-[#faf7f2] text-[#30251f]">
             <section className="relative isolate overflow-hidden bg-[#f7f0e7]">
                 <img
-                    src={homeImages.hero}
+                    src={earnHero}
                     alt=""
+                    fetchPriority="high"
                     className="
                         absolute inset-0 -z-20 h-full w-full
-                        object-cover object-right opacity-30 lg:opacity-100
+                        object-cover object-right opacity-40 lg:opacity-100
                     "
                 />
 
@@ -41,8 +46,8 @@ export default function Earn() {
                     aria-hidden="true"
                     className="
                         absolute inset-0 -z-10 bg-linear-to-r
-                        from-[#faf7f2] via-[#faf7f2]/90
-                        to-[#faf7f2]/10 lg:via-[#faf7f2]/75
+                        from-[#faf7f2] via-[#faf7f2]/85
+                        to-transparent lg:via-[#faf7f2]/45
                     "
                 />
 
@@ -108,9 +113,17 @@ export default function Earn() {
                     {ways.map(way => (
                         <div
                             key={way.id}
-                            className={`${way.background} rounded-3xl p-6 sm:p-8`}
+                            className={`${way.background} flex flex-col gap-5 rounded-3xl p-4 sm:flex-row sm:items-center`}
                         >
-                            <div className="flex items-start gap-4">
+                            <img
+                                src={way.image}
+                                alt=""
+                                loading="lazy"
+                                width="640"
+                                height="480"
+                                className="h-48 w-full rounded-2xl object-cover sm:w-[38%]"
+                            />
+                            <div className="flex flex-1 items-start gap-4">
                                 <span
                                     className="
                                         flex h-14 w-14 shrink-0 items-center
