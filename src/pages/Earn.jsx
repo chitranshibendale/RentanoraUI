@@ -26,7 +26,8 @@ const ways = [
     },
 ];
 
-const stepIcons = ['plus', 'calendar', 'chat', 'arrow'];
+const stepIcons = ['upload', 'coins', 'users', 'wallet'];
+const benefitIcons = ['shieldCheck', 'tag', 'sliders'];
 
 export default function Earn() {
     return (
@@ -171,43 +172,63 @@ export default function Earn() {
                     {text.steps.map((step, index) => (
                         <li
                             key={step.title}
-                            className="rounded-2xl bg-[#f6eadc] p-5"
+                            className="relative flex items-start gap-4 rounded-2xl bg-[#f6eadc] p-5"
                         >
+            <span
+                className="
+                    absolute -top-3 left-5 flex h-8 w-8 items-center
+                    justify-center rounded-full bg-[#ad7a20]
+                    font-sans font-bold text-white
+                "
+            >
+                {index + 1}
+            </span>
+
                             <span
                                 className="
-                                    flex h-9 w-9 items-center justify-center
-                                    rounded-full bg-[#ad7a20] font-sans
-                                    font-bold text-white
-                                "
+                    mt-3 flex h-14 w-14 shrink-0 items-center justify-center
+                    rounded-xl bg-[#f9e8d1] text-[#570b24]
+                "
                             >
-                                {index + 1}
-                            </span>
+                <MarketplaceIcon
+                    name={stepIcons[index]}
+                    className="h-9 w-9"
+                />
+            </span>
 
-                            <div className="mt-4 text-[#570b24]">
-                                <MarketplaceIcon name={stepIcons[index]} />
+                            <div className="pt-3">
+                                <h3 className="m-0 text-xl font-semibold leading-tight text-[#570b24]">
+                                    {step.title}
+                                </h3>
+
+                                <p className="mt-2 mb-0 font-sans text-sm leading-relaxed">
+                                    {step.description}
+                                </p>
                             </div>
-
-                            <h3 className="mt-3 mb-0 text-xl font-semibold text-[#570b24]">
-                                {step.title}
-                            </h3>
-
-                            <p className="mt-2 mb-0 font-sans text-sm leading-relaxed">
-                                {step.description}
-                            </p>
                         </li>
                     ))}
                 </ol>
-
                 <ul
                     className="
-                        mt-6 grid list-none gap-3 rounded-2xl bg-[#f6eadc]
-                        px-6 py-5 text-center text-[#570b24]
-                        sm:grid-cols-3
+                        mt-6 grid list-none gap-4 rounded-2xl bg-[#f6eadc]
+                        px-6 py-5 text-[#570b24] sm:grid-cols-3 sm:gap-0
                     "
-                >
-                    {text.benefits.map(benefit => (
-                        <li key={benefit} className="font-semibold">
-                            {benefit}
+                    >
+                    {text.benefits.map((benefit, index) => (
+                        <li
+                            key={benefit}
+                            className={`
+                                relative flex items-center justify-center gap-3 font-semibold
+                                ${index > 0
+                                                ? 'sm:before:absolute sm:before:left-0 sm:before:top-1/2 sm:before:h-6 sm:before:w-px sm:before:-translate-y-1/2 sm:before:bg-[#c48a32] sm:before:content-[""]'
+                                                : ''}
+                            `}
+                        >
+                            <MarketplaceIcon
+                                name={benefitIcons[index]}
+                                className="h-8 w-8 text-[#a96814]"
+                            />
+                            <span>{benefit}</span>
                         </li>
                     ))}
                 </ul>

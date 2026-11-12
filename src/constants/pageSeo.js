@@ -29,6 +29,13 @@ export const PAGE_SEO = {
         indexable: true,
     },
 
+    [urls.earn]: {
+        title: 'Earn with Rentanora | Rent or Sell Your Items',
+        description:
+            'Learn how to share your items for rent or sale on Rentanora. Listing and selling features are coming soon.',
+        indexable: true,
+    },
+
     [urls.browse]: {
         title: 'Explore Rentals | Rentanora',
         description:

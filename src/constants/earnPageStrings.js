@@ -26,12 +26,12 @@ const earnPageStrings = {
             description: 'Choose your price and terms.',
         },
         {
-            title: 'Connect with people',
-            description: 'Discuss availability and arrangements.',
+            title: 'Connect with interested people',
+            description: 'Discuss availability and arrangements with interested people.',
         },
         {
-            title: 'Complete the transaction',
-            description: 'Agree on the details with the other person.',
+            title: 'Get paid',
+            description: 'Agree on payment and transaction details with the other person.',
         },
     ],
 
