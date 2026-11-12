@@ -10,6 +10,9 @@ const urls = {
     whatsapp: 'https://wa.me/917795485656',
     help: '/help',
     earn: '/earn',
+    youtube: 'https://www.youtube.com/@rentanora',
+    linkedin: 'https://www.linkedin.com/company/rentanora/',
+    instagram: 'https://www.instagram.com/rentanora/',
 };
 
 export default urls;

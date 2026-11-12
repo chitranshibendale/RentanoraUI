@@ -23,10 +23,9 @@ export default function Footer({ links = {} }) {
     ];
 
     const socialLinks = [
-        { key: 'instagram', label: text.instagram, symbol: '◎' },
-        { key: 'youtube', label: text.youtube, symbol: '▶' },
-        { key: 'pinterest', label: text.pinterest, symbol: 'P' },
-        { key: 'linkedin', label: text.linkedin, symbol: 'in' },
+        { key: 'youtube', label: text.youtube, symbol: '▶', href: urls.youtube },
+        { key: 'linkedin', label: text.linkedin, symbol: 'in', href: urls.linkedin },
+        { key: 'instagram', label: text.instagram, symbol: '◎', href: urls.instagram },
     ];
 
     const policyLinks = [
@@ -87,43 +86,20 @@ export default function Footer({ links = {} }) {
 
                 <section className="footer-newsletter">
                     <h2 className="footer-heading">{text.newsletterTitle}</h2>
-                    <p>{text.newsletterDescription}</p>
-
-                    <div className="footer-subscribe">
-                        <label className="footer-sr-only" htmlFor="newsletter-email">
-                            {text.emailLabel}
-                        </label>
-
-                        <input
-                            id="newsletter-email"
-                            type="email"
-                            placeholder={text.emailPlaceholder}
-                            aria-describedby="newsletter-status"
-                            disabled
-                        />
-
-                        <button type="button" disabled>
-                            {text.subscribe}
-                        </button>
-                    </div>
-
-                    <p id="newsletter-status" className="footer-subscribe-note">
-                        {text.newsletterUnavailable}
-                    </p>
-
-                    <h3 className="footer-social-heading">{text.followTitle}</h3>
 
                     <ul className="footer-social-list">
-                        {socialLinks.map(({ key, label, symbol }) => (
+                        {socialLinks.map(({ key, label, symbol, href }) => (
                             <li key={key}>
-                                <FooterLink
-                                    href={links[key]}
+                                <a
+                                    href={href}
                                     className="footer-social"
                                     aria-label={label}
                                     title={label}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
                                 >
                                     <span aria-hidden="true">{symbol}</span>
-                                </FooterLink>
+                                </a>
                             </li>
                         ))}
                     </ul>
