@@ -183,7 +183,21 @@ export default function SignInForm({ onSignUp }) {
                         disabled:cursor-wait disabled:opacity-60
                     "
                 >
-                    {isSubmitting ? text.submitting : text.submit}
+                    {isSubmitting ? (
+                        <span className="inline-flex items-center justify-center gap-2">
+                        <span
+                            aria-hidden="true"
+                            className="
+                                h-5 w-5 animate-spin rounded-full
+                                border-2 border-white/40 border-t-white
+                                motion-reduce:animate-none
+                            "
+                        />
+                                {text.submitting}
+                    </span>
+                    ) : (
+                        text.submit
+                    )}
                 </button>
 
                 <p
