@@ -254,193 +254,187 @@ export default function ListItem() {
                             setCategory(value);
                             setResult(null);
                         }}
+                        comingSoonLabel={userDisplayStrings.home.comingSoon}
+                    />
                     />
 
                     <p
                         role="status"
-                        className={`
-                            m-0 flex items-center gap-3 rounded-lg px-4 py-3
-                            font-sans text-sm
-                            ${selectedCategory.supported
-                            ? 'bg-[#f3e6dc] text-[#45301f]'
-                            : 'bg-[#fbeceb] text-[#9c3029]'}
-                        `}
+                        className="
+                            m-0 flex items-center gap-3 rounded-lg bg-[#f3e6dc]
+                            px-4 py-3 font-sans text-sm text-[#45301f]
+                        "
                     >
                         <MarketplaceIcon name="info" className="h-5 w-5 text-[#570b24]" />
-                        {selectedCategory.supported
-                            ? text.categorySelected(selectedCategory.label)
-                            : text.categoryComingSoon(selectedCategory.label.toLowerCase())}
+                        {text.categorySelected(selectedCategory.label)}
                     </p>
                 </section>
 
-                {selectedCategory.supported && (
-                    <>
-                        <FormSection icon="package" title={text.itemDetails}>
-                            <div className="grid gap-5">
-                                <TextField
-                                    id="list-title"
-                                    label={text.itemTitle}
-                                    placeholder={text.itemTitlePlaceholder}
-                                    value={form.title}
-                                    onChange={value => updateField('title', value)}
-                                    maxLength={MAX_TITLE_LENGTH}
-                                    required
-                                    error={errors.title}
-                                />
+                <FormSection icon="package" title={text.itemDetails}>
+                    <div className="grid gap-5">
+                        <TextField
+                            id="list-title"
+                            label={text.itemTitle}
+                            placeholder={text.itemTitlePlaceholder}
+                            value={form.title}
+                            onChange={value => updateField('title', value)}
+                            maxLength={MAX_TITLE_LENGTH}
+                            required
+                            error={errors.title}
+                        />
 
-                                <div className="grid gap-5 sm:grid-cols-3">
-                                    <SelectField
-                                        id="list-collection"
-                                        label={text.collection}
-                                        placeholder={text.collectionPlaceholder}
-                                        options={CLOTHING_OPTIONS.collection}
-                                        value={form.collection}
-                                        onChange={value => updateField('collection', value)}
-                                        required
-                                        error={errors.collection}
-                                    />
+                        <div className="grid gap-5 sm:grid-cols-3">
+                            <SelectField
+                                id="list-collection"
+                                label={text.collection}
+                                placeholder={text.collectionPlaceholder}
+                                options={CLOTHING_OPTIONS.collection}
+                                value={form.collection}
+                                onChange={value => updateField('collection', value)}
+                                required
+                                error={errors.collection}
+                            />
 
-                                    <SelectField
-                                        id="list-outfit-category"
-                                        label={text.outfitCategory}
-                                        placeholder={text.outfitCategoryPlaceholder}
-                                        options={CLOTHING_OPTIONS.outfitCategory}
-                                        value={form.outfitCategory}
-                                        onChange={value => updateField('outfitCategory', value)}
-                                        required
-                                        error={errors.outfitCategory}
-                                    />
+                            <SelectField
+                                id="list-outfit-category"
+                                label={text.outfitCategory}
+                                placeholder={text.outfitCategoryPlaceholder}
+                                options={CLOTHING_OPTIONS.outfitCategory}
+                                value={form.outfitCategory}
+                                onChange={value => updateField('outfitCategory', value)}
+                                required
+                                error={errors.outfitCategory}
+                            />
 
-                                    <SelectField
-                                        id="list-outfit-type"
-                                        label={text.outfitType}
-                                        placeholder={text.outfitTypePlaceholder}
-                                        options={CLOTHING_OPTIONS.outfitType}
-                                        value={form.outfitType}
-                                        onChange={value => updateField('outfitType', value)}
-                                        required
-                                        error={errors.outfitType}
-                                    />
-                                </div>
+                            <SelectField
+                                id="list-outfit-type"
+                                label={text.outfitType}
+                                placeholder={text.outfitTypePlaceholder}
+                                options={CLOTHING_OPTIONS.outfitType}
+                                value={form.outfitType}
+                                onChange={value => updateField('outfitType', value)}
+                                required
+                                error={errors.outfitType}
+                            />
+                        </div>
 
-                                <div className="grid gap-5 sm:grid-cols-3">
-                                    <SelectField
-                                        id="list-size"
-                                        label={text.size}
-                                        placeholder={text.sizePlaceholder}
-                                        options={CLOTHING_OPTIONS.size}
-                                        value={form.size}
-                                        onChange={value => updateField('size', value)}
-                                        required
-                                        error={errors.size}
-                                    />
+                        <div className="grid gap-5 sm:grid-cols-3">
+                            <SelectField
+                                id="list-size"
+                                label={text.size}
+                                placeholder={text.sizePlaceholder}
+                                options={CLOTHING_OPTIONS.size}
+                                value={form.size}
+                                onChange={value => updateField('size', value)}
+                                required
+                                error={errors.size}
+                            />
 
-                                    {form.size === 'CUSTOM' && (
-                                        <div className="sm:col-span-2">
-                                            <TextField
-                                                id="list-custom-size"
-                                                label={text.customSize}
-                                                placeholder={text.customSizePlaceholder}
-                                                value={form.customSize}
-                                                onChange={value => updateField('customSize', value)}
-                                                maxLength={MAX_CUSTOM_SIZE_LENGTH}
-                                                required
-                                                error={errors.customSize}
-                                            />
-                                        </div>
-                                    )}
-                                </div>
-                            </div>
-                        </FormSection>
-                        {isRent && (
-                            <FormSection icon="hanger" title={text.usageCondition}>
-                                <div className="grid gap-5 sm:grid-cols-3">
-                                    <SelectField
-                                        id="list-purchased"
-                                        label={text.purchasedAgo}
-                                        placeholder={text.purchasedAgoPlaceholder}
-                                        options={USAGE_OPTIONS.purchasedAgo}
-                                        value={form.purchasedAgo}
-                                        onChange={value => updateField('purchasedAgo', value)}
-                                        required
-                                        error={errors.purchasedAgo}
-                                    />
-
-                                    <SelectField
-                                        id="list-times-worn"
-                                        label={text.timesWorn}
-                                        placeholder={text.timesWornPlaceholder}
-                                        options={USAGE_OPTIONS.timesWorn}
-                                        value={form.timesWorn}
-                                        onChange={value => updateField('timesWorn', value)}
-                                        required
-                                        error={errors.timesWorn}
-                                    />
-
-                                    <SelectField
-                                        id="list-condition"
-                                        label={text.condition}
-                                        placeholder={text.conditionPlaceholder}
-                                        options={USAGE_OPTIONS.condition}
-                                        value={form.condition}
-                                        onChange={value => updateField('condition', value)}
-                                        required
-                                        help={text.conditionHelp}
-                                        error={errors.condition}
-                                    />
-                                </div>
-                            </FormSection>
-                        )}
-
-                        <FormSection icon="tag" title={text.pricingBrand}>
-                            <div className="grid gap-5 sm:grid-cols-2">
-                                <TextField
-                                    id="list-original-price"
-                                    label={text.originalPrice}
-                                    placeholder={text.originalPricePlaceholder}
-                                    value={formatAmount(form.originalPrice)}
-                                    onChange={value => updateField('originalPrice', toDigits(value))}
-                                    prefix="₹"
-                                    inputMode="numeric"
-                                    required
-                                    error={errors.originalPrice}
-                                />
-
-                                <TextField
-                                    id="list-price"
-                                    label={isRent ? text.rentalPrice : text.salePrice}
-                                    placeholder={isRent ? text.rentalPricePlaceholder : text.salePricePlaceholder}
-                                    value={formatAmount(form.price)}
-                                    onChange={value => updateField('price', toDigits(value))}
-                                    prefix="₹"
-                                    inputMode="numeric"
-                                    required
-                                    error={errors.price}
-                                />
-
+                            {form.size === 'CUSTOM' && (
                                 <div className="sm:col-span-2">
                                     <TextField
-                                        id="list-brand"
-                                        label={text.brand}
-                                        placeholder={text.brandPlaceholder}
-                                        value={form.brand}
-                                        onChange={value => updateField('brand', value)}
-                                        maxLength={MAX_BRAND_LENGTH}
+                                        id="list-custom-size"
+                                        label={text.customSize}
+                                        placeholder={text.customSizePlaceholder}
+                                        value={form.customSize}
+                                        onChange={value => updateField('customSize', value)}
+                                        maxLength={MAX_CUSTOM_SIZE_LENGTH}
+                                        required
+                                        error={errors.customSize}
                                     />
                                 </div>
-                            </div>
-                        </FormSection>
+                            )}
+                        </div>
+                    </div>
+                </FormSection>
 
-                        <FormSection icon="image" title={text.photos}>
-                            <PhotoUploader
-                                photos={photos}
-                                setPhotos={updatePhotos}
-                                maxPhotos={MAX_LISTING_PHOTOS}
-                                error={errors.photos}
+                {isRent && (
+                    <FormSection icon="hanger" title={text.usageCondition}>
+                        <div className="grid gap-5 sm:grid-cols-3">
+                            <SelectField
+                                id="list-purchased"
+                                label={text.purchasedAgo}
+                                placeholder={text.purchasedAgoPlaceholder}
+                                options={USAGE_OPTIONS.purchasedAgo}
+                                value={form.purchasedAgo}
+                                onChange={value => updateField('purchasedAgo', value)}
+                                required
+                                error={errors.purchasedAgo}
                             />
-                        </FormSection>
-                    </>
+
+                            <SelectField
+                                id="list-times-worn"
+                                label={text.timesWorn}
+                                placeholder={text.timesWornPlaceholder}
+                                options={USAGE_OPTIONS.timesWorn}
+                                value={form.timesWorn}
+                                onChange={value => updateField('timesWorn', value)}
+                                required
+                                error={errors.timesWorn}
+                            />
+
+                            <SelectField
+                                id="list-condition"
+                                label={text.condition}
+                                placeholder={text.conditionPlaceholder}
+                                options={USAGE_OPTIONS.condition}
+                                value={form.condition}
+                                onChange={value => updateField('condition', value)}
+                                required
+                                help={text.conditionHelp}
+                                error={errors.condition}
+                            />
+                        </div>
+                    </FormSection>
                 )}
+
+                <FormSection icon="tag" title={text.pricingBrand}>
+                    <div className="grid gap-5 sm:grid-cols-2">
+                        <TextField
+                            id="list-original-price"
+                            label={text.originalPrice}
+                            placeholder={text.originalPricePlaceholder}
+                            value={formatAmount(form.originalPrice)}
+                            onChange={value => updateField('originalPrice', toDigits(value))}
+                            prefix="₹"
+                            inputMode="numeric"
+                            required
+                            error={errors.originalPrice}
+                        />
+
+                        <TextField
+                            id="list-price"
+                            label={isRent ? text.rentalPrice : text.salePrice}
+                            placeholder={isRent ? text.rentalPricePlaceholder : text.salePricePlaceholder}
+                            value={formatAmount(form.price)}
+                            onChange={value => updateField('price', toDigits(value))}
+                            prefix="₹"
+                            inputMode="numeric"
+                            required
+                            error={errors.price}
+                        />
+
+                        <div className="sm:col-span-2">
+                            <TextField
+                                id="list-brand"
+                                label={text.brand}
+                                placeholder={text.brandPlaceholder}
+                                value={form.brand}
+                                onChange={value => updateField('brand', value)}
+                                maxLength={MAX_BRAND_LENGTH}
+                            />
+                        </div>
+                    </div>
+                </FormSection>
+
+                <FormSection icon="image" title={text.photos}>
+                    <PhotoUploader
+                        photos={photos}
+                        setPhotos={updatePhotos}
+                        maxPhotos={MAX_LISTING_PHOTOS}
+                        error={errors.photos}
+                    />
+                </FormSection>
 
                 {result && (
                     <p
@@ -459,13 +453,11 @@ export default function ListItem() {
 
                 <button
                     type="submit"
-                    disabled={!selectedCategory.supported}
                     className="
                         flex w-full cursor-pointer items-center justify-center
                         gap-3 rounded-2xl border-0 bg-[#6e1a1a] px-6 py-4
                         font-sans text-lg font-semibold text-white
                         transition-colors hover:bg-[#570b24]
-                        disabled:cursor-not-allowed disabled:opacity-50
                     "
                 >
                     <MarketplaceIcon name="cloudUpload" className="h-6 w-6" />
