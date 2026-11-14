@@ -21,6 +21,7 @@ import Earn from './pages/Earn.jsx';
 import urls from './constants/urls.js';
 import { marketplaceText } from './constants/marketplaceConstants.js';
 import Help from "./pages/Help.jsx";
+import ListItem from './pages/ListItem.jsx';
 
 function RouteScroll() {
     const { pathname, search, hash } = useLocation();
@@ -100,6 +101,12 @@ export default function App() {
                     <Route
                         path={urls.earn}
                         element={<Earn />}
+                    />
+
+
+                    <Route
+                        path={urls.listItem}
+                        element={<ListItem />}
                     />
 
                     <Route

@@ -147,7 +147,7 @@ export default function Header() {
                     )}
 
                     <Link
-                        to={urls.listGuide}
+                        to={urls.listItem}
                         className="
                             inline-flex items-center justify-center
                             gap-2 rounded-xl bg-[#570b24]

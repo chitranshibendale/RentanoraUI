@@ -490,6 +490,88 @@ const userDisplayStrings = {
         noAccount: 'Don’t have an account?',
         signUp: 'Sign Up',
     },
+    listItem: {
+        heroTitleLine1: 'List Your Item on',
+        heroTitleLine2: 'Rentanora',
+        heroDescription:
+            'Rent out your unused items or sell them permanently. From fashion to furniture and everything in between.',
+
+        pageTitle: 'List Your Item',
+        back: 'Go back',
+        rentOut: 'Rent Out',
+        sell: 'Sell',
+
+        categoryQuestionRent: 'What are you renting out?',
+        categoryQuestionSell: 'What are you selling?',
+        categorySelected: category =>
+            `You've selected ${category}. Please add the details below.`,
+        categoryComingSoon: category =>
+            `Listing ${category} is coming soon. You can list clothing today.`,
+
+        itemDetails: 'Item Details',
+        itemTitle: 'Item Title',
+        itemTitlePlaceholder: 'e.g., Embellished Gown, Designer Lehenga, etc.',
+        collection: 'Collection',
+        collectionPlaceholder: 'Select Collection',
+        outfitCategory: 'Outfit Category',
+        outfitCategoryPlaceholder: 'Select Outfit Category',
+        outfitType: 'Outfit Type',
+        outfitTypePlaceholder: 'Select Outfit Type',
+        size: 'Size',
+        sizePlaceholder: 'Select Size',
+        customSize: 'Custom size',
+        customSizePlaceholder: 'e.g., Bust 34, Waist 28, Length 58 in',
+
+        usageCondition: 'Usage & Condition',
+        purchasedAgo: 'When did you buy it?',
+        purchasedAgoPlaceholder: 'Select Duration',
+        timesWorn: 'Times worn',
+        timesWornPlaceholder: 'Select Option',
+        condition: 'Outfit Condition',
+        conditionPlaceholder: 'Select Condition',
+        conditionHelp:
+            'New (unused): never worn, tags on. Like new: worn once or twice, no signs of use. Very good: light signs of use. Good: visible wear, fully usable.',
+
+        pricingBrand: 'Pricing & Brand',
+        originalPrice: 'Original Price (INR)',
+        originalPricePlaceholder: 'e.g., 80,000',
+        rentalPrice: 'Rental Price Request (INR)',
+        rentalPricePlaceholder: 'e.g., 5,000',
+        salePrice: 'Selling Price (INR)',
+        salePricePlaceholder: 'e.g., 40,000',
+        brand: 'Designer or Brand (Optional)',
+        brandPlaceholder: 'e.g., Sabyasachi, Manish Malhotra, etc.',
+
+        photos: 'Photos',
+        photosDescription: count =>
+            `Upload up to ${count} photos of your item. Include front, back, details, and any special work.`,
+        uploadPhotos: 'Upload Photos',
+        preparingPhoto: 'Optimizing…',
+        removePhoto: index => `Remove photo ${index}`,
+        photoAlt: index => `Photo ${index} of your item`,
+        photoGuidelines: 'Photo Guidelines',
+        photoGuidelineItems: [
+            'Upload clear, well-lit photos',
+            'Show front, back and details',
+            'We’ll automatically optimize large images for faster upload',
+        ],
+        photoLimitReached: count => `You can upload up to ${count} photos.`,
+        photoTypeError: 'Choose a JPG, PNG or WebP image.',
+        photoProcessError:
+            'We couldn’t read one of your photos. Try a different image.',
+
+        expandSection: section => `Expand ${section}`,
+        collapseSection: section => `Collapse ${section}`,
+
+        submitRent: 'List Item for Rent',
+        submitSell: 'List Item for Sale',
+        fixErrors: 'Fill in the highlighted fields to continue.',
+        fieldRequired: 'This field is required.',
+        addPhoto: 'Add at least one photo of your item.',
+        invalidPrice: 'Enter a price greater than zero.',
+        listingComingSoon:
+            'Your details look good! Publishing listings is coming soon, so nothing has been saved yet.',
+    },
 };
 
 export default userDisplayStrings;
