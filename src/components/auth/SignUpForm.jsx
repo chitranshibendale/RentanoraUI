@@ -99,6 +99,17 @@ export default function SignUpForm({ onSignIn }) {
     const [showPassword, setShowPassword] = useState(false);
     const [isSubmitting, setIsSubmitting] = useState(false);
     const [submitMessage, setSubmitMessage] = useState('');
+    const submitMessageRef = useRef(null);
+
+    useEffect(() => {
+        if (submitMessage) {
+            submitMessageRef.current?.scrollIntoView({
+                behavior: 'smooth',
+                block: 'center',
+            });
+            submitMessageRef.current?.focus({ preventScroll: true });
+        }
+    }, [submitMessage]);
     const [selectedCountry, setSelectedCountry] = useState('');
     const [selectedState, setSelectedState] = useState('');
     const verificationText = userDisplayStrings.contactVerification;
@@ -499,6 +510,23 @@ export default function SignUpForm({ onSignIn }) {
                 aria-busy={isSubmitting}
                 className="grid gap-5"
             >
+                {submitMessage && (
+                    <p
+                        ref={submitMessageRef}
+                        role="alert"
+                        tabIndex={-1}
+                        className={`
+                            m-0 rounded-xl border border-solid
+                            px-4 py-3 font-sans text-sm leading-relaxed
+                            ${submitMessage === text.accountCreatedSignIn
+                                ? 'border-[#cfe0bd] bg-[#e8f1dc] text-[#356319]'
+                                : 'border-[#e7cfc8] bg-[#fbeceb] text-[#9c3029]'}
+                        `}
+                    >
+                        {submitMessage}
+                    </p>
+                )}
+
                 <div className="grid gap-5 sm:grid-cols-3">
                     <SignUpField
                         id="signup-first-name"
@@ -754,19 +782,6 @@ export default function SignUpForm({ onSignIn }) {
                 >
                     {isSubmitting ? text.submitting : text.submit}
                 </button>
-
-                {submitMessage && (
-                    <p
-                        role="status"
-                        className="
-                            m-0 rounded-xl bg-[#f2e8da]
-                            px-4 py-3 font-sans text-sm
-                            leading-relaxed text-[#62554d]
-                        "
-                    >
-                        {submitMessage}
-                    </p>
-                )}
 
                 <p
                     className="
