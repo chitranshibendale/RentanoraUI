@@ -3,6 +3,10 @@ export const API_BASE_PATH = '/api';
 export const AUTH_API_PATHS = Object.freeze({
     LOGIN: '/auth/login',
     CURRENT_USER: '/auth/me',
+    SIGN_UP: '/auth/signup',
+    START_VERIFICATION: '/auth/verification/session',
+    SEND_VERIFICATION_CODE: '/auth/verification/send-code',
+    CONFIRM_VERIFICATION_CODE: '/auth/verification/confirm-code',
 });
 
 export const HTTP_METHODS = Object.freeze({
@@ -14,11 +18,15 @@ export const HTTP_HEADERS = Object.freeze({
     ACCEPT: 'Accept',
     AUTHORIZATION: 'Authorization',
     CONTENT_TYPE: 'Content-Type',
+    VERIFICATION_SESSION: 'X-Verification-Session',
 });
 
 export const HTTP_STATUS = Object.freeze({
     NO_CONTENT: 204,
     UNAUTHORIZED: 401,
+    FORBIDDEN: 403,
+    CONFLICT: 409,
+    TOO_MANY_REQUESTS: 429,
 });
 
 export const JSON_CONTENT_TYPE = 'application/json';

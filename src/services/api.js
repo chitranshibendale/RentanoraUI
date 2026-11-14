@@ -48,6 +48,7 @@ export async function apiRequest(path, options = {}) {
         );
 
         error.status = response.status;
+        error.apiMessage = await readErrorMessage(response);
         throw error;
     }
 
@@ -56,4 +57,13 @@ export async function apiRequest(path, options = {}) {
     }
 
     return response.json();
+}
+
+async function readErrorMessage(response) {
+    try {
+        const body = await response.json();
+        return typeof body?.message === 'string' ? body.message : '';
+    } catch {
+        return '';
+    }
 }

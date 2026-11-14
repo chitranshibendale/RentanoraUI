@@ -5,6 +5,9 @@ import userDisplayStrings from '../../constants/userDisplayStrings.jsx';
 import countryOptions from '../../constants/countryOptions.js';
 import validatePincode from '../../utils/validatePincode.js';
 import ContactVerificationModal from './ContactVerificationModal.jsx';
+import { useAuth } from '../../context/AuthContext.jsx';
+import { HTTP_STATUS } from '../../constants/apiConstants.js';
+import * as signUpApi from '../../services/signUpService.js';
 
 import MarketplaceIcon from '../MarketplaceIcon.jsx';
 import PhoneNumberField from '../PhoneNumberField.jsx';
@@ -70,6 +73,15 @@ function SignUpField({
     );
 }
 
+function apiErrorMessage(error, fallback) {
+    return error?.apiMessage || fallback;
+}
+
+function isSessionError(error) {
+    return error?.status === HTTP_STATUS.UNAUTHORIZED ||
+        error?.status === HTTP_STATUS.FORBIDDEN;
+}
+
 function createVerificationState() {
     return {
         destination: '',
@@ -82,8 +94,11 @@ function createVerificationState() {
 export default function SignUpForm({ onSignIn }) {
     const text = userDisplayStrings.signUp;
 
+    const { login } = useAuth();
+
     const [showPassword, setShowPassword] = useState(false);
-    const [showFeedback, setShowFeedback] = useState(false);
+    const [isSubmitting, setIsSubmitting] = useState(false);
+    const [submitMessage, setSubmitMessage] = useState('');
     const [selectedCountry, setSelectedCountry] = useState('');
     const [selectedState, setSelectedState] = useState('');
     const verificationText = userDisplayStrings.contactVerification;
@@ -111,6 +126,9 @@ export default function SignUpForm({ onSignIn }) {
     const bothContactsVerified = emailVerified && phoneVerified;
 
     const [activeVerification, setActiveVerification] = useState(null);
+
+    // The verification session token lives only in memory for this form.
+    const sessionToken = useRef(null);
 
     const resendDeadlines = useRef({
         email: 0,
@@ -152,7 +170,42 @@ export default function SignUpForm({ onSignIn }) {
         return () => window.clearInterval(timer);
     }, []);
 
-    function sendVerificationCode(channel, now) {
+    function startResendCooldown(channel, seconds) {
+        resendDeadlines.current[channel] = Date.now() + seconds * 1000;
+
+        setResendSeconds(current => ({
+            ...current,
+            [channel]: seconds,
+        }));
+    }
+
+    function resetVerificationSession(channel) {
+        sessionToken.current = null;
+        resendDeadlines.current = { email: 0, phone: 0 };
+
+        setResendSeconds({ email: 0, phone: 0 });
+        setVerification({
+            email: createVerificationState(),
+            phone: createVerificationState(),
+        });
+
+        if (channel) {
+            updateVerification(channel, {
+                error: verificationText.sessionExpired,
+            });
+        }
+    }
+
+    async function getSessionToken() {
+        if (!sessionToken.current) {
+            const session = await signUpApi.startVerification();
+            sessionToken.current = session.sessionToken;
+        }
+
+        return sessionToken.current;
+    }
+
+    async function sendVerificationCode(channel, now) {
         const destination =
             channel === 'email'
                 ? contacts.email.trim()
@@ -169,17 +222,80 @@ export default function SignUpForm({ onSignIn }) {
             return;
         }
 
-        resendDeadlines.current[channel] =
-            now + RESEND_COOLDOWN_SECONDS * 1000;
+        updateVerification(channel, {
+            destination,
+            status: 'sending',
+            code: '',
+            error: '',
+        });
 
-        setResendSeconds(current => ({
-            ...current,
-            [channel]: RESEND_COOLDOWN_SECONDS,
-        }));
+        try {
+            const token = await getSessionToken();
+            const result = await signUpApi.sendVerificationCode(
+                token,
+                channel,
+                destination,
+            );
 
-        // Replace this placeholder with the backend send-code request later.
-        // Set status to 'codeSent' only after that request succeeds.
-        handleVerificationUnavailable(channel);
+            startResendCooldown(
+                channel,
+                result?.resendAfterSeconds ?? RESEND_COOLDOWN_SECONDS,
+            );
+
+            updateVerification(channel, {
+                destination,
+                status: 'codeSent',
+                error: '',
+            });
+        } catch (error) {
+            if (error?.status === HTTP_STATUS.UNAUTHORIZED) {
+                resetVerificationSession(channel);
+                return;
+            }
+
+            if (error?.status === HTTP_STATUS.TOO_MANY_REQUESTS) {
+                startResendCooldown(channel, RESEND_COOLDOWN_SECONDS);
+            }
+
+            updateVerification(channel, {
+                status: 'idle',
+                error: apiErrorMessage(error, verificationText.sendError),
+            });
+        }
+    }
+
+    async function verifyCode(channel) {
+        const current = verification[channel];
+
+        updateVerification(channel, {
+            status: 'verifying',
+            error: '',
+        });
+
+        try {
+            await signUpApi.confirmVerificationCode(
+                sessionToken.current,
+                channel,
+                current.destination,
+                current.code,
+            );
+
+            updateVerification(channel, {
+                status: 'verified',
+                code: '',
+                error: '',
+            });
+        } catch (error) {
+            if (error?.status === HTTP_STATUS.UNAUTHORIZED) {
+                resetVerificationSession(channel);
+                return;
+            }
+
+            updateVerification(channel, {
+                status: 'codeSent',
+                error: apiErrorMessage(error, verificationText.verifyError),
+            });
+        }
     }
 
     function openVerification(channel, form, now) {
@@ -289,24 +405,6 @@ export default function SignUpForm({ onSignIn }) {
         }));
     }
 
-    function handleVerificationUnavailable(channel, form) {
-        if (form) {
-            const field = form.elements.namedItem(
-                channel === 'email' ? 'email' : 'nationalPhone'
-            );
-
-            if (field && !field.reportValidity()) {
-                return;
-            }
-        }
-
-        // Replace this with backend calls during backend integration.
-        // Do not simulate sent codes or successful verification.
-        updateVerification(channel, {
-            error: verificationText.unavailable,
-        });
-    }
-
     const stateOptions = State.getStatesOfCountry(selectedCountry);
 
     function validatePostalCode(form) {
@@ -321,9 +419,10 @@ export default function SignUpForm({ onSignIn }) {
         );
     }
 
-    function handleSubmit(event) {
+    async function handleSubmit(event) {
         event.preventDefault();
-        if (!bothContactsVerified) {
+
+        if (!bothContactsVerified || isSubmitting) {
             return;
         }
 
@@ -334,8 +433,53 @@ export default function SignUpForm({ onSignIn }) {
             return;
         }
 
-        // Account creation will be connected to the backend later.
-        setShowFeedback(true);
+        const formData = new FormData(form);
+        const field = name => String(formData.get(name) ?? '').trim();
+
+        const email = contacts.email.trim();
+        const password = String(formData.get('password') ?? '');
+        const country = countryOptions.find(
+            option => option.code === selectedCountry
+        );
+
+        const details = {
+            firstName: field('firstName'),
+            middleName: field('middleName') || undefined,
+            lastName: field('lastName'),
+            email,
+            phone: contacts.phone,
+            city: field('city'),
+            state: selectedState.trim(),
+            country: country?.name ?? selectedCountry,
+            pincode: field('pincode'),
+            password,
+        };
+
+        setIsSubmitting(true);
+        setSubmitMessage('');
+
+        try {
+            await signUpApi.signUp(sessionToken.current, details);
+        } catch (error) {
+            if (isSessionError(error)) {
+                resetVerificationSession();
+                setSubmitMessage(verificationText.sessionExpired);
+            } else {
+                setSubmitMessage(apiErrorMessage(error, text.signupFailed));
+            }
+
+            setIsSubmitting(false);
+            return;
+        }
+
+        sessionToken.current = null;
+
+        try {
+            await login(email, password);
+        } catch {
+            setSubmitMessage(text.accountCreatedSignIn);
+            setIsSubmitting(false);
+        }
     }
 
     return (
@@ -351,7 +495,8 @@ export default function SignUpForm({ onSignIn }) {
 
             <form
                 onSubmit={handleSubmit}
-                onChange={() => setShowFeedback(false)}
+                onChange={() => setSubmitMessage('')}
+                aria-busy={isSubmitting}
                 className="grid gap-5"
             >
                 <div className="grid gap-5 sm:grid-cols-3">
@@ -598,7 +743,7 @@ export default function SignUpForm({ onSignIn }) {
 
                 <button
                     type="submit"
-                    disabled={!bothContactsVerified}
+                    disabled={!bothContactsVerified || isSubmitting}
                     className="
                         mt-2 w-full rounded-xl
                         border-0 bg-[#570b24] px-6 py-4
@@ -607,10 +752,10 @@ export default function SignUpForm({ onSignIn }) {
                         enabled:cursor-pointer enabled:hover:bg-[#760f32]
                         disabled:cursor-not-allowed disabled:opacity-50"
                 >
-                    {text.submit}
+                    {isSubmitting ? text.submitting : text.submit}
                 </button>
 
-                {showFeedback && (
+                {submitMessage && (
                     <p
                         role="status"
                         className="
@@ -619,7 +764,7 @@ export default function SignUpForm({ onSignIn }) {
                             leading-relaxed text-[#62554d]
                         "
                     >
-                        {text.signupUnavailable}
+                        {submitMessage}
                     </p>
                 )}
 
@@ -669,9 +814,7 @@ export default function SignUpForm({ onSignIn }) {
                             Date.now(),
                         )
                     }
-                    onVerifyCode={() =>
-                        handleVerificationUnavailable(activeVerification)
-                    }
+                    onVerifyCode={() => verifyCode(activeVerification)}
                     resendSeconds={resendSeconds[activeVerification]}
                 />
             )}

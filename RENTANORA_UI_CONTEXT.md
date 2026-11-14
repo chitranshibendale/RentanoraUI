@@ -78,18 +78,31 @@ Confirmed on 2026-11-12 after Earn image changes: `npm run lint` completed with 
 - Subsequent major task: integrate real signup, email and phone verification with backend enforcement after backend endpoints and AWS delivery readiness are verified. Confirm SES production status, SMS delivery and end-to-end behavior from current evidence; prior conversation contained a pending SES production-access request.
 - Decisions: desired exact Earn-page visual refinements; timing/scope for enabling actual listing and selling; backend verification API contract and deployment readiness. Do not guess these.
 
-## SEO pre-rendering (2026-11-14, uncommitted at time of writing)
+## SEO pre-rendering (2026-11-14, deployed in b888dd4)
 
 - Before: live site served the same empty 984-byte SPA shell for every URL (same title, no content, unknown URLs returned 200).
 - `npm run build` now runs client build, SSR build of `src/entry-server.jsx` into `dist-ssr/`, then `scripts/prerender.mjs`, which writes `dist/index.html` + `dist/<route>.html` for every route in `PAGE_SEO` (except `/signup`), with per-page title, description, robots, canonical (indexable only), Open Graph/Twitter tags and JSON-LD (Organization+WebSite on home, FAQPage on /help, BreadcrumbList elsewhere). It also generates `dist/sitemap.xml` from indexable `PAGE_SEO` entries; `public/sitemap.xml` was removed. To add a public page: add the route + `PAGE_SEO` entry; prerender and sitemap pick it up.
 - `src/main.jsx` hydrates only when `#root[data-prerendered]` matches the current path, otherwise renders fresh (handles CloudFront falling back to index.html).
-- `deploy.yml` uploads each `dist/<route>.html` to extensionless S3 key `<route>` with `text/html` and excludes those keys from `sync --delete`. Assumes CloudFront requests `/about` as S3 key `about` with no rewriting function — **Unverified**; check live with `curl -s https://rentanora.com/about | grep '<title>'` after deploy.
+- `deploy.yml` uploads each `dist/<route>.html` to extensionless S3 key `<route>` with `text/html` and excludes those keys from `sync --delete`. Verified live 2026-11-14: all 7 routes return their own pre-rendered HTML, titles and robots tags; og-image.jpg and sitemap.xml served. Check with `curl -s https://rentanora.com/about | grep '<title>'`. Push needs a GitHub token with `workflow` scope when deploy.yml changes.
 - Added `public/og-image.jpg` (1200x630), `apple-touch-icon.png`, `favicon-48.png`, `logo-512.png`; header/footer logo now `src/assets/rentanoraLogo.webp` (44 KB vs 927 KB PNG). robots.txt disallows `/api/`.
 - Verified locally: lint OK (existing warnings only), build OK, headless Chrome showed correct titles and no hydration/console errors on all 7 pages; unknown URL renders NotFound.
-- Known gap: unknown URLs still return HTTP 200 (soft 404) because of the CloudFront error-response fallback; page is noindex client-side.
+- Known gap: unknown URLs return HTTP 200 with the home page HTML (canonical to `/`, index robots) via the CloudFront error-response fallback; client then renders NotFound with noindex. `/` itself is served via that error fallback too (x-cache: Error from cloudfront), suggesting Default root object is unset — **Unverified** in console.
 
 ## Recent change log
 
 - 2026-11-12 IST: Created this handoff from inspected frontend files, local Git state and conversation. No application code modified as part of context-file creation.
 - 2026-11-14 IST: Added build-time pre-rendering, social/structured-data tags, generated sitemap, WebP logo (see SEO section).
 - 2026-11-12 IST: Earn page received optimized WebP hero and card imagery; local lint and build completed as described above.
+
+## Signup wired to RentanoraProxy (2026-11-15)
+
+The user authorised the assistant to make the UI changes for signup/verification (edits only; the user runs lint/build, pushes and tests). Backend for these APIs is RentanoraProxy — see `/Users/chitranshibendale/Desktop/CB_Rentanora/RentanoraProxy/RENTANORA_PROXY_CONTEXT.md`.
+
+- `src/constants/apiConstants.js`: `AUTH_API_PATHS` + `SIGN_UP` (`/auth/signup`), `START_VERIFICATION` (`/auth/verification/session`), `SEND_VERIFICATION_CODE`, `CONFIRM_VERIFICATION_CODE`; `HTTP_HEADERS.VERIFICATION_SESSION` (`X-Verification-Session`); `HTTP_STATUS` + 403, 409, 429.
+- `src/services/api.js`: failed responses now also carry `error.apiMessage` (the `message` field of the JSON error body, if any).
+- New `src/services/signUpService.js`: `startVerification`, `sendVerificationCode`, `confirmVerificationCode`, `signUp` (POST JSON, session header when a token is given).
+- `src/components/auth/SignUpForm.jsx`: placeholder removed. Verify starts a verification session on first use (token kept only in a `useRef`, never stored), sends the code, the modal confirms it and supports resend with the server's cooldown; 401 resets both verifications and shows `sessionExpired`; 429 starts a cooldown. Changing a contact still clears its UI verification. Create Account (enabled only when both contacts are verified) posts names, email, phone (E.164 from `PhoneNumberField`), city (hidden `city` field), state, **country name** (from `countryOptions`), pincode and password; on success it logs in via `AuthContext.login` (AuthPage then redirects home); if login fails it shows `accountCreatedSignIn`. 401/403 on signup reset verification. Server error messages are shown when present.
+- `src/constants/userDisplayStrings.jsx`: `signUp.signupUnavailable` replaced by `signupFailed` and `accountCreatedSignIn`; `contactVerification.sessionExpired` added. Unused legacy `src/pages/SignUp.jsx` still references the removed `signupUnavailable` string (it is not imported, so it does not affect the build).
+- `vite.config.js`: local dev `/api` now forwards to the proxy API (`https://sn73u9fevj.execute-api.us-east-1.amazonaws.com`, stage `/prod` since 2026-11-15; was `/test`) instead of `localhost:8080`.
+- **Production prerequisite:** rentanora.com's CloudFront `/api/*` behaviour still targets the old backend API, which has none of these endpoints. Before pushing, switch that behaviour to the proxy API (origin path `/prod`), forwarding `Authorization`, `Content-Type`, `X-Verification-Session` and `CloudFront-Viewer-Address`, never the viewer `Host`. Not yet done; current distribution config not yet inspected.
+- `npm run lint && npm run build` passed (user, 2026-11-15). Not yet tested in a browser or pushed.

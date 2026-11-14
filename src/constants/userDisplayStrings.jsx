@@ -419,8 +419,10 @@ const userDisplayStrings = {
         alreadyHaveAccount: 'Already have an account?',
         signIn: 'Sign in',
 
-        signupUnavailable:
-            'Sign-up is coming soon. Your account has not been created yet.',
+        signupFailed:
+            'We couldn’t create your account. Please try again.',
+        accountCreatedSignIn:
+            'Your account has been created. Please sign in.',
     },
     contactVerification: {
         emailTitle: 'Verify your email address',
@@ -461,6 +463,8 @@ const userDisplayStrings = {
             'We couldn’t verify the code. Please try again.',
         unavailable:
             'Verification is currently unavailable. Please try again later.',
+        sessionExpired:
+            'Your verification session expired. Please verify your email address and phone number again.',
     },
     signIn: {
         submitting: 'Signing in…',
