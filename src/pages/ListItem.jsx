@@ -45,16 +45,8 @@ const EMPTY_FORM = {
     brand: '',
 };
 
-const REQUIRED_FIELDS = [
-    'title',
-    'collection',
-    'outfitCategory',
-    'outfitType',
-    'size',
-    'purchasedAgo',
-    'timesWorn',
-    'condition',
-];
+const ITEM_FIELDS = ['title', 'collection', 'outfitCategory', 'outfitType', 'size'];
+const USAGE_FIELDS = ['purchasedAgo', 'timesWorn', 'condition'];
 
 function toDigits(value) {
     return value.replace(/\D/g, '').slice(0, MAX_PRICE_DIGITS);
@@ -64,10 +56,11 @@ function formatAmount(digits) {
     return digits ? Number(digits).toLocaleString('en-IN') : '';
 }
 
-function validate(form, photos, text) {
+function validate(form, photos, text, isRent) {
     const errors = {};
+    const requiredFields = isRent ? [...ITEM_FIELDS, ...USAGE_FIELDS] : ITEM_FIELDS;
 
-    REQUIRED_FIELDS.forEach(field => {
+    requiredFields.forEach(field => {
         if (!form[field].trim()) {
             errors[field] = text.fieldRequired;
         }
@@ -127,10 +120,16 @@ export default function ListItem() {
         setResult(null);
     }
 
+    function selectListingType(type) {
+        setListingType(type);
+        setErrors({});
+        setResult(null);
+    }
+
     function handleSubmit(event) {
         event.preventDefault();
 
-        const nextErrors = validate(form, photos, text);
+        const nextErrors = validate(form, photos, text, isRent);
         setErrors(nextErrors);
 
         setResult(
@@ -171,7 +170,7 @@ export default function ListItem() {
                         </h1>
 
                         <p className="mt-4 mb-0 max-w-md font-sans text-base leading-relaxed text-[#45301f]">
-                            {text.heroDescription}
+                            {isRent ? text.heroDescriptionRent : text.heroDescriptionSell}
                         </p>
                     </div>
 
@@ -222,7 +221,7 @@ export default function ListItem() {
                         <button
                             type="button"
                             aria-pressed={isRent}
-                            onClick={() => setListingType(LISTING_TYPES.RENT)}
+                            onClick={() => selectListingType(LISTING_TYPES.RENT)}
                             className={toggleClassName(isRent)}
                         >
                             <MarketplaceIcon name="calendar" className="h-5 w-5" />
@@ -232,7 +231,7 @@ export default function ListItem() {
                         <button
                             type="button"
                             aria-pressed={!isRent}
-                            onClick={() => setListingType(LISTING_TYPES.SELL)}
+                            onClick={() => selectListingType(LISTING_TYPES.SELL)}
                             className={toggleClassName(!isRent)}
                         >
                             <MarketplaceIcon name="tag" className="h-5 w-5" />
@@ -353,44 +352,45 @@ export default function ListItem() {
                                 </div>
                             </div>
                         </FormSection>
+                        {isRent && (
+                            <FormSection icon="hanger" title={text.usageCondition}>
+                                <div className="grid gap-5 sm:grid-cols-3">
+                                    <SelectField
+                                        id="list-purchased"
+                                        label={text.purchasedAgo}
+                                        placeholder={text.purchasedAgoPlaceholder}
+                                        options={USAGE_OPTIONS.purchasedAgo}
+                                        value={form.purchasedAgo}
+                                        onChange={value => updateField('purchasedAgo', value)}
+                                        required
+                                        error={errors.purchasedAgo}
+                                    />
 
-                        <FormSection icon="hanger" title={text.usageCondition}>
-                            <div className="grid gap-5 sm:grid-cols-3">
-                                <SelectField
-                                    id="list-purchased"
-                                    label={text.purchasedAgo}
-                                    placeholder={text.purchasedAgoPlaceholder}
-                                    options={USAGE_OPTIONS.purchasedAgo}
-                                    value={form.purchasedAgo}
-                                    onChange={value => updateField('purchasedAgo', value)}
-                                    required
-                                    error={errors.purchasedAgo}
-                                />
+                                    <SelectField
+                                        id="list-times-worn"
+                                        label={text.timesWorn}
+                                        placeholder={text.timesWornPlaceholder}
+                                        options={USAGE_OPTIONS.timesWorn}
+                                        value={form.timesWorn}
+                                        onChange={value => updateField('timesWorn', value)}
+                                        required
+                                        error={errors.timesWorn}
+                                    />
 
-                                <SelectField
-                                    id="list-times-worn"
-                                    label={text.timesWorn}
-                                    placeholder={text.timesWornPlaceholder}
-                                    options={USAGE_OPTIONS.timesWorn}
-                                    value={form.timesWorn}
-                                    onChange={value => updateField('timesWorn', value)}
-                                    required
-                                    error={errors.timesWorn}
-                                />
-
-                                <SelectField
-                                    id="list-condition"
-                                    label={text.condition}
-                                    placeholder={text.conditionPlaceholder}
-                                    options={USAGE_OPTIONS.condition}
-                                    value={form.condition}
-                                    onChange={value => updateField('condition', value)}
-                                    required
-                                    help={text.conditionHelp}
-                                    error={errors.condition}
-                                />
-                            </div>
-                        </FormSection>
+                                    <SelectField
+                                        id="list-condition"
+                                        label={text.condition}
+                                        placeholder={text.conditionPlaceholder}
+                                        options={USAGE_OPTIONS.condition}
+                                        value={form.condition}
+                                        onChange={value => updateField('condition', value)}
+                                        required
+                                        help={text.conditionHelp}
+                                        error={errors.condition}
+                                    />
+                                </div>
+                            </FormSection>
+                        )}
 
                         <FormSection icon="tag" title={text.pricingBrand}>
                             <div className="grid gap-5 sm:grid-cols-2">

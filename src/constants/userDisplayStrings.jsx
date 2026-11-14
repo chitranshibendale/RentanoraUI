@@ -493,9 +493,10 @@ const userDisplayStrings = {
     listItem: {
         heroTitleLine1: 'List Your Item on',
         heroTitleLine2: 'Rentanora',
-        heroDescription:
+        heroDescriptionRent:
             'Rent out your unused items or sell them permanently. From fashion to furniture and everything in between.',
-
+        heroDescriptionSell:
+            'Sell brand-new items to the right buyers. From fashion to furniture and everything in between.',
         pageTitle: 'List Your Item',
         back: 'Go back',
         rentOut: 'Rent Out',
@@ -538,7 +539,7 @@ const userDisplayStrings = {
         rentalPrice: 'Rental Price Request (INR)',
         rentalPricePlaceholder: 'e.g., 5,000',
         salePrice: 'Selling Price (INR)',
-        salePricePlaceholder: 'e.g., 40,000',
+        salePricePlaceholder: 'e.g., 25,000',
         brand: 'Designer or Brand (Optional)',
         brandPlaceholder: 'e.g., Sabyasachi, Manish Malhotra, etc.',
 
