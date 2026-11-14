@@ -256,7 +256,6 @@ export default function ListItem() {
                         }}
                         comingSoonLabel={userDisplayStrings.home.comingSoon}
                     />
-                    />
 
                     <p
                         role="status"
