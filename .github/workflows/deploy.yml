@@ -111,7 +111,29 @@ jobs:
         env:
           S3_BUCKET_NAME: ${{ vars.S3_BUCKET_NAME }}
         run: |
-          aws s3 sync dist/ "s3://${S3_BUCKET_NAME}/" --delete
+          # Pre-rendered pages (dist/<route>.html) are served from extensionless
+          # keys, e.g. "about", so https://rentanora.com/about returns real HTML.
+          # Exclude those keys from sync so --delete never removes them.
+          excludes=(--exclude "*.html" --include "index.html")
+          pages=()
+          for file in dist/*.html; do
+            name="$(basename "$file" .html)"
+            [ "$name" = "index" ] && continue
+            pages+=("$name")
+            excludes+=(--exclude "$name")
+          done
+
+          aws s3 sync dist/ "s3://${S3_BUCKET_NAME}/" --delete "${excludes[@]}"
+
+          for name in "${pages[@]}"; do
+            aws s3 cp "dist/${name}.html" "s3://${S3_BUCKET_NAME}/${name}" \
+              --content-type "text/html; charset=utf-8" \
+              --cache-control "public, max-age=0, must-revalidate"
+          done
+
+          aws s3 cp dist/index.html "s3://${S3_BUCKET_NAME}/index.html" \
+            --content-type "text/html; charset=utf-8" \
+            --cache-control "public, max-age=0, must-revalidate"
 
       - name: Invalidate CloudFront cache
         env:

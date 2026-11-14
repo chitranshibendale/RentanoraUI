@@ -1,6 +1,6 @@
 # Rentanora UI — project context
 
-Last updated: 2026-11-12 15:08 IST (UTC+05:30)
+Last updated: 2026-11-14 15:00 IST (UTC+05:30)
 
 ## Purpose and maintenance
 - For new or changed public pages, review and update SEO metadata, canonical URLs, indexing directives, and the sitemap as appropriate; verify deployed behavior.
@@ -78,7 +78,18 @@ Confirmed on 2026-11-12 after Earn image changes: `npm run lint` completed with 
 - Subsequent major task: integrate real signup, email and phone verification with backend enforcement after backend endpoints and AWS delivery readiness are verified. Confirm SES production status, SMS delivery and end-to-end behavior from current evidence; prior conversation contained a pending SES production-access request.
 - Decisions: desired exact Earn-page visual refinements; timing/scope for enabling actual listing and selling; backend verification API contract and deployment readiness. Do not guess these.
 
+## SEO pre-rendering (2026-11-14, uncommitted at time of writing)
+
+- Before: live site served the same empty 984-byte SPA shell for every URL (same title, no content, unknown URLs returned 200).
+- `npm run build` now runs client build, SSR build of `src/entry-server.jsx` into `dist-ssr/`, then `scripts/prerender.mjs`, which writes `dist/index.html` + `dist/<route>.html` for every route in `PAGE_SEO` (except `/signup`), with per-page title, description, robots, canonical (indexable only), Open Graph/Twitter tags and JSON-LD (Organization+WebSite on home, FAQPage on /help, BreadcrumbList elsewhere). It also generates `dist/sitemap.xml` from indexable `PAGE_SEO` entries; `public/sitemap.xml` was removed. To add a public page: add the route + `PAGE_SEO` entry; prerender and sitemap pick it up.
+- `src/main.jsx` hydrates only when `#root[data-prerendered]` matches the current path, otherwise renders fresh (handles CloudFront falling back to index.html).
+- `deploy.yml` uploads each `dist/<route>.html` to extensionless S3 key `<route>` with `text/html` and excludes those keys from `sync --delete`. Assumes CloudFront requests `/about` as S3 key `about` with no rewriting function — **Unverified**; check live with `curl -s https://rentanora.com/about | grep '<title>'` after deploy.
+- Added `public/og-image.jpg` (1200x630), `apple-touch-icon.png`, `favicon-48.png`, `logo-512.png`; header/footer logo now `src/assets/rentanoraLogo.webp` (44 KB vs 927 KB PNG). robots.txt disallows `/api/`.
+- Verified locally: lint OK (existing warnings only), build OK, headless Chrome showed correct titles and no hydration/console errors on all 7 pages; unknown URL renders NotFound.
+- Known gap: unknown URLs still return HTTP 200 (soft 404) because of the CloudFront error-response fallback; page is noindex client-side.
+
 ## Recent change log
 
 - 2026-11-12 IST: Created this handoff from inspected frontend files, local Git state and conversation. No application code modified as part of context-file creation.
+- 2026-11-14 IST: Added build-time pre-rendering, social/structured-data tags, generated sitemap, WebP logo (see SEO section).
 - 2026-11-12 IST: Earn page received optimized WebP hero and card imagery; local lint and build completed as described above.

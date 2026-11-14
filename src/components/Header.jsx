@@ -5,7 +5,7 @@ import {
     useNavigate,
 } from 'react-router-dom';
 
-import logo from '../assets/rentanoraLogo.png';
+import logo from '../assets/rentanoraLogo.webp';
 import userDisplayStrings from '../constants/userDisplayStrings.jsx';
 import urls from '../constants/urls.js';
 import { useAuth } from '../context/AuthContext.jsx';

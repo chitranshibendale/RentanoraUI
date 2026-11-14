@@ -1,4 +1,4 @@
-import logo from '../assets/rentanoraLogo.png';
+import logo from '../assets/rentanoraLogo.webp';
 import userDisplayStrings from '../constants/userDisplayStrings.jsx';
 import '../styles/Footer.css';
 import urls from '../constants/urls.js';
