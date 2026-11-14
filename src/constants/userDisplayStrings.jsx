@@ -506,9 +506,6 @@ const userDisplayStrings = {
         categoryQuestionSell: 'What are you selling?',
         categorySelected: category =>
             `You've selected ${category}. Please add the details below.`,
-        categoryComingSoon: category =>
-            `Listing ${category} is coming soon. You can list clothing today.`,
-
         itemDetails: 'Item Details',
         itemTitle: 'Item Title',
         itemTitlePlaceholder: 'e.g., Embellished Gown, Designer Lehenga, etc.',

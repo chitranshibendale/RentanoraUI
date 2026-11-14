@@ -7,6 +7,7 @@ export default function CategoryPicker({
                                            categories,
                                            value,
                                            onChange,
+                                           comingSoonLabel,
                                        }) {
     const groupName = useId();
     const questionId = `${groupName}-question`;
@@ -34,22 +35,24 @@ export default function CategoryPicker({
             >
                 {categories.map(category => {
                     const isSelected = category.value === value;
+                    const isDisabled = !category.supported;
 
                     return (
                         <label
                             key={category.value}
                             className={`
-                                flex min-h-24 cursor-pointer flex-col
-                                items-center justify-center gap-2
-                                rounded-xl border border-solid px-1 py-3
-                                text-center font-sans text-xs leading-tight
-                                transition-colors sm:text-sm
+                                flex min-h-24 flex-col items-center
+                                justify-center gap-2 rounded-xl border
+                                border-solid px-1 py-3 text-center font-sans
+                                text-xs leading-tight transition-colors sm:text-sm
                                 has-[:focus-visible]:outline-2
                                 has-[:focus-visible]:outline-offset-2
                                 has-[:focus-visible]:outline-[#570b24]
-                                ${isSelected
-                                ? 'border-[#570b24] bg-[#f8e9e6] font-semibold text-[#570b24]'
-                                : 'border-[#e3d5c4] bg-[#fffdf9] text-[#30251f] hover:border-[#c9a99c]'}
+                                ${isDisabled
+                                ? 'cursor-not-allowed border-[#eadfd6] bg-[#f7f1ec] text-[#9b8b7f]'
+                                : isSelected
+                                    ? 'cursor-pointer border-[#570b24] bg-[#f8e9e6] font-semibold text-[#570b24]'
+                                    : 'cursor-pointer border-[#e3d5c4] bg-[#fffdf9] text-[#30251f] hover:border-[#c9a99c]'}
                             `}
                         >
                             <input
@@ -57,16 +60,29 @@ export default function CategoryPicker({
                                 name={groupName}
                                 value={category.value}
                                 checked={isSelected}
+                                disabled={isDisabled}
                                 onChange={() => onChange(category.value)}
                                 className="sr-only"
                             />
 
                             <MarketplaceIcon
                                 name={category.icon}
-                                className="h-7 w-7 text-[#570b24]"
+                                className={`h-7 w-7 ${isDisabled ? 'text-[#b8a598]' : 'text-[#570b24]'}`}
                             />
 
                             {category.label}
+
+                            {isDisabled && (
+                                <span
+                                    className="
+                                        rounded-full bg-[#efe3d8] px-2 py-0.5
+                                        text-[10px] font-semibold text-[#75675c]
+                                        sm:text-[11px]
+                                    "
+                                >
+                                    {comingSoonLabel}
+                                </span>
+                            )}
                         </label>
                     );
                 })}
