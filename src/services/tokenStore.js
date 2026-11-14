@@ -1,11 +1,47 @@
-import { AUTH_ERROR_MESSAGES } from '../constants/apiConstants.js';
+import {
+    AUTH_ERROR_MESSAGES,
+    AUTH_STORAGE_KEY,
+} from '../constants/apiConstants.js';
 
-let accessToken = null;
-let expiresAt = 0;
+let { accessToken, expiresAt } = readStoredSession();
+
+function readStoredSession() {
+    try {
+        const stored = JSON.parse(sessionStorage.getItem(AUTH_STORAGE_KEY));
+
+        if (
+            typeof stored?.accessToken === 'string' &&
+            Number.isFinite(stored.expiresAt) &&
+            stored.expiresAt > Date.now()
+        ) {
+            return stored;
+        }
+    } catch {
+        // Storage is unavailable (private mode or server-side pre-rendering).
+    }
+
+    return { accessToken: null, expiresAt: 0 };
+}
+
+function writeStoredSession() {
+    try {
+        if (accessToken === null) {
+            sessionStorage.removeItem(AUTH_STORAGE_KEY);
+        } else {
+            sessionStorage.setItem(
+                AUTH_STORAGE_KEY,
+                JSON.stringify({ accessToken, expiresAt }),
+            );
+        }
+    } catch {
+        // Storage is unavailable; the session stays in memory for this page only.
+    }
+}
 
 export function clearAccessToken() {
     accessToken = null;
     expiresAt = 0;
+    writeStoredSession();
 }
 
 export function getAccessToken() {
@@ -30,4 +66,5 @@ export function setAccessToken(token, expiresIn) {
 
     accessToken = token;
     expiresAt = Date.now() + expiresIn * 1000;
+    writeStoredSession();
 }

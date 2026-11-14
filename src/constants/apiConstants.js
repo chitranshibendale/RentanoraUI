@@ -33,6 +33,7 @@ export const JSON_CONTENT_TYPE = 'application/json';
 export const BEARER_TOKEN_PREFIX = 'Bearer ';
 export const API_CREDENTIALS_MODE = 'omit';
 export const API_ERROR_PREFIX = 'API request failed:';
+export const AUTH_STORAGE_KEY = 'rentanora.auth';
 
 export const AUTH_ERROR_MESSAGES = Object.freeze({
     INVALID_LOGIN_RESPONSE:

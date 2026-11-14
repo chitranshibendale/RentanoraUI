@@ -41,7 +41,7 @@ export default function CategoryPicker({
                         <label
                             key={category.value}
                             className={`
-                                flex min-h-24 flex-col items-center
+                                relative flex min-h-24 flex-col items-center
                                 justify-center gap-2 rounded-xl border
                                 border-solid px-1 py-3 text-center font-sans
                                 text-xs leading-tight transition-colors sm:text-sm
@@ -75,9 +75,10 @@ export default function CategoryPicker({
                             {isDisabled && (
                                 <span
                                     className="
-                                        rounded-full bg-[#efe3d8] px-2 py-0.5
-                                        text-[10px] font-semibold text-[#75675c]
-                                        sm:text-[11px]
+                                        absolute -top-2.5 left-1/2 -translate-x-1/2
+                                        whitespace-nowrap rounded-full bg-[#570b24]
+                                        px-2 py-0.5 text-[10px] font-semibold
+                                        text-white shadow-sm sm:text-[11px]
                                     "
                                 >
                                     {comingSoonLabel}
