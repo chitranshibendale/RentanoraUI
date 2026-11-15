@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 
 import MarketplaceIcon from '../components/MarketplaceIcon.jsx';
 import text from '../constants/earnPageStrings.js';
+import { LISTING_TYPES } from '../constants/listItemOptions.js';
 import urls from '../constants/urls.js';
 import earnHero from '../assets/earn-hero.webp';
 import earnRent from '../assets/earn-rent.webp';
@@ -10,18 +11,22 @@ import earnSell from '../assets/earn-sell.webp';
 const ways = [
     {
         id: 'rent',
+        listingType: LISTING_TYPES.RENT,
         image: earnRent,
         icon: 'calendar',
         title: text.rentTitle,
         description: text.rentDescription,
+        action: text.rentAction,
         background: 'bg-[#f2d7d3]',
     },
     {
         id: 'sell',
+        listingType: LISTING_TYPES.SELL,
         image: earnSell,
         icon: 'plus',
         title: text.sellTitle,
         description: text.sellDescription,
+        action: text.sellAction,
         background: 'bg-[#dce5c9]',
     },
 ];
@@ -106,15 +111,20 @@ export default function Earn() {
                     {text.waysTitle}
                 </h2>
 
-                <p className="mt-4 text-center font-sans text-sm text-[#62554d]">
-                    {text.availabilityNote}
-                </p>
-
                 <div className="mt-7 grid gap-5 md:grid-cols-2">
                     {ways.map(way => (
-                        <div
+                        <Link
                             key={way.id}
-                            className={`${way.background} flex flex-col gap-5 rounded-3xl p-4 sm:flex-row sm:items-center`}
+                            to={urls.listItem}
+                            state={{ listingType: way.listingType }}
+                            className={`
+                                ${way.background} group flex flex-col gap-5
+                                rounded-3xl p-4 text-inherit no-underline
+                                transition duration-200 hover:-translate-y-1
+                                hover:shadow-lg motion-reduce:transform-none
+                                motion-reduce:transition-none
+                                sm:flex-row sm:items-center
+                            `}
                         >
                             <img
                                 src={way.image}
@@ -146,16 +156,18 @@ export default function Earn() {
 
                                     <span
                                         className="
-                                            mt-3 inline-block rounded-full
-                                            bg-white/60 px-4 py-2 font-sans
-                                            text-sm font-semibold text-[#570b24]
+                                            mt-3 inline-flex items-center gap-2
+                                            rounded-full bg-[#570b24] px-4 py-2
+                                            font-sans text-sm font-semibold text-white
+                                            group-hover:bg-[#760f32]
                                         "
                                     >
-                                        {text.comingSoon}
+                                        {way.action}
+                                        <MarketplaceIcon name="arrow" className="h-4 w-4" />
                                     </span>
                                 </div>
                             </div>
-                        </div>
+                        </Link>
                     ))}
                 </div>
             </section>

@@ -11,9 +11,10 @@ const earnPageStrings = {
 
     rentTitle: 'Rent out your items',
     rentDescription: 'Share your items while keeping ownership.',
+    rentAction: 'List for rent',
     sellTitle: 'Sell what you no longer need',
     sellDescription: 'Give your pre-loved items a new home.',
-    comingSoon: 'Coming soon',
+    sellAction: 'List for sale',
 
     stepsTitle: 'How earning works',
     steps: [
@@ -40,9 +41,6 @@ const earnPageStrings = {
         'You set the price',
         'You stay in control',
     ],
-
-    availabilityNote:
-        'Listing and selling are coming soon. Explore how Rentanora works in the meantime.',
 };
 
 export default earnPageStrings;

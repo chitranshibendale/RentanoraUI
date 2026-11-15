@@ -32,7 +32,7 @@ export const PAGE_SEO = {
     [urls.earn]: {
         title: 'Earn with Rentanora | Rent or Sell Your Items',
         description:
-            'Learn how to share your items for rent or sale on Rentanora. Listing and selling features are coming soon.',
+            'Learn how to earn by renting out or selling your items on Rentanora, and start listing today.',
         indexable: true,
     },
 

@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 
 import CategoryPicker from '../components/listItem/CategoryPicker.jsx';
 import FormSection from '../components/listItem/FormSection.jsx';
@@ -99,10 +99,15 @@ function restorePhotos(photos = []) {
 export default function ListItem() {
     const text = userDisplayStrings.listItem;
     const navigate = useNavigate();
+    const location = useLocation();
     const { user } = useAuth();
 
+    const requestedType = location.state?.listingType === LISTING_TYPES.SELL
+        ? LISTING_TYPES.SELL
+        : LISTING_TYPES.RENT;
+
     const [draft] = useState(getListingDraft);
-    const [listingType, setListingType] = useState(draft?.listingType ?? LISTING_TYPES.RENT);
+    const [listingType, setListingType] = useState(draft?.listingType ?? requestedType);
     const [category, setCategory] = useState(draft?.category ?? DEFAULT_CATEGORY);
     const [form, setForm] = useState(draft?.form ?? EMPTY_FORM);
     const [photos, setPhotos] = useState(() => restorePhotos(draft?.photos));
@@ -171,39 +176,31 @@ export default function ListItem() {
 
     return (
         <article className="bg-[#fbf6f1] pb-16 text-[#30251f]">
-            <section className="overflow-hidden bg-[#f5ebe2]">
-                <div
-                    className="
-                        mx-auto grid max-w-[1200px] items-center gap-8
-                        px-5 py-10 sm:px-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]
-                        lg:py-14
-                    "
-                >
-                    <div>
-                        <h1
-                            className="
-                                m-0 text-[clamp(2rem,4vw,3.25rem)]
-                                font-semibold leading-tight text-[#570b24]
-                            "
-                        >
-                            {text.heroTitleLine1}
-                            <span className="block">{text.heroTitleLine2}</span>
-                        </h1>
-
-                        <p className="mt-4 mb-0 max-w-md font-sans text-base leading-relaxed text-[#45301f]">
-                            {isRent ? text.heroDescriptionRent : text.heroDescriptionSell}
-                        </p>
-                    </div>
-
-                    <img
-                        src={heroImage}
-                        alt=""
+            <section className="grid overflow-hidden lg:grid-cols-[1.1fr_1fr]">
+                <div className="self-center px-5 py-10 sm:px-8 lg:max-w-[680px] lg:px-[8%] lg:py-14">
+                    <h1
                         className="
-                            aspect-[3/2] w-full rounded-3xl object-cover
-                            shadow-sm
+                            m-0 text-[clamp(2rem,4vw,3.25rem)]
+                            font-semibold leading-tight text-[#570b24]
                         "
-                    />
+                    >
+                        {text.heroTitleLine1}
+                        <span className="block">{text.heroTitleLine2}</span>
+                    </h1>
+
+                    <p className="mt-4 mb-0 max-w-md font-sans text-base leading-relaxed text-[#45301f]">
+                        {isRent ? text.heroDescriptionRent : text.heroDescriptionSell}
+                    </p>
                 </div>
+
+                <img
+                    src={heroImage}
+                    alt=""
+                    className="
+                        h-full max-h-[460px] min-h-[280px] w-full object-cover
+                        rounded-tl-[120px] lg:min-h-[340px] lg:rounded-tl-[180px]
+                    "
+                />
             </section>
 
             <form
