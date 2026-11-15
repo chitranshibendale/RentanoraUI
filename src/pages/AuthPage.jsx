@@ -17,18 +17,12 @@ export default function AuthPage() {
     const { user, isLoading } = useAuth();
 
     const showSignUp = location.state?.authMode === 'signup';
+    const returnTo = location.state?.from ?? urls.home;
 
-    function openSignIn() {
+    function openAuthMode(authMode) {
         navigate(urls.signIn, {
             replace: true,
-            state: { authMode: 'signin' },
-        });
-    }
-
-    function openSignUp() {
-        navigate(urls.signIn, {
-            replace: true,
-            state: { authMode: 'signup' },
+            state: { ...location.state, authMode },
         });
     }
 
@@ -37,15 +31,15 @@ export default function AuthPage() {
     }
 
     if (user) {
-        return <Navigate to={urls.home} replace />;
+        return <Navigate to={returnTo} replace />;
     }
 
     return (
         <AuthLayout>
             {showSignUp ? (
-                <SignUpForm onSignIn={openSignIn} />
+                <SignUpForm onSignIn={() => openAuthMode('signin')} />
             ) : (
-                <SignInForm onSignUp={openSignUp} />
+                <SignInForm onSignUp={() => openAuthMode('signup')} />
             )}
         </AuthLayout>
     );

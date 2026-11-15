@@ -41,7 +41,7 @@ export const PAGE_SEO = {
         title: 'List Your Item | Rentanora',
         description:
             'Rent out or sell your clothing, furniture, electronics and more on Rentanora.',
-        indexable: false,
+        indexable: true,
     },
 
     [urls.browse]: {

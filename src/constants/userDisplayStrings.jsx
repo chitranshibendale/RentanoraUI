@@ -504,8 +504,7 @@ const userDisplayStrings = {
 
         categoryQuestionRent: 'What are you renting out?',
         categoryQuestionSell: 'What are you selling?',
-        categorySelected: category =>
-            `You've selected ${category}. Please add the details below.`,
+
         itemDetails: 'Item Details',
         itemTitle: 'Item Title',
         itemTitlePlaceholder: 'e.g., Embellished Gown, Designer Lehenga, etc.',
@@ -551,7 +550,6 @@ const userDisplayStrings = {
         photoGuidelineItems: [
             'Upload clear, well-lit photos',
             'Show front, back and details',
-            'We’ll automatically optimize large images for faster upload',
         ],
         photoLimitReached: count => `You can upload up to ${count} photos.`,
         photoTypeError: 'Choose a JPG, PNG or WebP image.',
@@ -567,6 +565,8 @@ const userDisplayStrings = {
         fieldRequired: 'This field is required.',
         addPhoto: 'Add at least one photo of your item.',
         invalidPrice: 'Enter a price greater than zero.',
+        draftRestored:
+            'Welcome! Your listing details are still here. Review them and submit to continue.',
         listingComingSoon:
             'Your details look good! Publishing listings is coming soon, so nothing has been saved yet.',
     },

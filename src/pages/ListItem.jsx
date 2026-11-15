@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import { Navigate, useNavigate } from 'react-router-dom';
+import { useEffect, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 
 import CategoryPicker from '../components/listItem/CategoryPicker.jsx';
 import FormSection from '../components/listItem/FormSection.jsx';
@@ -7,6 +7,11 @@ import PhotoUploader from '../components/listItem/PhotoUploader.jsx';
 import { SelectField, TextField } from '../components/listItem/FormFields.jsx';
 import MarketplaceIcon from '../components/MarketplaceIcon.jsx';
 import { useAuth } from '../context/AuthContext.jsx';
+import {
+    clearListingDraft,
+    getListingDraft,
+    saveListingDraft,
+} from '../services/listingDraftStore.js';
 import urls from '../constants/urls.js';
 import userDisplayStrings from '../constants/userDisplayStrings.jsx';
 import {
@@ -28,6 +33,12 @@ import vehiclesImage from '../assets/categories/vehicles.webp';
 const HERO_IMAGES = [clothingImage, furnitureImage, electronicsImage, vehiclesImage];
 
 const DEFAULT_CATEGORY = 'CLOTHING';
+
+const RESULT_STYLES = {
+    error: 'border-[#e7cfc8] bg-[#fbeceb] text-[#9c3029]',
+    success: 'border-[#cfe0bd] bg-[#e8f1dc] text-[#356319]',
+    info: 'border-[#e3d5c4] bg-[#f3e6dc] text-[#45301f]',
+};
 const MAX_PRICE_DIGITS = 9;
 
 const EMPTY_FORM = {
@@ -83,30 +94,33 @@ function validate(form, photos, text, isRent) {
     return errors;
 }
 
+function restorePhotos(photos = []) {
+    return photos.map(photo => ({
+        ...photo,
+        previewUrl: URL.createObjectURL(photo.file),
+    }));
+}
+
 export default function ListItem() {
     const text = userDisplayStrings.listItem;
     const navigate = useNavigate();
-    const { user, isLoading } = useAuth();
+    const { user } = useAuth();
 
-    const [listingType, setListingType] = useState(LISTING_TYPES.RENT);
-    const [category, setCategory] = useState(DEFAULT_CATEGORY);
-    const [form, setForm] = useState(EMPTY_FORM);
-    const [photos, setPhotos] = useState([]);
+    const [draft] = useState(getListingDraft);
+    const [listingType, setListingType] = useState(draft?.listingType ?? LISTING_TYPES.RENT);
+    const [category, setCategory] = useState(draft?.category ?? DEFAULT_CATEGORY);
+    const [form, setForm] = useState(draft?.form ?? EMPTY_FORM);
+    const [photos, setPhotos] = useState(() => restorePhotos(draft?.photos));
     const [errors, setErrors] = useState({});
-    const [result, setResult] = useState(null);
+    const [result, setResult] = useState(
+        draft ? { tone: 'info', message: text.draftRestored } : null
+    );
 
-    if (isLoading) {
-        return null;
-    }
-
-    if (!user) {
-        return <Navigate to={urls.signIn} replace />;
-    }
+    useEffect(() => {
+        clearListingDraft();
+    }, []);
 
     const isRent = listingType === LISTING_TYPES.RENT;
-    const selectedCategory = LISTING_CATEGORIES.find(
-        item => item.value === category
-    );
 
     function updateField(field, value) {
         setForm(current => ({ ...current, [field]: value }));
@@ -132,11 +146,23 @@ export default function ListItem() {
         const nextErrors = validate(form, photos, text, isRent);
         setErrors(nextErrors);
 
-        setResult(
-            Object.keys(nextErrors).length > 0
-                ? { tone: 'error', message: text.fixErrors }
-                : { tone: 'success', message: text.listingComingSoon }
-        );
+        if (Object.keys(nextErrors).length > 0) {
+            setResult({ tone: 'error', message: text.fixErrors });
+            return;
+        }
+
+        if (!user) {
+            saveListingDraft({
+                listingType,
+                category,
+                form,
+                photos: photos.filter(photo => photo.status === 'ready'),
+            });
+            navigate(urls.signIn, { state: { from: urls.listItem } });
+            return;
+        }
+
+        setResult({ tone: 'success', message: text.listingComingSoon });
     }
 
     const toggleClassName = isActive => `
@@ -256,17 +282,6 @@ export default function ListItem() {
                         }}
                         comingSoonLabel={userDisplayStrings.home.comingSoon}
                     />
-
-                    <p
-                        role="status"
-                        className="
-                            m-0 flex items-center gap-3 rounded-lg bg-[#f3e6dc]
-                            px-4 py-3 font-sans text-sm text-[#45301f]
-                        "
-                    >
-                        <MarketplaceIcon name="info" className="h-5 w-5 text-[#570b24]" />
-                        {text.categorySelected(selectedCategory.label)}
-                    </p>
                 </section>
 
                 <FormSection icon="package" title={text.itemDetails}>
@@ -440,10 +455,7 @@ export default function ListItem() {
                         role={result.tone === 'error' ? 'alert' : 'status'}
                         className={`
                             m-0 rounded-xl border border-solid px-4 py-3
-                            font-sans text-sm
-                            ${result.tone === 'error'
-                            ? 'border-[#e7cfc8] bg-[#fbeceb] text-[#9c3029]'
-                            : 'border-[#cfe0bd] bg-[#e8f1dc] text-[#356319]'}
+                            font-sans text-sm ${RESULT_STYLES[result.tone]}
                         `}
                     >
                         {result.message}
