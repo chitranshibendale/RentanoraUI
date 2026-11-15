@@ -25,12 +25,7 @@ import {
     USAGE_OPTIONS,
 } from '../constants/listItemOptions.js';
 
-import clothingImage from '../assets/categories/clothing.webp';
-import furnitureImage from '../assets/categories/furniture.webp';
-import electronicsImage from '../assets/categories/electronics-appliances.webp';
-import vehiclesImage from '../assets/categories/vehicles.webp';
-
-const HERO_IMAGES = [clothingImage, furnitureImage, electronicsImage, vehiclesImage];
+import heroImage from '../assets/about-rentals.webp';
 
 const DEFAULT_CATEGORY = 'CLOTHING';
 
@@ -200,20 +195,14 @@ export default function ListItem() {
                         </p>
                     </div>
 
-                    <div aria-hidden="true" className="grid grid-cols-4 gap-3">
-                        {HERO_IMAGES.map((image, index) => (
-                            <img
-                                key={image}
-                                src={image}
-                                alt=""
-                                className={`
-                                    aspect-[3/4] w-full rounded-2xl object-cover
-                                    shadow-sm
-                                    ${index % 2 === 1 ? 'translate-y-4' : ''}
-                                `}
-                            />
-                        ))}
-                    </div>
+                    <img
+                        src={heroImage}
+                        alt=""
+                        className="
+                            aspect-[3/2] w-full rounded-3xl object-cover
+                            shadow-sm
+                        "
+                    />
                 </div>
             </section>
 
