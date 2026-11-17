@@ -1,6 +1,19 @@
 # Rentanora UI — project context
 
-Last updated: 2026-11-14 15:00 IST (UTC+05:30)
+Last updated: 2026-11-18 (IST, UTC+05:30)
+
+## CURRENT STATUS (2026-11-18) — read before the history below
+
+**Working mode now (user, 2026-11-18; supersedes older "user pastes the code" rules below):** the assistant edits, lints (`npm run lint`), builds (`npm run build`), checks pages in the browser preview (`ui-preview`, vite preview on 4173; API calls can be stubbed in the local tab only) and commits/pushes itself; small focused commits with descriptive bodies. **Pushing to `main` deploys to production** (GitHub Actions → S3 + CloudFront invalidation, live within ~1 minute). Reuse components; text in `userDisplayStrings`; icons in `MarketplaceIcon`.
+
+**Listing features (all live):**
+- `/list-item` (`pages/ListItem.jsx`): public form; signed-out submit saves a draft and goes to sign-in; signed-in submit → `listingService.uploadListingPhotos` (presigned PUT straight to S3) → `createListing` → success message with "View my listings". Prices in paise, max 7 digits; `timesUsed`; brand ≤ 60. Verified with a real listing.
+- `/my-listings` (`pages/MyListings.jsx` + `components/myListings/SellerListingCard.jsx`): seller's listings, newest first, thumbnail from `/images/<id>/thumb.webp`, status badges In review/Live/Paused/Sold/Removed; signed-out → sign-in and back.
+- `/browse`, `/browse?category=clothing` (`pages/Browse.jsx`): live ACTIVE **rent** listings from `GET /api/listings?category=CLOTHING` (via `BROWSE_API_CATEGORIES`) rendered with `ClothingCard` (medium photo, size, price/day); hard-coded sample data removed.
+- Header (signed in): **My Listings → List an Item → Sign Out**; signed out: Sign In → List an Item.
+- Services: `services/listingService.js` (`uploadListingPhotos`, `createListing`, `getMyListings`, `getLiveListings`); `apiConstants` (`LISTING_API_PATHS`, `listingImageUrl`, `LISTING_IMAGE_SIZES`, `PAISE_PER_RUPEE`).
+
+**Known gaps:** no item detail page yet; no admin/approval UI; Home page still has static marketing content; sell listings are not shown anywhere public yet (future "Buy" side); signup emails only reach SES-verified addresses until SES production access is granted.
 
 ## Purpose and maintenance
 - For new or changed public pages, review and update SEO metadata, canonical URLs, indexing directives, and the sitemap as appropriate; verify deployed behavior.
