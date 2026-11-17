@@ -9,9 +9,15 @@ export const AUTH_API_PATHS = Object.freeze({
     CONFIRM_VERIFICATION_CODE: '/auth/verification/confirm-code',
 });
 
+export const LISTING_API_PATHS = Object.freeze({
+    IMAGE_UPLOADS: '/listings/image-uploads',
+    CREATE: '/listings',
+});
+
 export const HTTP_METHODS = Object.freeze({
     GET: 'GET',
     POST: 'POST',
+    PUT: 'PUT',
 });
 
 export const HTTP_HEADERS = Object.freeze({
@@ -33,6 +39,8 @@ export const JSON_CONTENT_TYPE = 'application/json';
 export const BEARER_TOKEN_PREFIX = 'Bearer ';
 export const API_CREDENTIALS_MODE = 'omit';
 export const API_ERROR_PREFIX = 'API request failed:';
+export const PHOTO_UPLOAD_ERROR_PREFIX = 'Photo upload failed:';
+export const PAISE_PER_RUPEE = 100;
 export const AUTH_STORAGE_KEY = 'rentanora.auth';
 
 export const AUTH_ERROR_MESSAGES = Object.freeze({

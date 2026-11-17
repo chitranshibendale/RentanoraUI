@@ -14,6 +14,8 @@ export const LISTING_CATEGORIES = Object.freeze([
     { value: 'OTHER', label: 'Other', icon: 'more', supported: false },
 ]);
 
+export const CUSTOM_SIZE = 'CUSTOM';
+
 export const CLOTHING_OPTIONS = Object.freeze({
     collection: [
         { value: 'WOMEN', label: 'Women' },
