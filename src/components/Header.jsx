@@ -124,19 +124,12 @@ export default function Header() {
                         >
                             {text.checkingSession}
                         </span>
-                    ) : user ? (
+                    ) : (
                         <Link
                             to={urls.myListings}
                             className={authClass}
                         >
                             {text.myListings}
-                        </Link>
-                    ) : (
-                        <Link
-                            to={urls.signIn}
-                            className={authClass}
-                        >
-                            {text.signIn}
                         </Link>
                     )}
 
@@ -165,6 +158,15 @@ export default function Header() {
                                     : text.signOut
                             }
                         </button>
+                    )}
+
+                    {!isLoading && !user && (
+                        <Link
+                            to={urls.signIn}
+                            className={authClass}
+                        >
+                            {text.signIn}
+                        </Link>
                     )}
 
                     {logoutError && (
