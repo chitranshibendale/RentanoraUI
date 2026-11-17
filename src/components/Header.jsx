@@ -125,18 +125,27 @@ export default function Header() {
                             {text.checkingSession}
                         </span>
                     ) : user ? (
-                        <button
-                            type="button"
-                            onClick={handleLogout}
-                            disabled={isSigningOut}
-                            className={authClass}
-                        >
-                            {
-                                isSigningOut
-                                    ? text.signingOut
-                                    : text.signOut
-                            }
-                        </button>
+                        <>
+                            <Link
+                                to={urls.myListings}
+                                className={authClass}
+                            >
+                                {text.myListings}
+                            </Link>
+
+                            <button
+                                type="button"
+                                onClick={handleLogout}
+                                disabled={isSigningOut}
+                                className={authClass}
+                            >
+                                {
+                                    isSigningOut
+                                        ? text.signingOut
+                                        : text.signOut
+                                }
+                            </button>
+                        </>
                     ) : (
                         <Link
                             to={urls.signIn}

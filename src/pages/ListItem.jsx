@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { useLocation, useNavigate } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 
 import CategoryPicker from '../components/listItem/CategoryPicker.jsx';
 import FormSection from '../components/listItem/FormSection.jsx';
@@ -490,6 +490,17 @@ export default function ListItem() {
                         `}
                     >
                         {result.message}
+                        {result.tone === 'success' && (
+                            <>
+                                {' '}
+                                <Link
+                                    to={urls.myListings}
+                                    className="font-semibold text-inherit underline"
+                                >
+                                    {text.viewMyListings}
+                                </Link>
+                            </>
+                        )}
                     </p>
                 )}
 
