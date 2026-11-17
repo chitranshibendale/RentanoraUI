@@ -4,6 +4,14 @@ export const SEARCH_PARAMS = {
     category: 'category',
 };
 
+/**
+ * Browse category ids (as used in /browse?category=...) mapped to the
+ * listings API category. Only launched categories with live listings appear.
+ */
+export const BROWSE_API_CATEGORIES = Object.freeze({
+    clothing: 'CLOTHING',
+});
+
 export const marketplaceText = {
     categoriesNavigation: 'Rental categories',
     allCategories: 'All categories',

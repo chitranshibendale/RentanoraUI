@@ -12,10 +12,19 @@ export const AUTH_API_PATHS = Object.freeze({
 export const LISTING_API_PATHS = Object.freeze({
     IMAGE_UPLOADS: '/listings/image-uploads',
     CREATE: '/listings',
+    LIVE: '/listings',
     MINE: '/listings/mine',
 });
 
-export const listingThumbnailUrl = imageId => `/images/${imageId}/thumb.webp`;
+export const LISTING_IMAGE_SIZES = Object.freeze({
+    THUMB: 'thumb',
+    MEDIUM: 'medium',
+    LARGE: 'large',
+});
+
+export const listingImageUrl = (imageId, size) => `/images/${imageId}/${size}.webp`;
+
+export const listingThumbnailUrl = imageId => listingImageUrl(imageId, LISTING_IMAGE_SIZES.THUMB);
 
 export const HTTP_METHODS = Object.freeze({
     GET: 'GET',

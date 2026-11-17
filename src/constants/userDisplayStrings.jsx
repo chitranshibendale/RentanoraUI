@@ -237,7 +237,12 @@ const userDisplayStrings = {
         unavailable: 'Backend unavailable. Check that Spring Boot is running.',
     },
     clothing: {
+        size: 'Size',
         perDay: '/ day',
+    },
+    browse: {
+        loading: 'Loading listings…',
+        loadFailed: 'We couldn’t load listings right now. Please try again in a moment.',
     },
         about: {
             eyebrow: 'ABOUT US',

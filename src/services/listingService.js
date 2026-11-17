@@ -54,6 +54,19 @@ async function uploadPhoto({ uploadUrl, headers }, file) {
     }
 }
 
+/**
+ * Approved (live) listings of one category, newest first. Public: works
+ * signed in or signed out.
+ */
+export async function getLiveListings(category) {
+    const query = new URLSearchParams({ category });
+    const result = await apiRequest(`${LISTING_API_PATHS.LIVE}?${query}`, {
+        method: HTTP_METHODS.GET,
+    });
+
+    return result?.listings ?? [];
+}
+
 export async function getMyListings() {
     const result = await apiRequest(LISTING_API_PATHS.MINE, {
         method: HTTP_METHODS.GET,

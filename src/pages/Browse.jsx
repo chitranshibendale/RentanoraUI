@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 
 import ClothingCard from '../components/ClothingCard.jsx';
@@ -5,17 +6,50 @@ import ClothingCard from '../components/ClothingCard.jsx';
 import userDisplayStrings from '../constants/userDisplayStrings.jsx';
 
 import {
+    BROWSE_API_CATEGORIES,
     marketplaceText as text,
     SEARCH_PARAMS,
 } from '../constants/marketplaceConstants.js';
+import { LISTING_IMAGE_SIZES, listingImageUrl } from '../constants/apiConstants.js';
+import { CLOTHING_OPTIONS, CUSTOM_SIZE, LISTING_TYPES } from '../constants/listItemOptions.js';
 
 import urls from '../constants/urls.js';
 
 import {
     categoryUrl,
     rentalCategories,
-    rentalListings,
 } from '../data/rentalCatalog.js';
+import { getLiveListings } from '../services/listingService.js';
+
+const LOAD_STATE = Object.freeze({
+    LOADING: 'loading',
+    LOADED: 'loaded',
+    FAILED: 'failed',
+});
+
+function sizeLabel(details) {
+    if (details.size === CUSTOM_SIZE) {
+        return details.customSize;
+    }
+
+    return CLOTHING_OPTIONS.size.find(option => option.value === details.size)?.label
+        ?? details.size;
+}
+
+/**
+ * Shapes a live rent listing for the existing ClothingCard.
+ */
+function toCard(listing) {
+    return {
+        id: listing.listingId,
+        name: listing.title,
+        image: listing.coverImageId
+            ? listingImageUrl(listing.coverImageId, LISTING_IMAGE_SIZES.MEDIUM)
+            : undefined,
+        size: sizeLabel(listing.details ?? {}),
+        dailyPrice: listing.pricing.price,
+    };
+}
 
 export default function Browse() {
     const [params] = useSearchParams();
@@ -32,19 +66,50 @@ export default function Browse() {
         category && !category.isLaunched,
     );
 
-    const listings = rentalListings.filter(item => {
-        const itemCategory = rentalCategories.find(
-            entry => entry.id === item.categoryId,
-        );
+    const apiCategories = unknownCategory || isComingSoon
+        ? []
+        : rentalCategories
+            .filter(item => item.isLaunched && (!categoryId || item.id === categoryId))
+            .map(item => BROWSE_API_CATEGORIES[item.id])
+            .filter(Boolean);
+    const apiCategoriesKey = apiCategories.join(',');
 
-        return (
-            !unknownCategory &&
-            itemCategory?.isLaunched === true &&
-            (!categoryId || item.categoryId === categoryId)
-        );
-    });
+    const [result, setResult] = useState({ key: null, state: LOAD_STATE.LOADING, listings: [] });
+
+    useEffect(() => {
+        let active = true;
+        const categories = apiCategoriesKey ? apiCategoriesKey.split(',') : [];
+
+        Promise.all(categories.map(getLiveListings))
+            .then(results => {
+                if (active) {
+                    setResult({
+                        key: apiCategoriesKey,
+                        state: LOAD_STATE.LOADED,
+                        listings: results
+                            .flat()
+                            .filter(listing => listing.listingType === LISTING_TYPES.RENT)
+                            .sort((first, second) => second.createdAt.localeCompare(first.createdAt))
+                            .map(toCard),
+                    });
+                }
+            })
+            .catch(() => {
+                if (active) {
+                    setResult({ key: apiCategoriesKey, state: LOAD_STATE.FAILED, listings: [] });
+                }
+            });
+
+        return () => {
+            active = false;
+        };
+    }, [apiCategoriesKey]);
+
+    const loadState = result.key === apiCategoriesKey ? result.state : LOAD_STATE.LOADING;
+    const listings = result.key === apiCategoriesKey ? result.listings : [];
 
     const comingSoonText = userDisplayStrings.home.comingSoon;
+    const browseText = userDisplayStrings.browse;
 
     return (
         <section
@@ -134,7 +199,21 @@ export default function Browse() {
                 ))}
             </nav>
 
-            {listings.length > 0 ? (
+            {loadState === LOAD_STATE.LOADING && apiCategories.length > 0 ? (
+                <p role="status" className="my-5 font-sans text-sm text-[#62554d]">
+                    {browseText.loading}
+                </p>
+            ) : loadState === LOAD_STATE.FAILED ? (
+                <p
+                    role="alert"
+                    className="
+                        my-5 rounded-xl border border-solid border-[#e7cfc8]
+                        bg-[#fbeceb] px-4 py-3 font-sans text-sm text-[#9c3029]
+                    "
+                >
+                    {browseText.loadFailed}
+                </p>
+            ) : listings.length > 0 ? (
                 <>
                     <p
                         role="status"
@@ -152,18 +231,7 @@ export default function Browse() {
                         "
                     >
                         {listings.map(item => (
-                            <div key={item.id}>
-                                <ClothingCard clothing={item} />
-
-                                <p
-                                    className="
-                                        mt-2 font-sans text-sm
-                                        text-[#62554d]
-                                    "
-                                >
-                                    {item.city}
-                                </p>
-                            </div>
+                            <ClothingCard key={item.id} clothing={item} />
                         ))}
                     </div>
                 </>

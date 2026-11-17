@@ -1,4 +1,3 @@
-import clothes from './Clothes.js';
 import userDisplayStrings from '../constants/userDisplayStrings.jsx';
 import urls from '../constants/urls.js';
 import { SEARCH_PARAMS } from '../constants/marketplaceConstants.js';
@@ -30,11 +29,6 @@ export const rentalCategories =
         ...category,
         image: categoryImages[category.id],
     }));
-
-export const rentalListings = clothes.map(item => ({
-    ...item,
-    categoryId: 'clothing',
-}));
 
 export function categoryUrl(categoryId) {
     const params = new URLSearchParams({
