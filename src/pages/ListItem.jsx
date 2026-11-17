@@ -44,7 +44,7 @@ const EMPTY_FORM = {
     size: '',
     customSize: '',
     purchasedAgo: '',
-    timesWorn: '',
+    timesUsed: '',
     condition: '',
     originalPrice: '',
     price: '',
@@ -52,7 +52,7 @@ const EMPTY_FORM = {
 };
 
 const ITEM_FIELDS = ['title', 'collection', 'outfitCategory', 'outfitType', 'size'];
-const USAGE_FIELDS = ['purchasedAgo', 'timesWorn', 'condition'];
+const USAGE_FIELDS = ['purchasedAgo', 'timesUsed', 'condition'];
 
 function toDigits(value) {
     return value.replace(/\D/g, '').slice(0, MAX_PRICE_DIGITS);
@@ -366,11 +366,11 @@ export default function ListItem() {
                                 id="list-times-worn"
                                 label={text.timesWorn}
                                 placeholder={text.timesWornPlaceholder}
-                                options={USAGE_OPTIONS.timesWorn}
-                                value={form.timesWorn}
-                                onChange={value => updateField('timesWorn', value)}
+                                options={USAGE_OPTIONS.timesUsed}
+                                value={form.timesUsed}
+                                onChange={value => updateField('timesUsed', value)}
                                 required
-                                error={errors.timesWorn}
+                                error={errors.timesUsed}
                             />
 
                             <SelectField

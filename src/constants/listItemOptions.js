@@ -52,7 +52,7 @@ export const USAGE_OPTIONS = Object.freeze({
         { value: 'TWO_TO_THREE_YEARS', label: '2–3 years ago' },
         { value: 'MORE_THAN_3_YEARS', label: 'More than 3 years ago' },
     ],
-    timesWorn: [
+    timesUsed: [
         { value: 'NEVER', label: 'Never' },
         { value: 'ONCE', label: 'Once' },
         { value: 'TWICE', label: 'Twice' },
@@ -69,5 +69,5 @@ export const USAGE_OPTIONS = Object.freeze({
 
 export const MAX_LISTING_PHOTOS = 5;
 export const MAX_TITLE_LENGTH = 100;
-export const MAX_BRAND_LENGTH = 100;
+export const MAX_BRAND_LENGTH = 60;
 export const MAX_CUSTOM_SIZE_LENGTH = 50;
