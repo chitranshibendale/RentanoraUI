@@ -142,13 +142,7 @@ export default function Header() {
 
                     <Link
                         to={urls.listItem}
-                        className="
-                            inline-flex items-center justify-center
-                            gap-2 rounded-xl bg-[#570b24]
-                            px-4 py-3 font-sans text-sm
-                            font-semibold text-white
-                            no-underline hover:bg-[#760f32]
-                        "
+                        className={`${authClass} gap-2`}
                     >
                         <MarketplaceIcon
                             name="plus"
