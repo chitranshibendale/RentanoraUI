@@ -11,9 +11,10 @@ import {
     SEARCH_PARAMS,
 } from '../constants/marketplaceConstants.js';
 import { LISTING_IMAGE_SIZES, listingImageUrl } from '../constants/apiConstants.js';
-import { CLOTHING_OPTIONS, CUSTOM_SIZE, LISTING_TYPES } from '../constants/listItemOptions.js';
+import { LISTING_TYPES } from '../constants/listItemOptions.js';
 
-import urls from '../constants/urls.js';
+import urls, { listingDetailsUrl } from '../constants/urls.js';
+import { clothingSizeLabel } from '../utils/listingLabels.js';
 
 import {
     categoryUrl,
@@ -27,15 +28,6 @@ const LOAD_STATE = Object.freeze({
     FAILED: 'failed',
 });
 
-function sizeLabel(details) {
-    if (details.size === CUSTOM_SIZE) {
-        return details.customSize;
-    }
-
-    return CLOTHING_OPTIONS.size.find(option => option.value === details.size)?.label
-        ?? details.size;
-}
-
 /**
  * Shapes a live rent listing for the existing ClothingCard.
  */
@@ -46,7 +38,7 @@ function toCard(listing) {
         image: listing.coverImageId
             ? listingImageUrl(listing.coverImageId, LISTING_IMAGE_SIZES.MEDIUM)
             : undefined,
-        size: sizeLabel(listing.details ?? {}),
+        size: clothingSizeLabel(listing.details ?? {}),
         dailyPrice: listing.pricing.price,
     };
 }
@@ -231,7 +223,13 @@ export default function Browse() {
                         "
                     >
                         {listings.map(item => (
-                            <ClothingCard key={item.id} clothing={item} />
+                            <Link
+                                key={item.id}
+                                to={listingDetailsUrl(item.id)}
+                                className="text-inherit no-underline hover:opacity-90"
+                            >
+                                <ClothingCard clothing={item} />
+                            </Link>
                         ))}
                     </div>
                 </>

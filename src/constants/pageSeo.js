@@ -80,6 +80,29 @@ export const PAGE_SEO = {
     },
 };
 
+/**
+ * Pages whose path ends with an id, matched by prefix. Not indexed: the
+ * details page sets the listing title itself once it has loaded.
+ */
+export const DYNAMIC_PAGE_SEO = [
+    {
+        prefix: '/listing/',
+        seo: {
+            title: 'Listing details | Rentanora',
+            description: 'See the photos, details and price of this item on Rentanora.',
+            indexable: false,
+        },
+    },
+    {
+        prefix: '/checkout/',
+        seo: {
+            title: 'Checkout | Rentanora',
+            description: 'Review your item before payment on Rentanora.',
+            indexable: false,
+        },
+    },
+];
+
 export const NOT_FOUND_SEO = {
     title: 'Page Not Found | Rentanora',
     description:

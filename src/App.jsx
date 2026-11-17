@@ -23,6 +23,7 @@ import { marketplaceText } from './constants/marketplaceConstants.js';
 import Help from "./pages/Help.jsx";
 import ListItem from './pages/ListItem.jsx';
 import MyListings from './pages/MyListings.jsx';
+import ListingDetails from './pages/ListingDetails.jsx';
 
 function RouteScroll() {
     const { pathname, search, hash } = useLocation();
@@ -113,6 +114,11 @@ export default function App() {
                     <Route
                         path={urls.myListings}
                         element={<MyListings />}
+                    />
+
+                    <Route
+                        path={urls.listingDetails}
+                        element={<ListingDetails />}
                     />
 
                     <Route

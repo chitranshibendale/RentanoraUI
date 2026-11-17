@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 
 import {
+    DYNAMIC_PAGE_SEO,
     NOT_FOUND_SEO,
     PAGE_SEO,
     SEO_ROBOTS,
@@ -48,7 +49,9 @@ export default function Seo() {
 
     useEffect(() => {
         const pagePath = pathname.replace(/\/+$/, '') || urls.home;
-        const page = PAGE_SEO[pagePath] ?? NOT_FOUND_SEO;
+        const page = PAGE_SEO[pagePath]
+            ?? DYNAMIC_PAGE_SEO.find(entry => pagePath.startsWith(entry.prefix))?.seo
+            ?? NOT_FOUND_SEO;
 
         document.title = page.title;
 

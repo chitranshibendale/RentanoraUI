@@ -1,8 +1,10 @@
 import {
     HTTP_HEADERS,
     HTTP_METHODS,
+    HTTP_STATUS,
     JSON_CONTENT_TYPE,
     LISTING_API_PATHS,
+    listingApiPath,
     PAISE_PER_RUPEE,
     PHOTO_UPLOAD_ERROR_PREFIX,
 } from '../constants/apiConstants.js';
@@ -65,6 +67,26 @@ export async function getLiveListings(category) {
     });
 
     return result?.listings ?? [];
+}
+
+/**
+ * One live listing for its details page. Resolves to null when it doesn't
+ * exist or isn't live. Through rentanora.com a 404 from the API reaches the
+ * browser as the site's HTML page (CloudFront serves index.html for 404s), so
+ * a response that isn't JSON is treated as not found as well.
+ */
+export async function getListing(listingId) {
+    try {
+        return await apiRequest(listingApiPath(listingId), {
+            method: HTTP_METHODS.GET,
+        });
+    } catch (error) {
+        if (error.status === HTTP_STATUS.NOT_FOUND || error instanceof SyntaxError) {
+            return null;
+        }
+
+        throw error;
+    }
 }
 
 export async function getMyListings() {

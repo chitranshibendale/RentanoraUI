@@ -16,6 +16,8 @@ export const LISTING_API_PATHS = Object.freeze({
     MINE: '/listings/mine',
 });
 
+export const listingApiPath = listingId => `/listings/${encodeURIComponent(listingId)}`;
+
 export const LISTING_IMAGE_SIZES = Object.freeze({
     THUMB: 'thumb',
     MEDIUM: 'medium',
@@ -41,6 +43,7 @@ export const HTTP_HEADERS = Object.freeze({
 
 export const HTTP_STATUS = Object.freeze({
     NO_CONTENT: 204,
+    NOT_FOUND: 404,
     UNAUTHORIZED: 401,
     FORBIDDEN: 403,
     CONFLICT: 409,

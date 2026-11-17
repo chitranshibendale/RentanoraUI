@@ -12,9 +12,14 @@ const urls = {
     earn: '/earn',
     listItem: '/list-item',
     myListings: '/my-listings',
+    listingDetails: '/listing/:listingId',
+    checkout: '/checkout/:listingId',
     youtube: 'https://www.youtube.com/@rentanora',
     linkedin: 'https://www.linkedin.com/company/rentanora/',
     instagram: 'https://www.instagram.com/rentanora/',
 };
+
+export const listingDetailsUrl = listingId => `/listing/${encodeURIComponent(listingId)}`;
+export const checkoutUrl = listingId => `/checkout/${encodeURIComponent(listingId)}`;
 
 export default urls;
