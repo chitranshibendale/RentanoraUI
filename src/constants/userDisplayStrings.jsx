@@ -567,8 +567,13 @@ const userDisplayStrings = {
         invalidPrice: 'Enter a price greater than zero.',
         draftRestored:
             'Welcome! Your listing details are still here. Review them and submit to continue.',
-        listingComingSoon:
-            'Your details look good! Publishing listings is coming soon, so nothing has been saved yet.',
+        uploadingPhotos: 'Uploading your photos…',
+        savingListing: 'Saving your listing…',
+        submitting: 'Submitting…',
+        listingSubmitted:
+            'Your listing has been submitted! We’ll review it and let you know once it’s live.',
+        listingFailed:
+            'We couldn’t submit your listing. Please check your connection and try again.',
     },
 };
 

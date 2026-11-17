@@ -12,10 +12,13 @@ import {
     getListingDraft,
     saveListingDraft,
 } from '../services/listingDraftStore.js';
+import { createListing, uploadListingPhotos } from '../services/listingService.js';
+import { HTTP_STATUS } from '../constants/apiConstants.js';
 import urls from '../constants/urls.js';
 import userDisplayStrings from '../constants/userDisplayStrings.jsx';
 import {
     CLOTHING_OPTIONS,
+    CUSTOM_SIZE,
     LISTING_CATEGORIES,
     LISTING_TYPES,
     MAX_BRAND_LENGTH,
@@ -34,7 +37,14 @@ const RESULT_STYLES = {
     success: 'border-[#cfe0bd] bg-[#e8f1dc] text-[#356319]',
     info: 'border-[#e3d5c4] bg-[#f3e6dc] text-[#45301f]',
 };
-const MAX_PRICE_DIGITS = 9;
+// Prices are sent in paise as 32-bit integers, so rupee amounts stay below ₹1 crore.
+const MAX_PRICE_DIGITS = 7;
+const PHOTO_READY = 'ready';
+
+const SUBMIT_STEPS = Object.freeze({
+    UPLOADING: 'uploading',
+    SAVING: 'saving',
+});
 
 const EMPTY_FORM = {
     title: '',
@@ -72,7 +82,7 @@ function validate(form, photos, text, isRent) {
         }
     });
 
-    if (form.size === 'CUSTOM' && !form.customSize.trim()) {
+    if (form.size === CUSTOM_SIZE && !form.customSize.trim()) {
         errors.customSize = text.fieldRequired;
     }
 
@@ -82,7 +92,7 @@ function validate(form, photos, text, isRent) {
         }
     });
 
-    if (!photos.some(photo => photo.status === 'ready')) {
+    if (!photos.some(photo => photo.status === PHOTO_READY)) {
         errors.photos = text.addPhoto;
     }
 
@@ -115,6 +125,7 @@ export default function ListItem() {
     const [result, setResult] = useState(
         draft ? { tone: 'info', message: text.draftRestored } : null
     );
+    const [submitStep, setSubmitStep] = useState(null);
 
     useEffect(() => {
         clearListingDraft();
@@ -140,8 +151,28 @@ export default function ListItem() {
         setResult(null);
     }
 
-    function handleSubmit(event) {
+    function readyPhotos() {
+        return photos.filter(photo => photo.status === PHOTO_READY);
+    }
+
+    function keepDraftAndSignIn() {
+        saveListingDraft({ listingType, category, form, photos: readyPhotos() });
+        navigate(urls.signIn, { state: { from: urls.listItem } });
+    }
+
+    function resetForm() {
+        photos.forEach(photo => photo.previewUrl && URL.revokeObjectURL(photo.previewUrl));
+        setForm(EMPTY_FORM);
+        setPhotos([]);
+        setErrors({});
+    }
+
+    async function handleSubmit(event) {
         event.preventDefault();
+
+        if (submitStep) {
+            return;
+        }
 
         const nextErrors = validate(form, photos, text, isRent);
         setErrors(nextErrors);
@@ -152,17 +183,31 @@ export default function ListItem() {
         }
 
         if (!user) {
-            saveListingDraft({
-                listingType,
-                category,
-                form,
-                photos: photos.filter(photo => photo.status === 'ready'),
-            });
-            navigate(urls.signIn, { state: { from: urls.listItem } });
+            keepDraftAndSignIn();
             return;
         }
 
-        setResult({ tone: 'success', message: text.listingComingSoon });
+        try {
+            setSubmitStep(SUBMIT_STEPS.UPLOADING);
+            setResult({ tone: 'info', message: text.uploadingPhotos });
+            const imageIds = await uploadListingPhotos(readyPhotos().map(photo => photo.file));
+
+            setSubmitStep(SUBMIT_STEPS.SAVING);
+            setResult({ tone: 'info', message: text.savingListing });
+            await createListing({ listingType, category, form, imageIds });
+
+            resetForm();
+            setResult({ tone: 'success', message: text.listingSubmitted });
+        } catch (error) {
+            if (error.status === HTTP_STATUS.UNAUTHORIZED) {
+                keepDraftAndSignIn();
+                return;
+            }
+
+            setResult({ tone: 'error', message: error.apiMessage || text.listingFailed });
+        } finally {
+            setSubmitStep(null);
+        }
     }
 
     const toggleClassName = isActive => `
@@ -330,7 +375,7 @@ export default function ListItem() {
                                 error={errors.size}
                             />
 
-                            {form.size === 'CUSTOM' && (
+                            {form.size === CUSTOM_SIZE && (
                                 <div className="sm:col-span-2">
                                     <TextField
                                         id="list-custom-size"
@@ -450,15 +495,20 @@ export default function ListItem() {
 
                 <button
                     type="submit"
+                    disabled={submitStep !== null}
+                    aria-busy={submitStep !== null}
                     className="
                         flex w-full cursor-pointer items-center justify-center
                         gap-3 rounded-2xl border-0 bg-[#6e1a1a] px-6 py-4
                         font-sans text-lg font-semibold text-white
                         transition-colors hover:bg-[#570b24]
+                        disabled:cursor-wait disabled:opacity-70
                     "
                 >
                     <MarketplaceIcon name="cloudUpload" className="h-6 w-6" />
-                    {isRent ? text.submitRent : text.submitSell}
+                    {submitStep
+                        ? text.submitting
+                        : isRent ? text.submitRent : text.submitSell}
                 </button>
             </form>
         </article>
