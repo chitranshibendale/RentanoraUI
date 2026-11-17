@@ -13,7 +13,12 @@ Last updated: 2026-11-18 (IST, UTC+05:30)
 - Header (signed in): **My Listings → List an Item → Sign Out**; signed out: Sign In → List an Item.
 - Services: `services/listingService.js` (`uploadListingPhotos`, `createListing`, `getMyListings`, `getLiveListings`); `apiConstants` (`LISTING_API_PATHS`, `listingImageUrl`, `LISTING_IMAGE_SIZES`, `PAISE_PER_RUPEE`).
 
-**Known gaps:** no item detail page yet; no admin/approval UI; Home page still has static marketing content; sell listings are not shown anywhere public yet (future "Buy" side); signup emails only reach SES-verified addresses until SES production access is granted.
+- `/listing/:listingId` (`pages/ListingDetails.jsx`, 2026-11-18, `864f8f7`): opened from browse cards; `GET /api/listings/{id}`; `PhotoGallery` (large photo + thumbnails), badges, title, brand, price/day, struck original price, **Rent now / Buy now** → `/checkout/:listingId`, `DetailRows` for Item details and Usage and condition (labels via `utils/listingLabels.js`). `getListing()` returns null for 404 **and for non-JSON responses**, because CloudFront rewrites API 404s into `index.html` (200).
+- `/checkout/:listingId` (`pages/Checkout.jsx`, `018f20c`): sign-in required; order summary + "Payments are coming soon" (no payment provider yet).
+- SEO: `DYNAMIC_PAGE_SEO` prefix entries for `/listing/` and `/checkout/` (not indexed).
+- Header (latest, `04be0cd`): My Listings · List an Item · Sign In/Sign Out for everyone, all outlined; `index.css` button rule moved into `@layer base` (`7a470b8`) so Tailwind classes style buttons.
+
+**Known gaps:** payments (provider, rental dates) not built; no admin/approval UI; Home page still has static marketing content; sell listings are not shown anywhere public yet (future "Buy" side); signup emails only reach SES-verified addresses until SES production access is granted.
 
 ## Purpose and maintenance
 - For new or changed public pages, review and update SEO metadata, canonical URLs, indexing directives, and the sitemap as appropriate; verify deployed behavior.
