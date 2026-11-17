@@ -17,6 +17,32 @@ const userDisplayStrings = {
         signOut: 'Sign Out',
         signingOut: 'Signing out…',
         signOutError: 'Could not sign out. Please try again.',
+        myListings: 'My Listings',
+    },
+    myListings: {
+        title: 'My Listings',
+        description: 'Items you have listed on Rentanora and where they are in review.',
+        listAnother: 'List an Item',
+        loading: 'Loading your listings…',
+        loadFailed: 'We couldn’t load your listings. Please try again.',
+        retry: 'Try again',
+        emptyTitle: 'You haven’t listed anything yet',
+        emptyDescription: 'List an item to rent it out or sell it on Rentanora.',
+        forRent: 'For rent',
+        forSale: 'For sale',
+        perDay: '/day',
+        listedOn: date => `Listed ${date}`,
+        photoAlt: title => `Photo of ${title}`,
+        categories: {
+            CLOTHING: 'Clothing',
+        },
+        statuses: {
+            PENDING_REVIEW: 'In review',
+            ACTIVE: 'Live',
+            PAUSED: 'Paused',
+            SOLD: 'Sold',
+            REMOVED: 'Removed',
+        },
     },
     home: {
         title: 'Rent what you need.',
@@ -572,6 +598,7 @@ const userDisplayStrings = {
         submitting: 'Submitting…',
         listingSubmitted:
             'Your listing has been submitted! We’ll review it and let you know once it’s live.',
+        viewMyListings: 'View my listings',
         listingFailed:
             'We couldn’t submit your listing. Please check your connection and try again.',
     },

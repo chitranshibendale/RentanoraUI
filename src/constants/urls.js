@@ -11,6 +11,7 @@ const urls = {
     help: '/help',
     earn: '/earn',
     listItem: '/list-item',
+    myListings: '/my-listings',
     youtube: 'https://www.youtube.com/@rentanora',
     linkedin: 'https://www.linkedin.com/company/rentanora/',
     instagram: 'https://www.instagram.com/rentanora/',

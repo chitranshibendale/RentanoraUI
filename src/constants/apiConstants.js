@@ -12,7 +12,10 @@ export const AUTH_API_PATHS = Object.freeze({
 export const LISTING_API_PATHS = Object.freeze({
     IMAGE_UPLOADS: '/listings/image-uploads',
     CREATE: '/listings',
+    MINE: '/listings/mine',
 });
+
+export const listingThumbnailUrl = imageId => `/images/${imageId}/thumb.webp`;
 
 export const HTTP_METHODS = Object.freeze({
     GET: 'GET',

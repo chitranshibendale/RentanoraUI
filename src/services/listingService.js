@@ -54,6 +54,14 @@ async function uploadPhoto({ uploadUrl, headers }, file) {
     }
 }
 
+export async function getMyListings() {
+    const result = await apiRequest(LISTING_API_PATHS.MINE, {
+        method: HTTP_METHODS.GET,
+    });
+
+    return result?.listings ?? [];
+}
+
 export function createListing({ listingType, category, form, imageIds }) {
     return postJson(
         LISTING_API_PATHS.CREATE,

@@ -44,6 +44,13 @@ export const PAGE_SEO = {
         indexable: true,
     },
 
+    [urls.myListings]: {
+        title: 'My Listings | Rentanora',
+        description:
+            'See the items you have listed on Rentanora and their review status.',
+        indexable: false,
+    },
+
     [urls.browse]: {
         title: 'Explore Rentals | Rentanora',
         description:
