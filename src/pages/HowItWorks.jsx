@@ -1,4 +1,4 @@
-import rackImage from '../assets/about-rack.png';
+import rackImage from '../assets/about-rack.webp';
 import GuideIcon from '../components/GuideIcon.jsx';
 import userDisplayStrings from '../constants/userDisplayStrings.jsx';
 import '../styles/HowItWorks.css';

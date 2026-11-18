@@ -1,5 +1,5 @@
 import aboutImage from '../assets/about-rentals.webp';
-import founderImage from '../assets/chitranshi.jpeg';
+import founderImage from '../assets/chitranshi.webp';
 import userDisplayStrings from '../constants/userDisplayStrings.jsx';
 import urls from '../constants/urls.js';
 import '../styles/About.css';
