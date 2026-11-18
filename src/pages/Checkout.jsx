@@ -8,7 +8,9 @@ import { LISTING_TYPES } from '../constants/listItemOptions.js';
 import userDisplayStrings from '../constants/userDisplayStrings.jsx';
 import urls, { checkoutUrl, listingDetailsUrl } from '../constants/urls.js';
 import { getListing } from '../services/listingService.js';
+import { SITE_URL } from '../constants/pageSeo.js';
 import formatCurrency from '../utils/formatCurrency.js';
+import { securityDeposit } from '../utils/pricing.js';
 
 const LOAD_STATE = Object.freeze({
     LOADING: 'loading',
@@ -59,6 +61,16 @@ export default function Checkout() {
     const loadState = result.listingId === listingId ? result.state : LOAD_STATE.LOADING;
     const listing = result.listingId === listingId ? result.listing : null;
     const isRent = listing?.listingType === LISTING_TYPES.RENT;
+    const deposit = listing ? securityDeposit(listing) : null;
+    const whatsappOrderUrl = listing
+        ? `${urls.whatsapp}?text=${encodeURIComponent(text.whatsappMessage({
+            title: listing.title,
+            isRent,
+            price: formatCurrency(listing.pricing.price),
+            deposit: deposit === null ? null : formatCurrency(deposit),
+            link: new URL(listingDetailsUrl(listing.listingId), SITE_URL).href,
+        }))}`
+        : urls.whatsapp;
 
     return (
         <article className="bg-[#fbf6f1] pb-16 text-[#30251f]">
@@ -115,29 +127,55 @@ export default function Checkout() {
                                 </div>
                             </div>
 
-                            <div
+                            <dl
                                 className="
-                                    mt-4 flex justify-between border-0 border-t border-solid
+                                    mt-4 mb-0 grid gap-2 border-0 border-t border-solid
                                     border-[#ecdcd2] pt-4 font-sans
                                 "
                             >
-                                <span className="text-[#62554d]">{text.total}</span>
-                                <span className="font-semibold">
-                                    {formatCurrency(listing.pricing.price)}
-                                    {isRent && ` ${detailsText.perDay}`}
-                                </span>
-                            </div>
+                                <div className="flex justify-between">
+                                    <dt className="text-[#62554d]">{isRent ? text.rentPerDay : text.salePrice}</dt>
+                                    <dd className="m-0 font-semibold">
+                                        {formatCurrency(listing.pricing.price)}
+                                        {isRent && ` ${detailsText.perDay}`}
+                                    </dd>
+                                </div>
+
+                                {deposit !== null && (
+                                    <div className="flex justify-between">
+                                        <dt className="text-[#62554d]">{text.securityDeposit}</dt>
+                                        <dd className="m-0 font-semibold">{formatCurrency(deposit)}</dd>
+                                    </div>
+                                )}
+                            </dl>
+
+                            {deposit !== null && (
+                                <p className="mt-3 mb-0 font-sans text-xs text-[#75675c]">{text.depositNote}</p>
+                            )}
                         </section>
 
                         <section
-                            role="status"
                             className="
                                 rounded-2xl border border-solid border-[#e3d5c4]
                                 bg-[#f3e6dc] p-5 font-sans text-[#45301f]
                             "
                         >
-                            <h2 className="m-0 text-base font-semibold">{text.comingSoonTitle}</h2>
-                            <p className="mt-2 mb-0 text-sm leading-relaxed">{text.comingSoonDescription}</p>
+                            <h2 className="m-0 text-base font-semibold">{text.contactTitle}</h2>
+                            <p className="mt-2 mb-4 text-sm leading-relaxed">{text.contactDescription}</p>
+
+                            <a
+                                href={whatsappOrderUrl}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="
+                                    inline-flex w-full items-center justify-center gap-2
+                                    rounded-2xl bg-[#6e1a1a] px-6 py-4 text-lg font-semibold
+                                    text-white no-underline transition-colors hover:bg-[#570b24]
+                                "
+                            >
+                                <MarketplaceIcon name="chat" className="h-6 w-6" />
+                                {text.contactOwner}
+                            </a>
                         </section>
                     </>
                 )}

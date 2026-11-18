@@ -11,6 +11,7 @@ import urls, { checkoutUrl } from '../constants/urls.js';
 import { getListing } from '../services/listingService.js';
 import formatCurrency from '../utils/formatCurrency.js';
 import { clothingDetailLabel, clothingSizeLabel, usageLabel } from '../utils/listingLabels.js';
+import { securityDeposit } from '../utils/pricing.js';
 
 const LOAD_STATE = Object.freeze({
     LOADING: 'loading',
@@ -178,6 +179,14 @@ export default function ListingDetails() {
                                         {formatCurrency(listing.pricing.originalPrice)}
                                     </span>
                                 </p>
+                                {securityDeposit(listing) !== null && (
+                                    <p className="mt-1 mb-0 font-sans text-sm text-[#62554d]">
+                                        {text.securityDeposit}{' '}
+                                        <span className="font-semibold text-[#30251f]">
+                                            {formatCurrency(securityDeposit(listing))}
+                                        </span>
+                                    </p>
+                                )}
                             </div>
 
                             <Link to={checkoutUrl(listing.listingId)} className={primaryButtonClass}>
