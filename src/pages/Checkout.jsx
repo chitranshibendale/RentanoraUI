@@ -148,10 +148,6 @@ export default function Checkout() {
                                     </div>
                                 )}
                             </dl>
-
-                            {deposit !== null && (
-                                <p className="mt-3 mb-0 font-sans text-xs text-[#75675c]">{text.depositNote}</p>
-                            )}
                         </section>
 
                         <section
