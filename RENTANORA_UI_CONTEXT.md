@@ -1,6 +1,6 @@
 # Rentanora UI — project context
 
-Last updated: 2026-11-18 (IST, UTC+05:30)
+Last updated: 2026-11-19 (IST, UTC+05:30)
 
 ## CURRENT STATUS (2026-11-18) — read before the history below
 
@@ -112,6 +112,7 @@ Confirmed on 2026-11-12 after Earn image changes: `npm run lint` completed with 
 - Known gap: unknown URLs return HTTP 200 with the home page HTML (canonical to `/`, index robots) via the CloudFront error-response fallback; client then renders NotFound with noindex. `/` itself is served via that error fallback too (x-cache: Error from cloudfront), suggesting Default root object is unset — **Unverified** in console.
 
 ## Recent change log
+- 2026-11-19: Browse cards show only photo, title and daily price. `Browse.jsx` `toCard` uses `listing.price`; client-side RENT filter and createdAt sort removed (the server filters to rent and returns newest first). Size line removed from `ClothingCard`, along with the `.clothing-details` CSS and the `clothing.size` string. Pushed (`1f8c173`); live bundle `index-B0EBJlc-.js` checked in the browser. The bundle is still ~9 MB because of `country-state-city`, a fix that awaits the user.
 
 - 2026-11-12 IST: Created this handoff from inspected frontend files, local Git state and conversation. No application code modified as part of context-file creation.
 - 2026-11-14 IST: Added build-time pre-rendering, social/structured-data tags, generated sitemap, WebP logo (see SEO section).
