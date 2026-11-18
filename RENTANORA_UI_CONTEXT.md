@@ -14,7 +14,8 @@ Last updated: 2026-11-18 (IST, UTC+05:30)
 - Services: `services/listingService.js` (`uploadListingPhotos`, `createListing`, `getMyListings`, `getLiveListings`); `apiConstants` (`LISTING_API_PATHS`, `listingImageUrl`, `LISTING_IMAGE_SIZES`, `PAISE_PER_RUPEE`).
 
 - `/listing/:listingId` (`pages/ListingDetails.jsx`, 2026-11-18, `864f8f7`): opened from browse cards; `GET /api/listings/{id}`; `PhotoGallery` (large photo + thumbnails), badges, title, brand, price/day, struck original price, **Rent now / Buy now** → `/checkout/:listingId`, `DetailRows` for Item details and Usage and condition (labels via `utils/listingLabels.js`). `getListing()` returns null for 404 **and for non-JSON responses**, because CloudFront rewrites API 404s into `index.html` (200).
-- `/checkout/:listingId` (`pages/Checkout.jsx`, `018f20c`): sign-in required; order summary + "Payments are coming soon" (no payment provider yet).
+- `/checkout/:listingId` (`pages/Checkout.jsx`, `018f20c`, `5b75ea6`): sign-in required; order summary with Rent per day + **Security deposit** (rent listings) or sale price, then **"Place your order with the owner" → "Contact owner on WhatsApp"** (`urls.whatsapp` + prefilled message: item, rent/buy, price, deposit, listing link; opens in a new tab). **User decision 2026-11-18: no payment gateway for now** (Razorpay etc. have fees/setup costs); orders are handled on WhatsApp.
+- Deposit rule (user): **security deposit = daily rent ÷ 2** for every rent listing (`utils/pricing.js` `securityDeposit`); shown on the details page and checkout; sale items have no deposit.
 - SEO: `DYNAMIC_PAGE_SEO` prefix entries for `/listing/` and `/checkout/` (not indexed).
 - Header (latest, `04be0cd`): My Listings · List an Item · Sign In/Sign Out for everyone, all outlined; `index.css` button rule moved into `@layer base` (`7a470b8`) so Tailwind classes style buttons.
 
