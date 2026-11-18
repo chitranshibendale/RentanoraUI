@@ -237,7 +237,6 @@ const userDisplayStrings = {
         unavailable: 'Backend unavailable. Check that Spring Boot is running.',
     },
     clothing: {
-        size: 'Size',
         perDay: '/ day',
     },
     listingDetails: {

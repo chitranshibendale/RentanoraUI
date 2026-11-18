@@ -123,12 +123,6 @@ a {
   font-weight: 400;
 }
 
-.clothing-details {
-  margin: 0;
-  font-size: 16px;
-  line-height: 1.5;
-}
-
 .clothing-price {
   margin: 6px 0 0;
   color: #214c32;
@@ -159,10 +153,6 @@ a {
 }
 
 @media (max-width: 480px) {
-  .clothing-details {
-    font-size: 14px;
-  }
-
   .clothing-price {
     font-size: 18px;
   }

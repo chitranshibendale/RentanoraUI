@@ -13,10 +13,6 @@ export default function ClothingCard({ clothing }) {
 
             <h3>{clothing.name}</h3>
 
-            <p className="clothing-details">
-                {userDisplayStrings.clothing.size} {clothing.size}
-            </p>
-
             <p className="clothing-price">
                 {formatCurrency(clothing.dailyPrice)}
                 {userDisplayStrings.clothing.perDay}

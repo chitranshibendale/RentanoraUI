@@ -11,10 +11,8 @@ import {
     SEARCH_PARAMS,
 } from '../constants/marketplaceConstants.js';
 import { LISTING_IMAGE_SIZES, listingImageUrl } from '../constants/apiConstants.js';
-import { LISTING_TYPES } from '../constants/listItemOptions.js';
 
 import urls, { listingDetailsUrl } from '../constants/urls.js';
-import { clothingSizeLabel } from '../utils/listingLabels.js';
 
 import {
     categoryUrl,
@@ -38,8 +36,7 @@ function toCard(listing) {
         image: listing.coverImageId
             ? listingImageUrl(listing.coverImageId, LISTING_IMAGE_SIZES.MEDIUM)
             : undefined,
-        size: clothingSizeLabel(listing.details ?? {}),
-        dailyPrice: listing.pricing.price,
+        dailyPrice: listing.price,
     };
 }
 
@@ -80,8 +77,6 @@ export default function Browse() {
                         state: LOAD_STATE.LOADED,
                         listings: results
                             .flat()
-                            .filter(listing => listing.listingType === LISTING_TYPES.RENT)
-                            .sort((first, second) => second.createdAt.localeCompare(first.createdAt))
                             .map(toCard),
                     });
                 }
