@@ -1,3 +1,4 @@
+import { lazy, Suspense } from 'react';
 import {
     Navigate,
     useLocation,
@@ -6,10 +7,11 @@ import {
 
 import AuthLayout from '../components/auth/AuthLayout.jsx';
 import SignInForm from '../components/auth/SignInForm.jsx';
-import SignUpForm from '../components/auth/SignUpForm.jsx';
 
 import { useAuth } from '../context/AuthContext.jsx';
 import urls from '../constants/urls.js';
+
+const SignUpForm = lazy(() => import('../components/auth/SignUpForm.jsx'));
 
 export default function AuthPage() {
     const location = useLocation();
@@ -37,7 +39,9 @@ export default function AuthPage() {
     return (
         <AuthLayout>
             {showSignUp ? (
-                <SignUpForm onSignIn={() => openAuthMode('signin')} />
+                <Suspense fallback={null}>
+                    <SignUpForm onSignIn={() => openAuthMode('signin')} />
+                </Suspense>
             ) : (
                 <SignInForm onSignUp={() => openAuthMode('signup')} />
             )}
