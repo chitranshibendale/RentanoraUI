@@ -515,7 +515,7 @@ const userDisplayStrings = {
         verified: 'Verified',
         closeDialog: 'Close verification dialog',
         requiredBeforeCreate:
-            'Verify your phone number and email address to create your account.',
+            'Verify your phone number to create your account.',
 
         emailDescription:
             'Verify your email so you can receive account updates.',

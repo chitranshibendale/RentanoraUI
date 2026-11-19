@@ -82,6 +82,8 @@ function isSessionError(error) {
         error?.status === HTTP_STATUS.FORBIDDEN;
 }
 
+const EMAIL_VERIFICATION_ENABLED = false;
+
 function createVerificationState() {
     return {
         destination: '',
@@ -134,7 +136,8 @@ export default function SignUpForm({ onSignIn }) {
         verification.phone.destination === contacts.phone &&
         Boolean(contacts.phone);
 
-    const bothContactsVerified = emailVerified && phoneVerified;
+    const requiredContactsVerified =
+        phoneVerified && (emailVerified || !EMAIL_VERIFICATION_ENABLED);
 
     const [activeVerification, setActiveVerification] = useState(null);
 
@@ -433,7 +436,7 @@ export default function SignUpForm({ onSignIn }) {
     async function handleSubmit(event) {
         event.preventDefault();
 
-        if (!bothContactsVerified || isSubmitting) {
+        if (!requiredContactsVerified || isSubmitting) {
             return;
         }
 
@@ -582,7 +585,11 @@ export default function SignUpForm({ onSignIn }) {
                     placeholder={text.emailPlaceholder}
                     hint={text.usernameNote}
                     maxLength={254}
-                    verificationAction={renderVerificationAction('email')}
+                    verificationAction={
+                        EMAIL_VERIFICATION_ENABLED
+                            ? renderVerificationAction('email')
+                            : undefined
+                    }
                     required
                 />
 
@@ -760,7 +767,7 @@ export default function SignUpForm({ onSignIn }) {
                     </div>
                 </div>
 
-                {!bothContactsVerified && (
+                {!requiredContactsVerified && (
                     <p
                         id="signup-verification-requirement"
                         className="m-0 font-sans text-xs leading-relaxed text-[#75675c]"
@@ -771,7 +778,7 @@ export default function SignUpForm({ onSignIn }) {
 
                 <button
                     type="submit"
-                    disabled={!bothContactsVerified || isSubmitting}
+                    disabled={!requiredContactsVerified || isSubmitting}
                     className="
                         mt-2 w-full rounded-xl
                         border-0 bg-[#570b24] px-6 py-4
