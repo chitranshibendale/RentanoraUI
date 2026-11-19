@@ -479,6 +479,7 @@ const userDisplayStrings = {
 
         pincodeLabel: 'Pincode / postal code',
         pincodePlaceholder: 'Enter your postal code',
+        phoneInvalid: 'Enter a valid mobile number for the selected country code.',
         pincodeInvalid:
             'Enter a valid pincode or postal code for the selected country.',
 

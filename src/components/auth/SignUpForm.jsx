@@ -4,6 +4,7 @@ import { State } from 'country-state-city';
 import userDisplayStrings from '../../constants/userDisplayStrings.jsx';
 import countryOptions from '../../constants/countryOptions.js';
 import validatePincode from '../../utils/validatePincode.js';
+import validatePhoneNumber from '../../utils/validatePhoneNumber.js';
 import ContactVerificationModal from './ContactVerificationModal.jsx';
 import { useAuth } from '../../context/AuthContext.jsx';
 import { HTTP_STATUS } from '../../constants/apiConstants.js';
@@ -83,6 +84,7 @@ function isSessionError(error) {
 }
 
 const EMAIL_VERIFICATION_ENABLED = false;
+const PHONE_VERIFICATION_ENABLED = false;
 
 function createVerificationState() {
     return {
@@ -137,7 +139,8 @@ export default function SignUpForm({ onSignIn }) {
         Boolean(contacts.phone);
 
     const requiredContactsVerified =
-        phoneVerified && (emailVerified || !EMAIL_VERIFICATION_ENABLED);
+        (phoneVerified || !PHONE_VERIFICATION_ENABLED) &&
+        (emailVerified || !EMAIL_VERIFICATION_ENABLED);
 
     const [activeVerification, setActiveVerification] = useState(null);
 
@@ -433,6 +436,19 @@ export default function SignUpForm({ onSignIn }) {
         );
     }
 
+    function validatePhone(form) {
+        const phoneInput = form.elements.namedItem('nationalPhone');
+        const dialCode = countryOptions.find(
+            option => option.code === form.elements.namedItem('phoneCountry').value
+        )?.dialCode;
+
+        phoneInput.setCustomValidity(
+            phoneInput.value && !validatePhoneNumber(dialCode, phoneInput.value)
+                ? text.phoneInvalid
+                : ''
+        );
+    }
+
     async function handleSubmit(event) {
         event.preventDefault();
 
@@ -442,6 +458,7 @@ export default function SignUpForm({ onSignIn }) {
 
         const form = event.currentTarget;
         validatePostalCode(form);
+        validatePhone(form);
 
         if (!form.reportValidity()) {
             return;
@@ -473,7 +490,7 @@ export default function SignUpForm({ onSignIn }) {
         setSubmitMessage('');
 
         try {
-            await signUpApi.signUp(sessionToken.current, details);
+            await signUpApi.signUp(await getSessionToken(), details);
         } catch (error) {
             if (isSessionError(error)) {
                 resetVerificationSession();
@@ -567,7 +584,11 @@ export default function SignUpForm({ onSignIn }) {
                 <PhoneNumberField
                     inputClassName={inputClassName}
                     onPhoneChange={value => updateContact('phone', value)}
-                    verificationAction={renderVerificationAction('phone')}
+                    verificationAction={
+                        PHONE_VERIFICATION_ENABLED
+                            ? renderVerificationAction('phone')
+                            : undefined
+                    }
                 />
 
                 <SignUpField
