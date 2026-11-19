@@ -527,6 +527,7 @@ export default function SignUpForm({ onSignIn }) {
             <form
                 onSubmit={handleSubmit}
                 onChange={() => setSubmitMessage('')}
+                noValidate
                 aria-busy={isSubmitting}
                 className="grid gap-5"
             >
