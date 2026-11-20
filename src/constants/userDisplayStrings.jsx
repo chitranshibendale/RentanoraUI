@@ -46,23 +46,30 @@ const userDisplayStrings = {
         },
     },
     home: {
-        title: 'Rent what you need.',
+        title: 'Shop looks you’ll love.',
         launchLabel: 'Launching soon',
-        titleSecondLine: 'Share what you own.',
+        titleSecondLine: 'Rent what you need.',
+        titleThirdLine: 'Share what you own.',
         subtitle:
-            'Discover affordable rental options for furniture, electronics, appliances, homes, clothing, tools and vehicles. Enjoy what you need without buying it all.',
+            'A complete marketplace for fashion, furniture, electronics, appliances, homes, tools and vehicles.',
 
         heroImageAlt:
             'An armchair, side table and camera representing everyday rentals',
 
-        quickActions: {
-            title: 'What do you want to do today?',
-            rentTitle: 'Rent an Item',
-            rentDescription: 'Find something you need',
-            buyTitle: 'Buy an Item',
-            buyDescription: 'Coming soon',
-            listTitle: 'List Your Item',
-            listDescription: 'Share your items with others',
+        actionsLabel: 'Shop, rent or list',
+        actions: {
+            shop: { title: 'Shop New', description: 'Buy new and keep it.' },
+            rent: { title: 'Rent', description: 'Use it, then return it.' },
+            list: { title: 'List & Earn', description: 'Become a seller or rental owner.' },
+        },
+
+        completeLook: {
+            title: 'Shop the',
+            titleSecondLine: 'Complete Look',
+            description: 'Curated, matching outfits with clothing, accessories and more.',
+            button: 'Shop the Full Outfit',
+            imageAlt:
+                'A woman in an embroidered ethnic outfit beside its matching kurta, palazzo, jhumkas, handbag and juttis',
         },
 
         categoriesTitle: 'What would you like to rent?',

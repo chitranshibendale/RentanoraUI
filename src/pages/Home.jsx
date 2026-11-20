@@ -5,8 +5,8 @@ import MarketplaceIcon from '../components/MarketplaceIcon.jsx';
 import userDisplayStrings from '../constants/userDisplayStrings.jsx';
 import { marketplaceText } from '../constants/marketplaceConstants.js';
 import urls from '../constants/urls.js';
-import HomeQuickActions from '../components/home/HomeQuickActions.jsx';
-import { useAuth } from '../context/AuthContext.jsx';
+import CompleteLookBanner from '../components/home/CompleteLookBanner.jsx';
+import HomeShopActions from '../components/home/HomeShopActions.jsx';
 
 import {
     categoryUrl,
@@ -18,7 +18,6 @@ const stepIcons = ['search', 'calendar', 'chat'];
 
 export default function Home() {
     const text = userDisplayStrings.home;
-    const { user } = useAuth();
 
     return (
         <article className="bg-[#faf7f2] text-[#30251f]">
@@ -47,8 +46,8 @@ export default function Home() {
                 <div
                     className="
                         mx-auto max-w-[1440px]
-                        px-5 py-14 sm:px-8 sm:py-20
-                        lg:px-12 lg:py-24
+                        px-5 py-12 sm:px-8 sm:py-16
+                        lg:px-12 lg:py-16
                     "
                 >
                     <div className="max-w-[780px]">
@@ -74,6 +73,10 @@ export default function Home() {
                             <span className="block">
                                 {text.titleSecondLine}
                             </span>
+
+                            <span className="block">
+                                {text.titleThirdLine}
+                            </span>
                         </h1>
 
                         <p
@@ -97,7 +100,9 @@ export default function Home() {
                 </div>
             </section>
 
-            {user && <HomeQuickActions />}
+            <HomeShopActions />
+
+            <CompleteLookBanner />
 
             <section
                 id="categories"
