@@ -13,6 +13,7 @@ const userDisplayStrings = {
         featureInProgress: 'Feature in progress',
         signedIn: 'Signed in',
         earn: 'Earn with Rentanora',
+        influencerProgram: 'Influencer Program',
         checkingSession: 'Checking session…',
         signOut: 'Sign Out',
         signingOut: 'Signing out…',
@@ -660,6 +661,83 @@ const userDisplayStrings = {
         viewMyListings: 'View my listings',
         listingFailed:
             'We couldn’t submit your listing. Please check your connection and try again.',
+    },
+    influencerProgram: {
+        badge: 'Rentanora Creator Club',
+        title: 'Create reels. Grow your reach. Earn with Rentanora.',
+        description:
+            'Join the Rentanora Influencer Program and partner with us on reels, shoots and brand ' +
+            'collaborations. Style standout outfits and home finds, and turn your content into income.',
+        joinButton: 'Join the Rentanora Club',
+        perksButton: 'See what you get',
+        imageAlt: 'Embellished blush gown styled for a Rentanora shoot',
+        perksTitle: 'Why creators partner with Rentanora',
+        perks: [
+            {
+                icon: 'coins',
+                title: 'Monetize your content',
+                description:
+                    'Get paid for reels, shoots and brand collaborations that fit your style and audience.',
+            },
+            {
+                icon: 'megaphone',
+                title: 'Exposure for your profile',
+                description:
+                    'Get featured on Rentanora’s Instagram, YouTube and website, and reach new followers ' +
+                    'who love fashion and smart living.',
+            },
+            {
+                icon: 'trendingUp',
+                title: 'Grow with a new brand',
+                description:
+                    'Join early, build a long-term partnership and grow with Rentanora as we expand to ' +
+                    'new cities and categories.',
+            },
+            {
+                icon: 'sparkles',
+                title: 'Style standout pieces',
+                description:
+                    'Shoot with outfits and finds from the Rentanora collection, from bridal gowns to ' +
+                    'festive wear, without buying them.',
+            },
+        ],
+        stepsTitle: 'How to join',
+        steps: [
+            {
+                icon: 'chat',
+                title: 'Message us on WhatsApp',
+                description: 'Tap “Join the Rentanora Club” and say hello.',
+            },
+            {
+                icon: 'users',
+                title: 'Share your profile',
+                description: 'Tell us your Instagram or YouTube handle, your niche and your city.',
+            },
+            {
+                icon: 'calendar',
+                title: 'Plan the collaboration',
+                description: 'Together we agree on the content, the pieces you’ll shoot and what you earn.',
+            },
+            {
+                icon: 'video',
+                title: 'Shoot, post and earn',
+                description: 'Create your reels, tag Rentanora and get rewarded.',
+            },
+        ],
+        audienceTitle: 'Who can join',
+        audience: [
+            'Fashion and lifestyle creators',
+            'Wedding, festive and ethnic-wear creators',
+            'Home, décor and smart-living creators',
+            'Micro and nano creators are welcome',
+        ],
+        termsNote: 'Collaboration details and payouts are agreed with each creator.',
+        ctaTitle: 'Ready to create with Rentanora?',
+        ctaDescription: 'Message us on WhatsApp and we’ll get back to you about your first collaboration.',
+        whatsappMessage:
+            'Hi Rentanora! I’m a content creator and I’m interested in the Rentanora Influencer ' +
+            'Program, including reels and brand collaborations.\n\n' +
+            'Name:\nInstagram / YouTube handle:\nFollowers:\nCity:\nNiche (fashion, lifestyle, home…):',
     },
 };
 

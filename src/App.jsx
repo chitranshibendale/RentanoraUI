@@ -17,6 +17,7 @@ import About from './pages/About.jsx';
 import HowItWorks from './pages/HowItWorks.jsx';
 import AuthPage from './pages/AuthPage.jsx';
 import Earn from './pages/Earn.jsx';
+import InfluencerProgram from './pages/InfluencerProgram.jsx';
 
 import urls from './constants/urls.js';
 import { marketplaceText } from './constants/marketplaceConstants.js';
@@ -104,6 +105,11 @@ export default function App() {
                     <Route
                         path={urls.earn}
                         element={<Earn />}
+                    />
+
+                    <Route
+                        path={urls.influencerProgram}
+                        element={<InfluencerProgram />}
                     />
 
 

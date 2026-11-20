@@ -36,6 +36,13 @@ export const PAGE_SEO = {
         indexable: true,
     },
 
+    [urls.influencerProgram]: {
+        title: 'Influencer Program | Rentanora Creator Club',
+        description:
+            'Join the Rentanora Influencer Program. Create reels, collaborate with Rentanora and earn from your content.',
+        indexable: true,
+    },
+
 
     [urls.listItem]: {
         title: 'List Your Item | Rentanora',

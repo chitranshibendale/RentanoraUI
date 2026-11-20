@@ -10,6 +10,7 @@ const urls = {
     whatsapp: 'https://wa.me/917795485656',
     help: '/help',
     earn: '/earn',
+    influencerProgram: '/influencer-program',
     listItem: '/list-item',
     myListings: '/my-listings',
     listingDetails: '/listing/:listingId',

@@ -40,6 +40,7 @@ export default function Header() {
         {to: urls.about, label: text.about},
         {to: urls.howItWorks, label: text.howItWorks},
         {to: urls.earn, label: text.earn},
+        {to: urls.influencerProgram, label: text.influencerProgram},
     ];
 
     const authClass = `
