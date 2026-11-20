@@ -1,6 +1,6 @@
 # Rentanora UI — project context
 
-Last updated: 2026-11-19 (IST, UTC+05:30)
+Last updated: 2026-11-20 (IST, UTC+05:30)
 
 ## CURRENT STATUS (2026-11-18) — read before the history below
 
@@ -112,6 +112,7 @@ Confirmed on 2026-11-12 after Earn image changes: `npm run lint` completed with 
 - Known gap: unknown URLs return HTTP 200 with the home page HTML (canonical to `/`, index robots) via the CloudFront error-response fallback; client then renders NotFound with noindex. `/` itself is served via that error fallback too (x-cache: Error from cloudfront), suggesting Default root object is unset — **Unverified** in console.
 
 ## Recent change log
+- 2026-11-20: Header shows My Listings only when signed in (user request; supersedes the earlier "three buttons for everyone"). Signed out: List an Item, Sign In. Signed in: My Listings, List an Item, Sign Out. `756d701`; checked live while signed out.
 - 2026-11-19 (later): `PHONE_VERIFICATION_ENABLED = false` in `SignUpForm` (no Verify buttons at all). New `utils/validatePhoneNumber.js` (India: `^[6-9][0-9]{9}$`; others 6–14 digits within the E.164 length), message `signUp.phoneInvalid`. The form calls `getSessionToken()` before sign-up. `noValidate` on the form fixes a bug where a field once flagged (phone or pincode custom validity) blocked every later submit. `154246a`, `2954244`; tested in a local preview with network calls blocked, and checked live. `npm install libphonenumber-js` was blocked by the permission classifier, so the hand-written rules are used instead.
 - 2026-11-19: `SignUpForm` has `EMAIL_VERIFICATION_ENABLED = false`: the email Verify button is hidden, the email field is still required (type=email), and Create account enables once the phone is verified (`requiredContactsVerified`). Hint text: "Verify your phone number to create your account." Email verification code kept; set the flag to true to restore it. Pushed `8156171` after the proxy deploy; checked live (bundle `index-Cn1Zcx2s.js`).
 - 2026-11-19: `AuthPage` lazy-loads `SignUpForm` (React.lazy + Suspense, fallback null), so `country-state-city` and `postal-codes-js` are fetched only on sign-up. Main bundle 9,268 kB → 378 kB (live transfer ≈107 KB). The sign-up chunk is still ≈8.8 MB; it could be cut by loading only the needed country data. Verified in a local `vite preview` (country/state/city selects work); pushed `86d00db`, live bundle `index-DDEWxQTH.js`.
