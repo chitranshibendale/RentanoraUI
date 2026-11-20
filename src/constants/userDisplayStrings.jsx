@@ -725,12 +725,9 @@ const userDisplayStrings = {
             },
         ],
         audienceTitle: 'Who can join',
-        audience: [
-            'Fashion and lifestyle creators',
-            'Wedding, festive and ethnic-wear creators',
-            'Home, décor and smart-living creators',
-            'Micro and nano creators are welcome',
-        ],
+        audienceDescription:
+            'Everyone. The Rentanora Influencer Program is open to all creators, whatever your ' +
+            'niche, platform or follower count.',
         termsNote: 'Collaboration details and payouts are agreed with each creator.',
         ctaTitle: 'Ready to create with Rentanora?',
         ctaDescription: 'Message us on WhatsApp and we’ll get back to you about your first collaboration.',

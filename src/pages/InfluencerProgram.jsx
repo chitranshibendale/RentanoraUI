@@ -180,14 +180,9 @@ export default function InfluencerProgram() {
                             {text.audienceTitle}
                         </h2>
 
-                        <ul className="mt-5 mb-0 grid list-none gap-3 p-0 font-sans">
-                            {text.audience.map(item => (
-                                <li key={item} className="flex items-center gap-3">
-                                    <MarketplaceIcon name="check" className="h-5 w-5 text-[#f2c98a]" />
-                                    {item}
-                                </li>
-                            ))}
-                        </ul>
+                        <p className="mt-4 mb-0 font-sans text-lg leading-relaxed">
+                            {text.audienceDescription}
+                        </p>
 
                         <p className="mt-5 mb-0 font-sans text-sm text-white/75">
                             {text.termsNote}
