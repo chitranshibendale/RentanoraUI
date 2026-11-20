@@ -124,7 +124,7 @@ export default function Header() {
                         >
                             {text.checkingSession}
                         </span>
-                    ) : (
+                    ) : user && (
                         <Link
                             to={urls.myListings}
                             className={authClass}
