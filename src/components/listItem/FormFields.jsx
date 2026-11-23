@@ -119,12 +119,15 @@ export function TextField({
                               onChange,
                               required = false,
                               help,
+                              hint,
                               error,
                               prefix,
                               inputMode,
                               maxLength,
                           }) {
     const errorId = `${id}-error`;
+    const hintId = `${id}-hint`;
+    const showHint = Boolean(hint) && !error;
 
     return (
         <div className="flex min-w-0 flex-col gap-2">
@@ -154,13 +157,19 @@ export function TextField({
                     inputMode={inputMode}
                     maxLength={maxLength}
                     aria-invalid={Boolean(error)}
-                    aria-describedby={error ? errorId : undefined}
+                    aria-describedby={error ? errorId : showHint ? hintId : undefined}
                     className={`
                         ${controlClassName} ${borderClass(error)}
                         ${prefix ? 'pl-11' : ''}
                     `}
                 />
             </div>
+
+            {showHint && (
+                <p id={hintId} className="m-0 font-sans text-sm text-[#62554d]">
+                    {hint}
+                </p>
+            )}
 
             <FieldError id={errorId} error={error} />
         </div>

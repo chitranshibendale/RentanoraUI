@@ -627,6 +627,9 @@ const userDisplayStrings = {
         originalPricePlaceholder: 'e.g., 80,000',
         rentalPrice: 'Rental Price Request (INR)',
         rentalPricePlaceholder: 'e.g., 5,000',
+        rentalPriceMax: amount => `You can request up to ₹${amount} (half the original price).`,
+        rentalPriceTooHigh: amount =>
+            `The rental price can be at most ₹${amount}, half of the original price.`,
         salePrice: 'Selling Price (INR)',
         salePricePlaceholder: 'e.g., 25,000',
         brand: 'Designer or Brand (Optional)',

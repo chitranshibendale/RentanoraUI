@@ -39,6 +39,7 @@ const RESULT_STYLES = {
 };
 // Prices are sent in paise as 32-bit integers, so rupee amounts stay below ₹1 crore.
 const MAX_PRICE_DIGITS = 7;
+const RENT_PRICE_CAP_DIVISOR = 2;
 const PHOTO_READY = 'ready';
 
 const SUBMIT_STEPS = Object.freeze({
@@ -72,6 +73,10 @@ function formatAmount(digits) {
     return digits ? Number(digits).toLocaleString('en-IN') : '';
 }
 
+function maxRentalPrice(originalPrice) {
+    return Math.floor(Number(originalPrice) / RENT_PRICE_CAP_DIVISOR);
+}
+
 function validate(form, photos, text, isRent) {
     const errors = {};
     const requiredFields = isRent ? [...ITEM_FIELDS, ...USAGE_FIELDS] : ITEM_FIELDS;
@@ -91,6 +96,12 @@ function validate(form, photos, text, isRent) {
             errors[field] = text.invalidPrice;
         }
     });
+
+    const maxPrice = maxRentalPrice(form.originalPrice);
+
+    if (isRent && !errors.originalPrice && !errors.price && Number(form.price) > maxPrice) {
+        errors.price = text.rentalPriceTooHigh(formatAmount(String(maxPrice)));
+    }
 
     if (!photos.some(photo => photo.status === PHOTO_READY)) {
         errors.photos = text.addPhoto;
@@ -135,7 +146,11 @@ export default function ListItem() {
 
     function updateField(field, value) {
         setForm(current => ({ ...current, [field]: value }));
-        setErrors(current => ({ ...current, [field]: undefined }));
+        setErrors(current => ({
+            ...current,
+            [field]: undefined,
+            ...(field === 'originalPrice' && { price: undefined }),
+        }));
         setResult(null);
     }
 
@@ -456,6 +471,9 @@ export default function ListItem() {
                             prefix="₹"
                             inputMode="numeric"
                             required
+                            hint={isRent && Number(form.originalPrice) > 0
+                                ? text.rentalPriceMax(formatAmount(String(maxRentalPrice(form.originalPrice))))
+                                : undefined}
                             error={errors.price}
                         />
 
