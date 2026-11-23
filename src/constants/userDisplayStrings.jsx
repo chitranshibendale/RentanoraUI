@@ -44,8 +44,9 @@ const userDisplayStrings = {
         homeButton: 'Back to home',
     },
     account: {
-        openMenu: 'Open account menu',
-        closeMenu: 'Close account menu',
+        openMenu: 'Open menu',
+        closeMenu: 'Close menu',
+        menuTitle: 'Menu',
         title: 'My account',
         detailsTitle: 'Your details',
         fullName: 'Full name',

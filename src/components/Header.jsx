@@ -10,7 +10,7 @@ import userDisplayStrings from '../constants/userDisplayStrings.jsx';
 import urls from '../constants/urls.js';
 import { useAuth } from '../context/AuthContext.jsx';
 import MarketplaceIcon from './MarketplaceIcon.jsx';
-import AccountMenu from './account/AccountMenu.jsx';
+import HeaderMenu from './HeaderMenu.jsx';
 
 export default function Header() {
     const navigate = useNavigate();
@@ -87,9 +87,8 @@ export default function Header() {
                 <nav
                     aria-label={text.navigationLabel}
                     className="
-                        order-3 flex w-full flex-wrap
-                        justify-center gap-6 font-sans
-                        lg:order-0 lg:w-auto
+                        hidden flex-wrap justify-center
+                        gap-6 font-sans lg:flex
                     "
                 >
                     {navigation.map(item => (
@@ -129,7 +128,7 @@ export default function Header() {
                     ) : !user && (
                         <Link
                             to={urls.listItem}
-                            className={`${authClass} inline-flex gap-2`}
+                            className={`${authClass} hidden gap-2 lg:inline-flex`}
                         >
                             <MarketplaceIcon
                                 name="plus"
@@ -140,21 +139,22 @@ export default function Header() {
                         </Link>
                     )}
 
-                    {!isLoading && user && (
-                        <AccountMenu
-                            user={user}
-                            onSignOut={handleLogout}
-                            isSigningOut={isSigningOut}
-                        />
-                    )}
-
                     {!isLoading && !user && (
                         <Link
                             to={urls.signIn}
-                            className={`${authClass} inline-flex`}
+                            className={`${authClass} hidden lg:inline-flex`}
                         >
                             {text.signIn}
                         </Link>
+                    )}
+
+                    {!isLoading && (
+                        <HeaderMenu
+                            user={user}
+                            navigation={navigation}
+                            onSignOut={handleLogout}
+                            isSigningOut={isSigningOut}
+                        />
                     )}
 
                     {logoutError && (
