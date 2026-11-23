@@ -130,7 +130,6 @@ export default function MyListings() {
                             ))}
                         </ul>
 
-                        <p className="mt-4 mb-0 text-sm text-[#62554d]">{text.earningsExample}</p>
                     </section>
                 )}
 

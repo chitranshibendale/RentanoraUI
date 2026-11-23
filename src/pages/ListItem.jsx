@@ -451,7 +451,6 @@ export default function ListItem() {
                             prefix="₹"
                             inputMode="numeric"
                             required
-                            hint={isRent ? text.rentPriceNote : undefined}
                             error={errors.originalPrice}
                         />
 

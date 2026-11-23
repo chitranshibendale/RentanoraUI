@@ -7,10 +7,6 @@ import {
 
 const RENTAL_PERIOD = `${RENTAL_PERIOD_DAYS} days`;
 const RENTAL = `${RENTAL_PERIOD_DAYS}-day rental`;
-const EXAMPLE_ORIGINAL_PRICE = 3500;
-const EXAMPLE_RENT = Math.round(EXAMPLE_ORIGINAL_PRICE * RENT_PRICE_PERCENT_OF_ORIGINAL / 100);
-const EXAMPLE_SELLER_SHARE = Math.round(EXAMPLE_RENT * SELLER_SHARE_PERCENT / 100);
-const rupees = amount => `₹${amount.toLocaleString('en-IN')}`;
 
 const userDisplayStrings = {
     brand: {
@@ -87,9 +83,6 @@ const userDisplayStrings = {
                 label: `Rentanora keeps ${RENTANORA_SHARE_PERCENT}% for running the marketplace and finding renters.`,
             },
         ],
-        earningsExample:
-            `Example: an outfit bought for ${rupees(EXAMPLE_ORIGINAL_PRICE)} rents for ${rupees(EXAMPLE_RENT)}. ` +
-            `You earn ${rupees(EXAMPLE_SELLER_SHARE)} and Rentanora keeps ${rupees(EXAMPLE_RENT - EXAMPLE_SELLER_SHARE)}.`,
         listedOn: date => `Listed ${date}`,
         photoAlt: title => `Photo of ${title}`,
         categories: {
@@ -662,9 +655,6 @@ const userDisplayStrings = {
         pricingBrand: 'Pricing & Brand',
         originalPrice: 'Original Price (INR)',
         originalPricePlaceholder: 'e.g., 80,000',
-        rentPriceNote:
-            `Customers pay ${RENT_PRICE_PERCENT_OF_ORIGINAL}% of this price for a ${RENTAL}, ` +
-            `and you earn ${SELLER_SHARE_PERCENT}% of every rental. You’ll see the amounts in My Listings.`,
         salePrice: 'Selling Price (INR)',
         salePricePlaceholder: 'e.g., 25,000',
         brand: 'Designer or Brand (Optional)',
