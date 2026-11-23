@@ -1,6 +1,6 @@
 # Rentanora UI — project context
 
-Last updated: 2026-11-20 (IST, UTC+05:30)
+Last updated: 2026-11-24 (IST, UTC+05:30)
 
 ## CURRENT STATUS (2026-11-18) — read before the history below
 
@@ -112,6 +112,7 @@ Confirmed on 2026-11-12 after Earn image changes: `npm run lint` completed with 
 - Known gap: unknown URLs return HTTP 200 with the home page HTML (canonical to `/`, index robots) via the CloudFront error-response fallback; client then renders NotFound with noindex. `/` itself is served via that error fallback too (x-cache: Error from cloudfront), suggesting Default root object is unset — **Unverified** in console.
 
 ## Recent change log
+- 2026-11-24: `EMAIL_VERIFICATION_ENABLED = true` again (SES production granted): Verify button next to the email, Create account needs the emailed code; the phone still has no code (`PHONE_VERIFICATION_ENABLED = false`, format check only). Hint text: "Verify your email address to create your account." `eb397bb`, checked live.
 - 2026-11-20: Home page redesigned to the user's shop mockup (`ca18d25`). Product direction: Rentanora will also **sell new products**, especially curated complete outfits (top, bottom, jewellery, shoes, bag) sold as a set or item by item. Hero copy is "Shop looks you’ll love. / Rent what you need. / Share what you own."; the hero image `rental-hero.webp` is unchanged (user: keep it). New `components/home/HomeShopActions.jsx`: Shop New → `/browse?category=clothing` (placeholder until the shop exists), Rent → `/#categories`, List & Earn → `/earn`. It replaces the deleted signed-in-only `HomeQuickActions`. New `components/home/CompleteLookBanner.jsx` with `assets/complete-look.webp`, cropped from the mockup (1044x320; replace with a higher-resolution original when available); "Shop the Full Outfit" → clothing browse (placeholder). Icons shoppingBag, store, chevronRight. The categories section and below are unchanged. Checked at 1440, 1280, 768 and 375 px.
 - 2026-11-20: Influencer Program "Who can join" is open to all (user: no specific categories). The ticked list is replaced by `influencerProgram.audienceDescription`. `3196a5c`, live.
 - 2026-11-20: New Influencer Program page `/influencer-program` (`pages/InfluencerProgram.jsx`), header link after Earn with Rentanora. Sections: hero (gown image `aurora-luxe-gown.webp`), four perks, four join steps, who can join, closing CTA. "Join the Rentanora Club" opens `urls.whatsapp` with a prefilled creator message (name, handle, followers, city, niche). Strings in `userDisplayStrings.influencerProgram`; new icons megaphone, trendingUp, sparkles, video; SEO entry (indexable, pre-rendered, in sitemap). Fix: the image needs `h-auto` because the global CSS keeps the height attribute. `d8c5fd7`; checked at desktop and phone widths, and live returns 200.
