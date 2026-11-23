@@ -293,9 +293,8 @@ const userDisplayStrings = {
         rentNow: 'Rent now',
         trial: {
             title: 'Want to Try It First?',
-            description:
-                'Request a trial, check the fit, look, and feel, and then decide to rent.',
-            button: 'Request Trial Access',
+            description: 'Request a trial. Check the fit, look and feel, and then decide to rent.',
+            button: 'Request a Trial',
             whatsappMessage: ({ name, title, link }) => [
                 'Hi Rentanora, I would like to request trial access for this outfit.',
                 '',
