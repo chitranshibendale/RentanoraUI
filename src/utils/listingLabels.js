@@ -1,7 +1,7 @@
 import { CLOTHING_OPTIONS, CUSTOM_SIZE, USAGE_OPTIONS } from '../constants/listItemOptions.js';
 
 /**
- * Display label for a stored option value (e.g. NON_BRIDAL -> "Non-bridal"),
+ * Display label for a stored option value (e.g. PRE_BRIDAL -> "Pre-bridal (haldi, mehendi, sangeet)"),
  * using the same option lists as the List Your Item form.
  */
 export function optionLabel(options, value) {

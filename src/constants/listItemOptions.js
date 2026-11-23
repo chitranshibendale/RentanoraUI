@@ -33,7 +33,8 @@ export const CLOTHING_OPTIONS = Object.freeze({
     ],
     outfitType: [
         { value: 'BRIDAL', label: 'Bridal' },
-        { value: 'NON_BRIDAL', label: 'Non-bridal' },
+        { value: 'PRE_BRIDAL', label: 'Pre-bridal (haldi, mehendi, sangeet)' },
+        { value: 'PARTY_OCCASION', label: 'Party & occasion' },
     ],
     size: [
         { value: 'XS', label: 'XS' },
