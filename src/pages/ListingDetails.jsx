@@ -11,7 +11,7 @@ import userDisplayStrings from '../constants/userDisplayStrings.jsx';
 import urls, { checkoutUrl } from '../constants/urls.js';
 import { getListing } from '../services/listingService.js';
 import formatCurrency from '../utils/formatCurrency.js';
-import { clothingDetailLabel, clothingSizeLabel, usageLabel } from '../utils/listingLabels.js';
+import { clothingDetailLabel, clothingSizeLabel } from '../utils/listingLabels.js';
 
 const LOAD_STATE = Object.freeze({
     LOADING: 'loading',
@@ -36,14 +36,6 @@ function itemRows(text, details) {
         { label: text.outfitCategory, value: clothingDetailLabel('outfitCategory', details.outfitCategory) },
         { label: text.outfitType, value: clothingDetailLabel('outfitType', details.outfitType) },
         { label: text.size, value: clothingSizeLabel(details) },
-    ].filter(row => row.value);
-}
-
-function usageRows(text, usage) {
-    return [
-        { label: text.purchasedAgo, value: usageLabel('purchasedAgo', usage.purchasedAgo) },
-        { label: text.timesUsed, value: usageLabel('timesUsed', usage.timesUsed) },
-        { label: text.condition, value: usageLabel('condition', usage.condition) },
     ].filter(row => row.value);
 }
 
@@ -135,14 +127,16 @@ export default function ListingDetails() {
                 )}
 
                 {loadState === LOAD_STATE.LOADED && (
-                    <div className="mt-6 grid gap-8 lg:grid-cols-[1.05fr_1fr] lg:gap-12">
-                        <PhotoGallery
-                            key={listing.listingId}
-                            title={listing.title}
-                            imageIds={listing.imageIds}
-                        />
+                    <div className="mt-6 grid items-start gap-8 lg:grid-cols-[1.05fr_1fr] lg:gap-x-12">
+                        <div className="lg:col-start-1 lg:row-start-1">
+                            <PhotoGallery
+                                key={listing.listingId}
+                                title={listing.title}
+                                imageIds={listing.imageIds}
+                            />
+                        </div>
 
-                        <div className="grid content-start gap-6">
+                        <div className="grid content-start gap-6 lg:col-start-2 lg:row-span-2 lg:row-start-1">
                             <div>
                                 <div className="mb-3 flex flex-wrap gap-2 font-sans text-xs font-semibold">
                                     <span className="rounded-full bg-[#e8f1dc] px-3 py-1 text-[#356319]">
@@ -187,13 +181,11 @@ export default function ListingDetails() {
                                 {listing.listingType === LISTING_TYPES.RENT ? text.rentNow : text.buyNow}
                             </Link>
 
-                            <TrialRequest listing={listing} />
-
                             <DetailRows title={text.itemDetails} rows={itemRows(text, listing.details)} />
+                        </div>
 
-                            {listing.usage && (
-                                <DetailRows title={text.usageAndCondition} rows={usageRows(text, listing.usage)} />
-                            )}
+                        <div className="lg:col-start-1 lg:row-start-2">
+                            <TrialRequest listing={listing} />
                         </div>
                     </div>
                 )}

@@ -1,4 +1,4 @@
-import { CLOTHING_OPTIONS, CUSTOM_SIZE, USAGE_OPTIONS } from '../constants/listItemOptions.js';
+import { CLOTHING_OPTIONS, CUSTOM_SIZE } from '../constants/listItemOptions.js';
 
 /**
  * Display label for a stored option value (e.g. PRE_BRIDAL -> "Pre-bridal (haldi, mehendi, sangeet)"),
@@ -18,8 +18,4 @@ export function clothingSizeLabel(details) {
 
 export function clothingDetailLabel(field, value) {
     return optionLabel(CLOTHING_OPTIONS[field], value);
-}
-
-export function usageLabel(field, value) {
-    return optionLabel(USAGE_OPTIONS[field], value);
 }
