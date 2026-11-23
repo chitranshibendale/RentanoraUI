@@ -248,9 +248,6 @@ const userDisplayStrings = {
         connected: 'Backend connected successfully.',
         unavailable: 'Backend unavailable. Check that Spring Boot is running.',
     },
-    clothing: {
-        rentalPeriod: ` for ${RENTAL_PERIOD}`,
-    },
     listingDetails: {
         backToCategory: 'Back to Clothing & Accessories',
         loading: 'Loading item…',

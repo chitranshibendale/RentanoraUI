@@ -1,4 +1,3 @@
-import userDisplayStrings from '../constants/userDisplayStrings.jsx';
 import formatCurrency from '../utils/formatCurrency.js';
 
 export default function ClothingCard({ clothing }) {
@@ -14,8 +13,7 @@ export default function ClothingCard({ clothing }) {
             <h3>{clothing.name}</h3>
 
             <p className="clothing-price">
-                {formatCurrency(clothing.dailyPrice)}
-                {userDisplayStrings.clothing.rentalPeriod}
+                {formatCurrency(clothing.price)}
             </p>
         </article>
     );

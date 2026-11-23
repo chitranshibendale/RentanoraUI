@@ -36,7 +36,7 @@ function toCard(listing) {
         image: listing.coverImageId
             ? listingImageUrl(listing.coverImageId, LISTING_IMAGE_SIZES.MEDIUM)
             : undefined,
-        dailyPrice: listing.price,
+        price: listing.price,
     };
 }
 
