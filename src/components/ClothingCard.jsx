@@ -15,7 +15,7 @@ export default function ClothingCard({ clothing }) {
 
             <p className="clothing-price">
                 {formatCurrency(clothing.dailyPrice)}
-                {userDisplayStrings.clothing.perDay}
+                {userDisplayStrings.clothing.rentalPeriod}
             </p>
         </article>
     );

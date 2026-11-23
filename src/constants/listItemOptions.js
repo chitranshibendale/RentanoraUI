@@ -1,3 +1,5 @@
+export const RENTAL_PERIOD_DAYS = 3;
+
 export const LISTING_TYPES = Object.freeze({
     RENT: 'RENT',
     SELL: 'SELL',

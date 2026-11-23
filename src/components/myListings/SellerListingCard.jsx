@@ -77,7 +77,7 @@ export default function SellerListingCard({ listing }) {
                     {' · '}
                     <span className="font-semibold">
                         {formatRupees(listing.pricing.price)}
-                        {isRent && text.perDay}
+                        {isRent && text.rentalPeriod}
                     </span>
                 </p>
 

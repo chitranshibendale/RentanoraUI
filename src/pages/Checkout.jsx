@@ -10,7 +10,6 @@ import urls, { checkoutUrl, listingDetailsUrl } from '../constants/urls.js';
 import { getListing } from '../services/listingService.js';
 import { SITE_URL } from '../constants/pageSeo.js';
 import formatCurrency from '../utils/formatCurrency.js';
-import { securityDeposit } from '../utils/pricing.js';
 
 const LOAD_STATE = Object.freeze({
     LOADING: 'loading',
@@ -61,12 +60,12 @@ export default function Checkout() {
     const loadState = result.listingId === listingId ? result.state : LOAD_STATE.LOADING;
     const listing = result.listingId === listingId ? result.listing : null;
     const isRent = listing?.listingType === LISTING_TYPES.RENT;
-    const deposit = listing ? securityDeposit(listing) : null;
+    const deposit = listing?.securityDeposit ?? null;
     const whatsappOrderUrl = listing
         ? `${urls.whatsapp}?text=${encodeURIComponent(text.whatsappMessage({
             title: listing.title,
             isRent,
-            price: formatCurrency(listing.pricing.price),
+            price: formatCurrency(listing.price),
             deposit: deposit === null ? null : formatCurrency(deposit),
             link: new URL(listingDetailsUrl(listing.listingId), SITE_URL).href,
         }))}`
@@ -134,10 +133,9 @@ export default function Checkout() {
                                 "
                             >
                                 <div className="flex justify-between">
-                                    <dt className="text-[#62554d]">{isRent ? text.rentPerDay : text.salePrice}</dt>
+                                    <dt className="text-[#62554d]">{isRent ? text.rentalPrice : text.salePrice}</dt>
                                     <dd className="m-0 font-semibold">
-                                        {formatCurrency(listing.pricing.price)}
-                                        {isRent && ` ${detailsText.perDay}`}
+                                        {formatCurrency(listing.price)}
                                     </dd>
                                 </div>
 

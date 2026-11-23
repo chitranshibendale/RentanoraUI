@@ -11,7 +11,6 @@ import urls, { checkoutUrl } from '../constants/urls.js';
 import { getListing } from '../services/listingService.js';
 import formatCurrency from '../utils/formatCurrency.js';
 import { clothingDetailLabel, clothingSizeLabel, usageLabel } from '../utils/listingLabels.js';
-import { securityDeposit } from '../utils/pricing.js';
 
 const LOAD_STATE = Object.freeze({
     LOADING: 'loading',
@@ -166,24 +165,18 @@ export default function ListingDetails() {
 
                             <div>
                                 <p className="m-0 font-sans text-3xl font-semibold text-[#30251f]">
-                                    {formatCurrency(listing.pricing.price)}
+                                    {formatCurrency(listing.price)}
                                     {listing.listingType === LISTING_TYPES.RENT && (
-                                        <span className="ml-1 text-base font-normal text-[#62554d]">
-                                            {text.perDay}
+                                        <span className="ml-1.5 text-base font-normal text-[#62554d]">
+                                            {text.rentalPeriod}
                                         </span>
                                     )}
                                 </p>
-                                <p className="mt-1 mb-0 font-sans text-sm text-[#62554d]">
-                                    {text.originalPrice}{' '}
-                                    <span className="line-through">
-                                        {formatCurrency(listing.pricing.originalPrice)}
-                                    </span>
-                                </p>
-                                {securityDeposit(listing) !== null && (
+                                {listing.securityDeposit != null && (
                                     <p className="mt-1 mb-0 font-sans text-sm text-[#62554d]">
                                         {text.securityDeposit}{' '}
                                         <span className="font-semibold text-[#30251f]">
-                                            {formatCurrency(securityDeposit(listing))}
+                                            {formatCurrency(listing.securityDeposit)}
                                         </span>
                                     </p>
                                 )}

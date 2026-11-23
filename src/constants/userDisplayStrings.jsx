@@ -1,3 +1,7 @@
+import { RENTAL_PERIOD_DAYS } from './listItemOptions.js';
+
+const RENTAL_PERIOD = `${RENTAL_PERIOD_DAYS} days`;
+
 const userDisplayStrings = {
     brand: {
         name: 'rentanora',
@@ -31,7 +35,7 @@ const userDisplayStrings = {
         emptyDescription: 'List an item to rent it out or sell it on Rentanora.',
         forRent: 'For rent',
         forSale: 'For sale',
-        perDay: '/day',
+        rentalPeriod: ` / ${RENTAL_PERIOD}`,
         listedOn: date => `Listed ${date}`,
         photoAlt: title => `Photo of ${title}`,
         categories: {
@@ -245,7 +249,7 @@ const userDisplayStrings = {
         unavailable: 'Backend unavailable. Check that Spring Boot is running.',
     },
     clothing: {
-        perDay: '/ day',
+        rentalPeriod: ` for ${RENTAL_PERIOD}`,
     },
     listingDetails: {
         backToCategory: 'Back to Clothing & Accessories',
@@ -257,8 +261,7 @@ const userDisplayStrings = {
         forRent: 'For rent',
         forSale: 'For sale',
         byBrand: brand => `by ${brand}`,
-        perDay: '/ day',
-        originalPrice: 'Original price',
+        rentalPeriod: `for ${RENTAL_PERIOD}`,
         securityDeposit: 'Security deposit (fully refundable)',
         rentNow: 'Rent now',
         buyNow: 'Buy now',
@@ -283,7 +286,7 @@ const userDisplayStrings = {
         summary: 'Order summary',
         rental: 'Rental',
         purchase: 'Purchase',
-        rentPerDay: 'Rent',
+        rentalPrice: `Rent (${RENTAL_PERIOD})`,
         salePrice: 'Price',
         securityDeposit: 'Security deposit (fully refundable)',
         contactTitle: 'Place your order with the owner',
@@ -296,7 +299,7 @@ const userDisplayStrings = {
             '',
             `Item: ${title}`,
             `Type: ${isRent ? 'Rent' : 'Buy'}`,
-            `Price: ${price}${isRent ? ' / day' : ''}`,
+            `Price: ${price}${isRent ? ` for ${RENTAL_PERIOD}` : ''}`,
             ...(deposit ? [`Security deposit (fully refundable): ${deposit}`] : []),
             `Link: ${link}`,
         ].join('\n'),
@@ -625,7 +628,7 @@ const userDisplayStrings = {
         pricingBrand: 'Pricing & Brand',
         originalPrice: 'Original Price (INR)',
         originalPricePlaceholder: 'e.g., 80,000',
-        rentalPrice: 'Rental Price Request (INR)',
+        rentalPrice: `Rental Price Request for ${RENTAL_PERIOD} (INR)`,
         rentalPricePlaceholder: 'e.g., 5,000',
         rentalPriceMax: amount => `You can request up to ₹${amount} (half the original price).`,
         rentalPriceTooHigh: amount =>
