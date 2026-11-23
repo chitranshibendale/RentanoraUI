@@ -3,7 +3,7 @@ import { Link, useParams } from 'react-router-dom';
 
 import DetailRows from '../components/listingDetails/DetailRows.jsx';
 import PhotoGallery from '../components/listingDetails/PhotoGallery.jsx';
-import TrialRequest from '../components/listingDetails/TrialRequest.jsx';
+import TrialRequestButton from '../components/listingDetails/TrialRequestButton.jsx';
 import MarketplaceIcon from '../components/MarketplaceIcon.jsx';
 import { categoryUrl } from '../data/rentalCatalog.js';
 import { LISTING_TYPES } from '../constants/listItemOptions.js';
@@ -175,13 +175,15 @@ export default function ListingDetails() {
                                 )}
                             </div>
 
-                            <Link to={checkoutUrl(listing.listingId)} className={primaryButtonClass}>
-                                {listing.listingType === LISTING_TYPES.RENT ? text.rentNow : text.buyNow}
-                            </Link>
+                            <div className="grid grid-cols-2 gap-3">
+                                <Link to={checkoutUrl(listing.listingId)} className={primaryButtonClass}>
+                                    {listing.listingType === LISTING_TYPES.RENT ? text.rentNow : text.buyNow}
+                                </Link>
+
+                                <TrialRequestButton listing={listing} />
+                            </div>
 
                             <DetailRows title={text.itemDetails} rows={itemRows(text, listing.details)} />
-
-                            <TrialRequest listing={listing} />
                         </div>
                     </div>
                 )}
