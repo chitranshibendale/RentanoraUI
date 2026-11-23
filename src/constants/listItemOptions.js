@@ -14,8 +14,6 @@ export const LISTING_CATEGORIES = Object.freeze([
     { value: 'ELECTRONICS', label: 'Electronics', icon: 'laptop', supported: false },
     { value: 'APPLIANCES', label: 'Appliances', icon: 'washer', supported: false },
     { value: 'HOMES_SPACES', label: 'Homes & Spaces', icon: 'home', supported: false },
-    { value: 'TOOLS_EQUIPMENT', label: 'Tools & Equipment', icon: 'wrench', supported: false },
-    { value: 'VEHICLES', label: 'Vehicles', icon: 'car', supported: false },
     { value: 'OTHER', label: 'Other', icon: 'more', supported: false },
 ]);
 
