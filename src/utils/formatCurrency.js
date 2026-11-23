@@ -4,6 +4,6 @@ const formatter = new Intl.NumberFormat('en-IN', {
     maximumFractionDigits: 0,
 });
 
-export default function formatCurrency(amountInPaise) {
-    return formatter.format(amountInPaise / 100);
+export default function formatCurrency(rupees) {
+    return formatter.format(rupees);
 }

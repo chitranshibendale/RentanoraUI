@@ -5,7 +5,6 @@ import {
     JSON_CONTENT_TYPE,
     LISTING_API_PATHS,
     listingApiPath,
-    PAISE_PER_RUPEE,
     PHOTO_UPLOAD_ERROR_PREFIX,
 } from '../constants/apiConstants.js';
 import { CUSTOM_SIZE, LISTING_TYPES } from '../constants/listItemOptions.js';
@@ -104,10 +103,6 @@ export function createListing({ listingType, category, form, imageIds }) {
     );
 }
 
-function toPaise(rupees) {
-    return Number(rupees) * PAISE_PER_RUPEE;
-}
-
 /**
  * Maps the List Your Item form to the CreateListing request. Category
  * attributes go into the category-neutral details map; usage is sent only
@@ -140,8 +135,8 @@ function buildListingRequest({ listingType, category, form, imageIds }) {
             },
         }),
         pricing: {
-            price: toPaise(form.price),
-            originalPrice: toPaise(form.originalPrice),
+            price: Number(form.price),
+            originalPrice: Number(form.originalPrice),
         },
         ...(brand && { brand }),
         imageIds,

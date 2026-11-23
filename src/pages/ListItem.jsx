@@ -37,7 +37,7 @@ const RESULT_STYLES = {
     success: 'border-[#cfe0bd] bg-[#e8f1dc] text-[#356319]',
     info: 'border-[#e3d5c4] bg-[#f3e6dc] text-[#45301f]',
 };
-// Prices are sent in paise as 32-bit integers, so rupee amounts stay below ₹1 crore.
+// Prices are whole rupees; seven digits keep them below ₹1 crore.
 const MAX_PRICE_DIGITS = 7;
 const RENT_PRICE_CAP_DIVISOR = 2;
 const PHOTO_READY = 'ready';

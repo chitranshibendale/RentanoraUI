@@ -2,7 +2,7 @@ import { useState } from 'react';
 
 import MarketplaceIcon from '../MarketplaceIcon.jsx';
 import userDisplayStrings from '../../constants/userDisplayStrings.jsx';
-import { PAISE_PER_RUPEE, listingThumbnailUrl } from '../../constants/apiConstants.js';
+import { listingThumbnailUrl } from '../../constants/apiConstants.js';
 import { LISTING_TYPES } from '../../constants/listItemOptions.js';
 
 const STATUS_STYLES = {
@@ -15,8 +15,8 @@ const STATUS_STYLES = {
 
 const DATE_FORMAT = { day: 'numeric', month: 'short', year: 'numeric' };
 
-function formatRupees(paise) {
-    return `₹${(paise / PAISE_PER_RUPEE).toLocaleString('en-IN')}`;
+function formatRupees(rupees) {
+    return `₹${rupees.toLocaleString('en-IN')}`;
 }
 
 export default function SellerListingCard({ listing }) {
