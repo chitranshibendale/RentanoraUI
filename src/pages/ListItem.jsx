@@ -318,7 +318,7 @@ export default function ListItem() {
                             setCategory(value);
                             setResult(null);
                         }}
-                        comingSoonLabel={userDisplayStrings.home.comingSoon}
+                        comingSoonLabel={text.comingSoon}
                     />
                 </section>
 

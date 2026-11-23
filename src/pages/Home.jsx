@@ -51,16 +51,6 @@ export default function Home() {
                     "
                 >
                     <div className="max-w-[780px]">
-                        <p
-                            className="
-                                    mt-0 mb-5 inline-flex rounded-full
-                                    border border-solid border-[#d9bd85]
-                                    bg-[#f2e4ce] px-4 py-2
-                                    font-sans text-sm font-semibold
-                                    tracking-wide text-[#570b24]"
-                        >
-                            {text.launchLabel}
-                        </p>
                         <h1
                             className="
                                 m-0 text-[clamp(2.4rem,4.5vw,4.5rem)]

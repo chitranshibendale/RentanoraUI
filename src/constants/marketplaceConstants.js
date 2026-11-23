@@ -13,9 +13,8 @@ export const BROWSE_API_CATEGORIES = Object.freeze({
 });
 
 export const marketplaceText = {
-    categoriesNavigation: 'Rental categories',
-    allCategories: 'All categories',
     browseTitle: 'Explore rentals',
+    backToCategories: 'Back to all categories',
     browseDescription:
         'Choose a category to explore rental listings.',
 

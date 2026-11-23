@@ -7,7 +7,6 @@ import heroImage from '../assets/rental-hero.webp';
 import clothingImage from '../assets/categories/clothing.webp';
 import furnitureImage from '../assets/categories/furniture.webp';
 import electronicsAppliancesImage from '../assets/categories/electronics-appliances.webp';
-import homesSpacesImage from '../assets/categories/homes-spaces.webp';
 
 export const homeImages = {
     hero: heroImage,
@@ -17,7 +16,6 @@ const categoryImages = {
     clothing: clothingImage,
     furniture: furnitureImage,
     'electronics-appliances': electronicsAppliancesImage,
-    'homes-spaces': homesSpacesImage,
 };
 
 export const rentalCategories =

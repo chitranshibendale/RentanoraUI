@@ -14,10 +14,7 @@ import { LISTING_IMAGE_SIZES, listingImageUrl } from '../constants/apiConstants.
 
 import urls, { listingDetailsUrl } from '../constants/urls.js';
 
-import {
-    categoryUrl,
-    rentalCategories,
-} from '../data/rentalCatalog.js';
+import { rentalCategories } from '../data/rentalCatalog.js';
 import { getLiveListings } from '../services/listingService.js';
 
 const LOAD_STATE = Object.freeze({
@@ -51,14 +48,10 @@ export default function Browse() {
 
     const unknownCategory = Boolean(categoryId && !category);
 
-    const isComingSoon = Boolean(
-        category && !category.isLaunched,
-    );
-
-    const apiCategories = unknownCategory || isComingSoon
+    const apiCategories = unknownCategory
         ? []
         : rentalCategories
-            .filter(item => item.isLaunched && (!categoryId || item.id === categoryId))
+            .filter(item => !categoryId || item.id === categoryId)
             .map(item => BROWSE_API_CATEGORIES[item.id])
             .filter(Boolean);
     const apiCategoriesKey = apiCategories.join(',');
@@ -95,7 +88,6 @@ export default function Browse() {
     const loadState = result.key === apiCategoriesKey ? result.state : LOAD_STATE.LOADING;
     const listings = result.key === apiCategoriesKey ? result.listings : [];
 
-    const comingSoonText = userDisplayStrings.home.comingSoon;
     const browseText = userDisplayStrings.browse;
 
     return (
@@ -141,50 +133,6 @@ export default function Browse() {
                         : userDisplayStrings.home.categoriesSubtitle
                 }
             </p>
-
-            <nav
-                aria-label={text.categoriesNavigation}
-                className="my-7 flex flex-wrap gap-3 font-sans"
-            >
-                {rentalCategories.map(item => (
-                    item.isLaunched ? (
-                        <Link
-                            key={item.id}
-                            to={categoryUrl(item.id)}
-                            aria-current={
-                                categoryId === item.id
-                                    ? 'page'
-                                    : undefined
-                            }
-                            className="
-                                rounded-full border border-solid
-                                border-[#570b24] bg-[#570b24]
-                                px-4 py-2 text-sm
-                                text-white no-underline
-                            "
-                        >
-                            {item.title}
-                        </Link>
-                    ) : (
-                        <span
-                            key={item.id}
-                            className="
-                                inline-flex flex-wrap items-center
-                                gap-2 rounded-full
-                                border border-solid border-[#e3d5c4]
-                                bg-[#f2ece4] px-4 py-2
-                                text-sm text-[#62554d]
-                            "
-                        >
-                            {item.title}
-
-                            <span className="text-xs">
-                                {comingSoonText}
-                            </span>
-                        </span>
-                    )
-                ))}
-            </nav>
 
             {loadState === LOAD_STATE.LOADING && apiCategories.length > 0 ? (
                 <p role="status" className="my-5 font-sans text-sm text-[#62554d]">
@@ -237,11 +185,7 @@ export default function Browse() {
                     "
                 >
                     <h2 className="m-0 text-2xl text-[#570b24]">
-                        {
-                            isComingSoon
-                                ? comingSoonText
-                                : text.noResultsTitle
-                        }
+                        {text.noResultsTitle}
                     </h2>
 
                     <p
@@ -250,11 +194,7 @@ export default function Browse() {
                             font-sans leading-relaxed text-[#62554d]
                         "
                     >
-                        {
-                            isComingSoon
-                                ? userDisplayStrings.home.categoriesSubtitle
-                                : text.noResultsDescription
-                        }
+                        {text.noResultsDescription}
                     </p>
 
                     <Link

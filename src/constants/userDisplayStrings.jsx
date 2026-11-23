@@ -95,11 +95,10 @@ const userDisplayStrings = {
     },
     home: {
         title: 'Shop looks you’ll love.',
-        launchLabel: 'Launching soon',
         titleSecondLine: 'Rent what you need.',
         titleThirdLine: 'Share what you own.',
         subtitle:
-            'A complete marketplace for fashion, furniture, electronics, appliances and homes.',
+            'A complete marketplace for fashion, furniture, electronics and appliances.',
 
         heroImageAlt:
             'An armchair, side table and camera representing everyday rentals',
@@ -121,32 +120,22 @@ const userDisplayStrings = {
         },
 
         categoriesTitle: 'What would you like to rent?',
-        comingSoon: 'Coming soon',
 
         categories: [
             {
                 id: 'clothing',
                 title: 'Clothing & Accessories',
                 imageAlt: 'A dress and handbag',
-                isLaunched: true,
             },
             {
                 id: 'furniture',
                 title: 'Furniture',
                 imageAlt: 'Comfortable seating and a wooden table',
-                isLaunched: false,
             },
             {
                 id: 'electronics-appliances',
                 title: 'Electronics & Appliances',
                 imageAlt: 'A television, camera and headphones',
-                isLaunched: false,
-            },
-            {
-                id: 'homes-spaces',
-                title: 'Homes & Spaces',
-                imageAlt: 'A bright furnished apartment',
-                isLaunched: false,
             },
         ],
 
@@ -198,7 +187,7 @@ const userDisplayStrings = {
                 id: 'available-categories',
                 question: 'What can I rent on Rentanora?',
                 answer:
-                    'Clothing & Accessories is currently open for browsing. Furniture, Electronics & Appliances, and Homes & Spaces are coming soon.',
+                    'You can browse Clothing & Accessories, Furniture, and Electronics & Appliances. New items appear as owners list them.',
             },
             {
                 id: 'rental-availability',
@@ -616,6 +605,7 @@ const userDisplayStrings = {
         signUp: 'Sign Up',
     },
     listItem: {
+        comingSoon: 'Coming soon',
         heroTitleLine1: 'List Your Item on',
         heroTitleLine2: 'Rentanora',
         heroDescriptionRent:
