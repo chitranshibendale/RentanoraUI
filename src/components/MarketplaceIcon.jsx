@@ -162,6 +162,11 @@ const paths = {
         'M5 11.5V20h14v-8.5',
         'M10 20v-5h4v5',
     ],
+    menu: [
+        'M4 6h16',
+        'M4 12h16',
+        'M4 18h16',
+    ],
     chevronRight: [
         'm9 6 6 6-6 6',
     ],

@@ -10,6 +10,7 @@ import userDisplayStrings from '../constants/userDisplayStrings.jsx';
 import urls from '../constants/urls.js';
 import { useAuth } from '../context/AuthContext.jsx';
 import MarketplaceIcon from './MarketplaceIcon.jsx';
+import AccountMenu from './account/AccountMenu.jsx';
 
 export default function Header() {
     const navigate = useNavigate();
@@ -44,7 +45,7 @@ export default function Header() {
     ];
 
     const authClass = `
-        inline-flex cursor-pointer items-center justify-center
+        cursor-pointer items-center justify-center
         rounded-xl border border-solid border-[#570b24]
         bg-transparent px-4 py-2.5
         font-sans text-sm font-semibold text-[#570b24]
@@ -128,7 +129,7 @@ export default function Header() {
                     ) : user && (
                         <Link
                             to={urls.myListings}
-                            className={authClass}
+                            className={`${authClass} hidden sm:inline-flex`}
                         >
                             {text.myListings}
                         </Link>
@@ -136,7 +137,7 @@ export default function Header() {
 
                     <Link
                         to={urls.listItem}
-                        className={`${authClass} gap-2`}
+                        className={`${authClass} gap-2 ${user ? 'hidden sm:inline-flex' : 'inline-flex'}`}
                     >
                         <MarketplaceIcon
                             name="plus"
@@ -151,7 +152,7 @@ export default function Header() {
                             type="button"
                             onClick={handleLogout}
                             disabled={isSigningOut}
-                            className={authClass}
+                            className={`${authClass} hidden sm:inline-flex`}
                         >
                             {
                                 isSigningOut
@@ -161,10 +162,18 @@ export default function Header() {
                         </button>
                     )}
 
+                    {!isLoading && user && (
+                        <AccountMenu
+                            user={user}
+                            onSignOut={handleLogout}
+                            isSigningOut={isSigningOut}
+                        />
+                    )}
+
                     {!isLoading && !user && (
                         <Link
                             to={urls.signIn}
-                            className={authClass}
+                            className={`${authClass} inline-flex`}
                         >
                             {text.signIn}
                         </Link>
