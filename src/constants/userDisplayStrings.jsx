@@ -1,6 +1,12 @@
-import { RENTAL_PERIOD_DAYS } from './listItemOptions.js';
+import {
+    RENT_PRICE_PERCENT_OF_ORIGINAL,
+    RENTAL_PERIOD_DAYS,
+    RENTANORA_SHARE_PERCENT,
+    SELLER_SHARE_PERCENT,
+} from './listItemOptions.js';
 
 const RENTAL_PERIOD = `${RENTAL_PERIOD_DAYS} days`;
+const RENTAL = `${RENTAL_PERIOD_DAYS}-day rental`;
 
 const userDisplayStrings = {
     brand: {
@@ -35,7 +41,16 @@ const userDisplayStrings = {
         emptyDescription: 'List an item to rent it out or sell it on Rentanora.',
         forRent: 'For rent',
         forSale: 'For sale',
-        rentalPeriod: ` / ${RENTAL_PERIOD}`,
+        rentalPeriod: ` for ${RENTAL_PERIOD}`,
+        customerPays: 'Customers pay',
+        earningsToggle: 'How you earn',
+        earningsTitle: 'Your earnings per rental',
+        earningsExplanation: (price, originalPrice) =>
+            `Customers pay ${price} for a ${RENTAL}, which is ` +
+            `${RENT_PRICE_PERCENT_OF_ORIGINAL}% of your original price (${originalPrice}).`,
+        sellerShare: `You earn (${SELLER_SHARE_PERCENT}%)`,
+        rentanoraShare: `Rentanora (${RENTANORA_SHARE_PERCENT}%)`,
+        earningsNote: 'Rentanora’s share covers running the marketplace and finding renters for your item.',
         listedOn: date => `Listed ${date}`,
         photoAlt: title => `Photo of ${title}`,
         categories: {
@@ -625,11 +640,9 @@ const userDisplayStrings = {
         pricingBrand: 'Pricing & Brand',
         originalPrice: 'Original Price (INR)',
         originalPricePlaceholder: 'e.g., 80,000',
-        rentalPrice: `Rental Price Request for ${RENTAL_PERIOD} (INR)`,
-        rentalPricePlaceholder: 'e.g., 5,000',
-        rentalPriceMax: amount => `You can request up to ₹${amount} (half the original price).`,
-        rentalPriceTooHigh: amount =>
-            `The rental price can be at most ₹${amount}, half of the original price.`,
+        rentPriceNote:
+            `Customers pay ${RENT_PRICE_PERCENT_OF_ORIGINAL}% of this price for a ${RENTAL}, ` +
+            `and you earn ${SELLER_SHARE_PERCENT}% of every rental. You’ll see the amounts in My Listings.`,
         salePrice: 'Selling Price (INR)',
         salePricePlaceholder: 'e.g., 25,000',
         brand: 'Designer or Brand (Optional)',

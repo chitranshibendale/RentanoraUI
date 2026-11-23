@@ -7,7 +7,7 @@ import {
     listingApiPath,
     PHOTO_UPLOAD_ERROR_PREFIX,
 } from '../constants/apiConstants.js';
-import { CUSTOM_SIZE, LISTING_TYPES } from '../constants/listItemOptions.js';
+import { CUSTOM_SIZE, LISTING_TYPES, RENT_PRICE_PERCENT_OF_ORIGINAL } from '../constants/listItemOptions.js';
 
 import { apiRequest } from './api.js';
 
@@ -104,6 +104,14 @@ export function createListing({ listingType, category, form, imageIds }) {
 }
 
 /**
+ * Rent listings have no seller-entered price: customers pay a fixed share of
+ * the original price for the standard rental period.
+ */
+function rentPrice(originalPrice) {
+    return Math.max(1, Math.round(Number(originalPrice) * RENT_PRICE_PERCENT_OF_ORIGINAL / 100));
+}
+
+/**
  * Maps the List Your Item form to the CreateListing request. Category
  * attributes go into the category-neutral details map; usage is sent only
  * for rent listings and brand only when filled in.
@@ -135,7 +143,7 @@ function buildListingRequest({ listingType, category, form, imageIds }) {
             },
         }),
         pricing: {
-            price: Number(form.price),
+            price: listingType === LISTING_TYPES.RENT ? rentPrice(form.originalPrice) : Number(form.price),
             originalPrice: Number(form.originalPrice),
         },
         ...(brand && { brand }),

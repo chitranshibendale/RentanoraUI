@@ -1,4 +1,7 @@
 export const RENTAL_PERIOD_DAYS = 3;
+export const RENT_PRICE_PERCENT_OF_ORIGINAL = 20;
+export const SELLER_SHARE_PERCENT = 70;
+export const RENTANORA_SHARE_PERCENT = 30;
 
 export const LISTING_TYPES = Object.freeze({
     RENT: 'RENT',

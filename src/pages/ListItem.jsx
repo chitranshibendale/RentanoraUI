@@ -39,7 +39,6 @@ const RESULT_STYLES = {
 };
 // Prices are whole rupees; seven digits keep them below ₹1 crore.
 const MAX_PRICE_DIGITS = 7;
-const RENT_PRICE_CAP_DIVISOR = 2;
 const PHOTO_READY = 'ready';
 
 const SUBMIT_STEPS = Object.freeze({
@@ -73,9 +72,6 @@ function formatAmount(digits) {
     return digits ? Number(digits).toLocaleString('en-IN') : '';
 }
 
-function maxRentalPrice(originalPrice) {
-    return Math.floor(Number(originalPrice) / RENT_PRICE_CAP_DIVISOR);
-}
 
 function validate(form, photos, text, isRent) {
     const errors = {};
@@ -91,17 +87,13 @@ function validate(form, photos, text, isRent) {
         errors.customSize = text.fieldRequired;
     }
 
-    ['originalPrice', 'price'].forEach(field => {
+    const priceFields = isRent ? ['originalPrice'] : ['originalPrice', 'price'];
+
+    priceFields.forEach(field => {
         if (!(Number(form[field]) > 0)) {
             errors[field] = text.invalidPrice;
         }
     });
-
-    const maxPrice = maxRentalPrice(form.originalPrice);
-
-    if (isRent && !errors.originalPrice && !errors.price && Number(form.price) > maxPrice) {
-        errors.price = text.rentalPriceTooHigh(formatAmount(String(maxPrice)));
-    }
 
     if (!photos.some(photo => photo.status === PHOTO_READY)) {
         errors.photos = text.addPhoto;
@@ -459,23 +451,23 @@ export default function ListItem() {
                             prefix="₹"
                             inputMode="numeric"
                             required
+                            hint={isRent ? text.rentPriceNote : undefined}
                             error={errors.originalPrice}
                         />
 
-                        <TextField
-                            id="list-price"
-                            label={isRent ? text.rentalPrice : text.salePrice}
-                            placeholder={isRent ? text.rentalPricePlaceholder : text.salePricePlaceholder}
-                            value={formatAmount(form.price)}
-                            onChange={value => updateField('price', toDigits(value))}
-                            prefix="₹"
-                            inputMode="numeric"
-                            required
-                            hint={isRent && Number(form.originalPrice) > 0
-                                ? text.rentalPriceMax(formatAmount(String(maxRentalPrice(form.originalPrice))))
-                                : undefined}
-                            error={errors.price}
-                        />
+                        {!isRent && (
+                            <TextField
+                                id="list-price"
+                                label={text.salePrice}
+                                placeholder={text.salePricePlaceholder}
+                                value={formatAmount(form.price)}
+                                onChange={value => updateField('price', toDigits(value))}
+                                prefix="₹"
+                                inputMode="numeric"
+                                required
+                                error={errors.price}
+                            />
+                        )}
 
                         <div className="sm:col-span-2">
                             <TextField
