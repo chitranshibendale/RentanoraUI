@@ -3,6 +3,7 @@ import { Link, useParams } from 'react-router-dom';
 
 import DetailRows from '../components/listingDetails/DetailRows.jsx';
 import PhotoGallery from '../components/listingDetails/PhotoGallery.jsx';
+import TrialRequest from '../components/listingDetails/TrialRequest.jsx';
 import MarketplaceIcon from '../components/MarketplaceIcon.jsx';
 import { categoryUrl } from '../data/rentalCatalog.js';
 import { LISTING_TYPES } from '../constants/listItemOptions.js';
@@ -185,6 +186,8 @@ export default function ListingDetails() {
                             <Link to={checkoutUrl(listing.listingId)} className={primaryButtonClass}>
                                 {listing.listingType === LISTING_TYPES.RENT ? text.rentNow : text.buyNow}
                             </Link>
+
+                            <TrialRequest listing={listing} />
 
                             <DetailRows title={text.itemDetails} rows={itemRows(text, listing.details)} />
 

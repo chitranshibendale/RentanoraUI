@@ -291,6 +291,19 @@ const userDisplayStrings = {
         rentalPeriod: `for ${RENTAL_PERIOD}`,
         securityDeposit: 'Security deposit (fully refundable)',
         rentNow: 'Rent now',
+        trial: {
+            title: 'Want to Try It First?',
+            description:
+                'Request a trial from the owner, check the fit, look, and feel, and then decide to rent.',
+            button: 'Request Trial Access',
+            whatsappMessage: ({ name, title, link }) => [
+                'Hi Rentanora, I would like to request trial access for this outfit.',
+                '',
+                `Name: ${name}`,
+                `Item: ${title}`,
+                `Link: ${link}`,
+            ].join('\n'),
+        },
         buyNow: 'Buy now',
         itemDetails: 'Item details',
         usageAndCondition: 'Usage and condition',
