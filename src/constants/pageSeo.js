@@ -36,6 +36,13 @@ export const PAGE_SEO = {
         indexable: true,
     },
 
+    [urls.shop]: {
+        title: 'Shop New | Rentanora',
+        description:
+            'Shop curated new outfits and complete looks on Rentanora. Coming soon.',
+        indexable: false,
+    },
+
     [urls.influencerProgram]: {
         title: 'Influencer Program | Rentanora Creator Club',
         description:

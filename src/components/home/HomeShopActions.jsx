@@ -3,7 +3,6 @@ import { Link } from 'react-router-dom';
 import MarketplaceIcon from '../MarketplaceIcon.jsx';
 import userDisplayStrings from '../../constants/userDisplayStrings.jsx';
 import urls from '../../constants/urls.js';
-import { categoryUrl } from '../../data/rentalCatalog.js';
 
 const text = userDisplayStrings.home;
 
@@ -11,7 +10,7 @@ const actions = [
     {
         id: 'shop',
         icon: 'shoppingBag',
-        to: categoryUrl('clothing'),
+        to: urls.shop,
         background: 'bg-[#fbebd9]',
         ...text.actions.shop,
     },

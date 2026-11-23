@@ -172,7 +172,7 @@ export default function Home() {
                         </p>
 
                         <Link
-                            to={urls.listGuide}
+                            to={urls.listItem}
                             className="
                                 mt-6 inline-flex items-center gap-2
                                 rounded-xl bg-[#570b24] px-6 py-3

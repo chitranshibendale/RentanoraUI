@@ -5,6 +5,7 @@ const urls = {
     signUp: '/signup',
     howItWorks: '/how-it-works',
     browse: '/browse',
+    shop: '/shop',
     categories: '/#categories',
     listGuide: '/how-it-works#list-guide',
     whatsapp: 'https://wa.me/917795485656',

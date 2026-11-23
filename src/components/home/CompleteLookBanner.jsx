@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 
 import MarketplaceIcon from '../MarketplaceIcon.jsx';
 import userDisplayStrings from '../../constants/userDisplayStrings.jsx';
-import { categoryUrl } from '../../data/rentalCatalog.js';
+import urls from '../../constants/urls.js';
 import completeLookImage from '../../assets/complete-look.webp';
 
 const text = userDisplayStrings.home.completeLook;
@@ -50,7 +50,7 @@ export default function CompleteLookBanner() {
                     </p>
 
                     <Link
-                        to={categoryUrl('clothing')}
+                        to={urls.shop}
                         className="
                             mt-6 inline-flex items-center gap-2 rounded-full
                             bg-[#fffaf5] px-7 py-3.5 font-sans text-lg font-semibold

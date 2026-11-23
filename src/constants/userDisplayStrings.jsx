@@ -34,6 +34,15 @@ const userDisplayStrings = {
         signOutError: 'Could not sign out. Please try again.',
         myListings: 'My Listings',
     },
+    shop: {
+        badge: 'Coming soon',
+        title: 'Shop New',
+        description:
+            'Curated new outfits and complete looks, from tops and bottoms to jewellery, shoes and bags, ' +
+            'that you can buy as a set or piece by piece. We’re putting the first collection together now.',
+        rentButton: 'Explore rentals',
+        homeButton: 'Back to home',
+    },
     account: {
         openMenu: 'Open account menu',
         closeMenu: 'Close account menu',
