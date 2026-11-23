@@ -15,6 +15,13 @@ const LOAD_STATE = Object.freeze({
     FAILED: 'failed',
 });
 
+const outlineButtonClass = `
+    inline-flex items-center justify-center gap-2 rounded-xl
+    border border-solid border-[#570b24] bg-transparent px-4 py-3
+    font-sans text-sm font-semibold text-[#570b24]
+    hover:bg-[#f2e8da] cursor-pointer
+`;
+
 const primaryButtonClass = `
     inline-flex items-center justify-center gap-2 rounded-xl border-0
     bg-[#570b24] px-4 py-3 font-sans text-sm font-semibold text-white
@@ -29,6 +36,7 @@ export default function MyListings() {
     const [loadState, setLoadState] = useState(LOAD_STATE.LOADING);
     const [listings, setListings] = useState([]);
     const [reloadCount, setReloadCount] = useState(0);
+    const [showEarnings, setShowEarnings] = useState(false);
 
     useEffect(() => {
         if (!user) {
@@ -84,11 +92,47 @@ export default function MyListings() {
                         </p>
                     </div>
 
-                    <Link to={urls.listItem} className={primaryButtonClass}>
-                        <MarketplaceIcon name="plus" className="h-4 w-4" />
-                        {text.listAnother}
-                    </Link>
+                    <div className="flex flex-wrap gap-3">
+                        <button
+                            type="button"
+                            aria-expanded={showEarnings}
+                            aria-controls="how-you-earn"
+                            onClick={() => setShowEarnings(current => !current)}
+                            className={outlineButtonClass}
+                        >
+                            <MarketplaceIcon name="info" className="h-4 w-4" />
+                            {text.earningsToggle}
+                        </button>
+
+                        <Link to={urls.listItem} className={primaryButtonClass}>
+                            <MarketplaceIcon name="plus" className="h-4 w-4" />
+                            {text.listAnother}
+                        </Link>
+                    </div>
                 </div>
+
+                {showEarnings && (
+                    <section
+                        id="how-you-earn"
+                        aria-labelledby="how-you-earn-title"
+                        className="rounded-2xl border border-solid border-[#e3d5c4] bg-[#f3e6dc] p-5 font-sans"
+                    >
+                        <h2 id="how-you-earn-title" className="m-0 text-lg font-semibold text-[#570b24]">
+                            {text.earningsTitle}
+                        </h2>
+
+                        <ul className="mt-4 mb-0 grid list-none gap-3 p-0 sm:grid-cols-3">
+                            {text.earningsSteps.map(step => (
+                                <li key={step.value + step.label} className="rounded-xl bg-[#fffaf6] p-4">
+                                    <p className="m-0 text-2xl font-semibold text-[#570b24]">{step.value}</p>
+                                    <p className="mt-1 mb-0 text-sm leading-relaxed text-[#45301f]">{step.label}</p>
+                                </li>
+                            ))}
+                        </ul>
+
+                        <p className="mt-4 mb-0 text-sm text-[#62554d]">{text.earningsExample}</p>
+                    </section>
+                )}
 
                 {loadState === LOAD_STATE.LOADING && (
                     <p role="status" className="m-0 font-sans text-sm text-[#62554d]">

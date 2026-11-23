@@ -22,13 +22,10 @@ function formatRupees(rupees) {
 export default function SellerListingCard({ listing }) {
     const text = userDisplayStrings.myListings;
     const [photoFailed, setPhotoFailed] = useState(false);
-    const [showEarnings, setShowEarnings] = useState(false);
 
     const isRent = listing.listingType === LISTING_TYPES.RENT;
     const showPhoto = listing.coverImageId && !photoFailed;
     const listedOn = new Date(listing.createdAt).toLocaleDateString('en-IN', DATE_FORMAT);
-    const hasEarnings = isRent && listing.sellerEarnings != null;
-    const earningsId = `earnings-${listing.listingId}`;
 
     return (
         <li
@@ -84,54 +81,6 @@ export default function SellerListingCard({ listing }) {
                         {isRent && text.rentalPeriod}
                     </span>
                 </p>
-
-                {hasEarnings && (
-                    <button
-                        type="button"
-                        aria-expanded={showEarnings}
-                        aria-controls={earningsId}
-                        onClick={() => setShowEarnings(current => !current)}
-                        className="
-                            inline-flex w-fit cursor-pointer items-center gap-1.5
-                            border-0 bg-transparent p-0 font-sans text-sm
-                            font-semibold text-[#570b24] underline underline-offset-4
-                        "
-                    >
-                        <MarketplaceIcon name="info" className="h-4 w-4" />
-                        {text.earningsToggle}
-                    </button>
-                )}
-
-                {hasEarnings && showEarnings && (
-                    <section
-                        id={earningsId}
-                        aria-label={text.earningsTitle}
-                        className="rounded-xl bg-[#f3e6dc] p-4 font-sans text-sm text-[#45301f]"
-                    >
-                        <p className="m-0 font-semibold text-[#30251f]">{text.earningsTitle}</p>
-                        <p className="mt-1 mb-3 leading-relaxed">
-                            {text.earningsExplanation(
-                                formatRupees(listing.customerPrice),
-                                formatRupees(listing.pricing.originalPrice),
-                            )}
-                        </p>
-
-                        <dl className="m-0 grid gap-1.5">
-                            <div className="flex justify-between gap-4">
-                                <dt>{text.sellerShare}</dt>
-                                <dd className="m-0 font-semibold text-[#356319]">
-                                    {formatRupees(listing.sellerEarnings)}
-                                </dd>
-                            </div>
-                            <div className="flex justify-between gap-4">
-                                <dt>{text.rentanoraShare}</dt>
-                                <dd className="m-0 font-semibold">{formatRupees(listing.rentanoraShare)}</dd>
-                            </div>
-                        </dl>
-
-                        <p className="mt-3 mb-0 text-xs text-[#62554d]">{text.earningsNote}</p>
-                    </section>
-                )}
 
                 <p className="m-0 font-sans text-xs text-[#75675c]">
                     {text.listedOn(listedOn)}

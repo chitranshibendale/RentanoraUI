@@ -7,6 +7,10 @@ import {
 
 const RENTAL_PERIOD = `${RENTAL_PERIOD_DAYS} days`;
 const RENTAL = `${RENTAL_PERIOD_DAYS}-day rental`;
+const EXAMPLE_ORIGINAL_PRICE = 3500;
+const EXAMPLE_RENT = Math.round(EXAMPLE_ORIGINAL_PRICE * RENT_PRICE_PERCENT_OF_ORIGINAL / 100);
+const EXAMPLE_SELLER_SHARE = Math.round(EXAMPLE_RENT * SELLER_SHARE_PERCENT / 100);
+const rupees = amount => `₹${amount.toLocaleString('en-IN')}`;
 
 const userDisplayStrings = {
     brand: {
@@ -44,13 +48,24 @@ const userDisplayStrings = {
         rentalPeriod: ` for ${RENTAL_PERIOD}`,
         customerPays: 'Customers pay',
         earningsToggle: 'How you earn',
-        earningsTitle: 'Your earnings per rental',
-        earningsExplanation: (price, originalPrice) =>
-            `Customers pay ${price} for a ${RENTAL}, which is ` +
-            `${RENT_PRICE_PERCENT_OF_ORIGINAL}% of your original price (${originalPrice}).`,
-        sellerShare: `You earn (${SELLER_SHARE_PERCENT}%)`,
-        rentanoraShare: `Rentanora (${RENTANORA_SHARE_PERCENT}%)`,
-        earningsNote: 'Rentanora’s share covers running the marketplace and finding renters for your item.',
+        earningsTitle: 'How you earn from rentals',
+        earningsSteps: [
+            {
+                value: `${RENT_PRICE_PERCENT_OF_ORIGINAL}%`,
+                label: `Customers pay ${RENT_PRICE_PERCENT_OF_ORIGINAL}% of your item’s original price for a ${RENTAL}.`,
+            },
+            {
+                value: `${SELLER_SHARE_PERCENT}%`,
+                label: `You earn ${SELLER_SHARE_PERCENT}% of every rental.`,
+            },
+            {
+                value: `${RENTANORA_SHARE_PERCENT}%`,
+                label: `Rentanora keeps ${RENTANORA_SHARE_PERCENT}% for running the marketplace and finding renters.`,
+            },
+        ],
+        earningsExample:
+            `Example: an outfit bought for ${rupees(EXAMPLE_ORIGINAL_PRICE)} rents for ${rupees(EXAMPLE_RENT)}. ` +
+            `You earn ${rupees(EXAMPLE_SELLER_SHARE)} and Rentanora keeps ${rupees(EXAMPLE_RENT - EXAMPLE_SELLER_SHARE)}.`,
         listedOn: date => `Listed ${date}`,
         photoAlt: title => `Photo of ${title}`,
         categories: {
