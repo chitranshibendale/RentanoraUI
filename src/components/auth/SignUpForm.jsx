@@ -83,7 +83,7 @@ function isSessionError(error) {
         error?.status === HTTP_STATUS.FORBIDDEN;
 }
 
-const EMAIL_VERIFICATION_ENABLED = false;
+const EMAIL_VERIFICATION_ENABLED = true;
 const PHONE_VERIFICATION_ENABLED = false;
 
 function createVerificationState() {
