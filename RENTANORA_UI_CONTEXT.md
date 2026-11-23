@@ -2,24 +2,30 @@
 
 Last updated: 2026-11-24 (IST, UTC+05:30)
 
-## CURRENT STATUS (2026-11-18) — read before the history below
+## CURRENT STATUS (2026-11-24) — read this first; older sections below are history
 
-**Working mode now (user, 2026-11-18; supersedes older "user pastes the code" rules below):** the assistant edits, lints (`npm run lint`), builds (`npm run build`), checks pages in the browser preview (`ui-preview`, vite preview on 4173; API calls can be stubbed in the local tab only) and commits/pushes itself; small focused commits with descriptive bodies. **Pushing to `main` deploys to production** (GitHub Actions → S3 + CloudFront invalidation, live within ~1 minute). Reuse components; text in `userDisplayStrings`; icons in `MarketplaceIcon`.
+**Working mode (user):** the assistant edits, lints (`npm run lint`), builds (`npm run build`), checks pages in the browser, then commits and pushes itself in small commits with descriptive bodies. **Pushing to `main` deploys to production** (GitHub Actions → S3 + CloudFront, live within ~1 minute). Reuse components; UI text in `userDisplayStrings`; icons in `MarketplaceIcon`; no unnecessary comments; no unit tests for now. **Update this file (this CURRENT STATUS section and the Recent change log) after every change, and commit it.**
 
-**Listing features (all live):**
-- `/list-item` (`pages/ListItem.jsx`): public form; signed-out submit saves a draft and goes to sign-in; signed-in submit → `listingService.uploadListingPhotos` (presigned PUT straight to S3) → `createListing` → success message with "View my listings". Prices in paise, max 7 digits; `timesUsed`; brand ≤ 60. Verified with a real listing.
-- `/my-listings` (`pages/MyListings.jsx` + `components/myListings/SellerListingCard.jsx`): seller's listings, newest first, thumbnail from `/images/<id>/thumb.webp`, status badges In review/Live/Paused/Sold/Removed; signed-out → sign-in and back.
-- `/browse`, `/browse?category=clothing` (`pages/Browse.jsx`): live ACTIVE **rent** listings from `GET /api/listings?category=CLOTHING` (via `BROWSE_API_CATEGORIES`) rendered with `ClothingCard` (medium photo, size, price/day); hard-coded sample data removed.
-- Header (signed in): **My Listings → List an Item → Sign Out**; signed out: Sign In → List an Item.
-- Services: `services/listingService.js` (`uploadListingPhotos`, `createListing`, `getMyListings`, `getLiveListings`); `apiConstants` (`LISTING_API_PATHS`, `listingImageUrl`, `LISTING_IMAGE_SIZES`, `PAISE_PER_RUPEE`).
+**Responsive rule (user, 2026-11-24): every UI change must work on phone, tablet and laptop/desktop.** Before pushing, check at least **375 px (phone), 768 px (tablet) and 1280–1440 px (laptop/desktop)**: no horizontal scrolling, no wrapped or cramped header or buttons, readable text, and layouts that stack sensibly. Check signed-in and signed-out states where the UI differs. (The phone header was found distorted while desktop looked fine; that must not happen again.)
 
-- `/listing/:listingId` (`pages/ListingDetails.jsx`, 2026-11-18, `864f8f7`): opened from browse cards; `GET /api/listings/{id}`; `PhotoGallery` (large photo + thumbnails), badges, title, brand, price/day, struck original price, **Rent now / Buy now** → `/checkout/:listingId`, `DetailRows` for Item details and Usage and condition (labels via `utils/listingLabels.js`). `getListing()` returns null for 404 **and for non-JSON responses**, because CloudFront rewrites API 404s into `index.html` (200).
-- `/checkout/:listingId` (`pages/Checkout.jsx`, `018f20c`, `5b75ea6`): sign-in required; order summary with Rent per day + **Security deposit** (rent listings) or sale price, then **"Place your order with the owner" → "Contact owner on WhatsApp"** (`urls.whatsapp` + prefilled message: item, rent/buy, price, deposit, listing link; opens in a new tab). **User decision 2026-11-18: no payment gateway for now** (Razorpay etc. have fees/setup costs); orders are handled on WhatsApp.
-- Deposit rule (user): **security deposit = daily rent ÷ 2** for every rent listing (`utils/pricing.js` `securityDeposit`); shown on the details page and checkout; sale items have no deposit. **Wording (user, `5b2045a`): always "Security deposit (fully refundable)" (details, checkout, WhatsApp message); never tell customers how it is calculated.**
-- SEO: `DYNAMIC_PAGE_SEO` prefix entries for `/listing/` and `/checkout/` (not indexed).
-- Header (latest, `04be0cd`): My Listings · List an Item · Sign In/Sign Out for everyone, all outlined; `index.css` button rule moved into `@layer base` (`7a470b8`) so Tailwind classes style buttons.
+**How to test locally:** the workspace config `CB_Rentanora/.claude/launch.json` has `ui-preview` (vite preview, 4173) and `ui-dev` (vite dev, 5179). The local server can't reach the API, so to test signed-in or data pages in `ui-dev`, mount the component with MemoryRouter + AuthProvider, a dummy token via `tokenStore.setAccessToken`, and a mocked `window.fetch`. Import React/router deps with the dev server's `?v=` hash, or the router context breaks. Listing photos only load on the live site.
 
-**Known gaps:** payments (provider, rental dates) not built; no admin/approval UI; Home page still has static marketing content; sell listings are not shown anywhere public yet (future "Buy" side); signup emails only reach SES-verified addresses until SES production access is granted.
+**Header:** below `lg`, logo + ☰ for everyone; `components/HeaderMenu.jsx` opens a side panel. Signed out it holds the page links + List an Item + Sign In; signed in it holds avatar/name/email, page links, Your details (from `/api/auth/me`, never the password), My Listings, List an Item, Sign Out. At `lg`+: inline page links (Home, About Us, How It Works, Earn with Rentanora, Influencer Program); signed out shows List an Item + Sign In; signed in shows only the initials circle, which opens the same panel without page links.
+
+**Pages (all live):**
+- `/` Home: hero "Shop looks you'll love. / Rent what you need. / Share what you own." (hero image `rental-hero.webp` must stay). `HomeShopActions` tiles: Shop New → `/shop`, Rent → `/#categories`, List & Earn → `/earn`. `CompleteLookBanner` (picture `complete-look.webp`) → `/shop`. Categories: Clothing & Accessories, Furniture, Electronics & Appliances (all clickable, no "coming soon"; Tools, Vehicles and Homes & Spaces removed). Owner section button → `/list-item`.
+- `/shop`: "Shop New" coming-soon placeholder (noindex). Plan: sell new curated complete outfits, as a set or piece by piece.
+- `/browse?category=…`: no category tabs. Clothing loads live ACTIVE rent listings (`ClothingCard` shows photo, title and price only). Other categories show "No listings available yet".
+- `/listing/:id`: gallery, badges, title, "₹X for 3 days", "Security deposit (fully refundable)" (from the API; hidden if not set), **Rent now** + **Request a Trial** side by side (yellow: border #b8860b, fill #fdf3d1; WhatsApp with item title and link, no name; signed out → sign in), Item details. The original price and usage/condition are never shown (the API doesn't send them).
+- `/checkout/:id`: sign-in required; "Rent (3 days)", deposit, WhatsApp order (no payment gateway by user decision).
+- `/list-item`: rent asks only for the **original price** (note: customers pay 20% for a 3-day rental, the seller earns 70%); the UI sends price = 20% of original. Sale keeps "Selling Price". Categories: Clothing (supported); Furniture, Electronics, Appliances, Other (coming soon). Outfit types: Bridal, Pre-bridal (haldi, mehendi, sangeet), Party & occasion.
+- `/my-listings`: one "How you earn" button/panel (20% / 70% / 30% + example); cards show "Customers pay ₹X for 3 days" (`customerPrice` from the API).
+- `/influencer-program`: creator pitch, open to everyone; WhatsApp join button.
+- Sign-up: **email verification required** (SES in production); phone is format-checked only (`PHONE_VERIFICATION_ENABLED = false`) until SMS leaves the sandbox.
+
+**Pricing rules (backend is the source of truth):** all amounts are **whole rupees** (not paise). Rent shown to customers = **20% of the original price** for a **3-day** rental. The deposit is `pricing.deposit`, **set by Rentanora by hand in DynamoDB**. Split: seller **70%**, Rentanora **30%**. Display constants are in `constants/listItemOptions.js` (`RENTAL_PERIOD_DAYS`, `RENT_PRICE_PERCENT_OF_ORIGINAL`, `SELLER_SHARE_PERCENT`, `RENTANORA_SHARE_PERCENT`).
+
+**Known gaps:** no payments, no rental dates or availability, no admin approval UI (status and deposit are edited in DynamoDB), shop not built, SMS verification pending AWS, payouts (70/30) not built.
 
 ## Purpose and maintenance
 - For new or changed public pages, review and update SEO metadata, canonical URLs, indexing directives, and the sitemap as appropriate; verify deployed behavior.
@@ -33,7 +39,7 @@ After every change the user reports as done ("next", "nxt", "done", a pasted out
 
 ## Product and scope
 
-Rentanora is a general rental marketplace intended for clothing, furniture, electronics and appliances, tools, vehicles, homes and spaces. Selling is also envisioned. Availability differs from vision: the UI marks only Clothing & Accessories as launched; five other categories are coming soon. Its clothing catalog is local example data, not evidence of real availability or working bookings. Browse copy explicitly identifies example listings. Listing, buying, selling, online checkout and booking are not established as functional by this UI; the Earn page marks rent/sell coming soon.
+*(Historical; see CURRENT STATUS for today's scope.)* Rentanora is a general rental marketplace intended for clothing, furniture, electronics and appliances, tools, vehicles, homes and spaces. Selling is also envisioned. Availability differs from vision: the UI marks only Clothing & Accessories as launched; five other categories are coming soon. Its clothing catalog is local example data, not evidence of real availability or working bookings. Browse copy explicitly identifies example listings. Listing, buying, selling, online checkout and booking are not established as functional by this UI; the Earn page marks rent/sell coming soon.
 
 ## Locations
 
@@ -43,6 +49,8 @@ Rentanora is a general rental marketplace intended for clothing, furniture, elec
 - Backend context: `/Users/chitranshibendale/Desktop/CB_Rentanora/RentanoraBackend/RENTANORA_CONTEXT.md` — file existence confirmed 2026-11-12; consult it for backend details.
 
 ## Working preferences
+
+*(Superseded where it conflicts with CURRENT STATUS: the assistant now edits, commits and pushes itself.)*
 
 - Do not edit application code without explicit authorization. When the user edits, supply copy-paste code and full absolute paths, and specify exactly what to replace. One logical step at a time and wait for “next,” unless the user requests multiple steps; group related changes when necessary to keep the project buildable.
 - Organize new feature-related components/services in feature folders. Keep reusable display strings and configuration in constants/config files. Use explicit imports, no wildcards.
