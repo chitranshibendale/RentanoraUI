@@ -35,20 +35,12 @@ export default function TrialRequest({ listing }) {
         <section
             aria-labelledby="trial-request-title"
             className="
-                relative grid justify-items-center gap-3 overflow-hidden rounded-3xl
+                grid justify-items-center gap-3 rounded-3xl
                 border border-solid border-[#f1cfd2]
                 bg-linear-to-br from-[#fdeeee] via-[#fbe7e8] to-[#fdf3f1]
                 px-6 py-7 text-center
             "
         >
-            <span
-                aria-hidden="true"
-                className="absolute top-6 right-8 flex rotate-12 gap-1.5"
-            >
-                <span className="block h-4 w-0.5 rounded-full bg-[#e07a86]" />
-                <span className="block h-4 w-0.5 -rotate-45 rounded-full bg-[#e07a86]" />
-            </span>
-
             <MarketplaceIcon name="hanger" className="h-11 w-11 text-[#570b24]" />
 
             <h2
