@@ -8,8 +8,8 @@ import urls, { listingDetailsUrl } from '../../constants/urls.js';
 import { fullName } from '../../utils/userName.js';
 
 const buttonClass = `
-    inline-flex items-center justify-center gap-2 rounded-xl border-0
-    bg-[#6e1a1a] px-6 py-3 font-sans text-base font-semibold text-white
+    inline-flex min-w-[60%] items-center justify-center gap-3 rounded-full border-0
+    bg-[#6e1a1a] px-8 py-3.5 font-sans text-lg font-semibold text-white
     no-underline transition-colors hover:bg-[#570b24]
 `;
 
@@ -36,21 +36,18 @@ export default function TrialRequest({ listing }) {
             aria-labelledby="trial-request-title"
             className="
                 grid justify-items-center gap-3 rounded-3xl
-                border border-solid border-[#f1cfd2]
-                bg-linear-to-br from-[#fdeeee] via-[#fbe7e8] to-[#fdf3f1]
-                px-6 py-7 text-center
+                border-2 border-solid border-[#f2c4c4] bg-[#fcecea]
+                px-6 py-8 text-center
             "
         >
-            <MarketplaceIcon name="hanger" className="h-11 w-11 text-[#570b24]" />
-
             <h2
                 id="trial-request-title"
-                className="m-0 text-[clamp(1.6rem,2.6vw,2.1rem)] font-semibold leading-tight text-[#570b24]"
+                className="m-0 text-[clamp(1.8rem,3vw,2.4rem)] font-semibold leading-tight text-[#6e1a1a]"
             >
                 {text.title}
             </h2>
 
-            <p className="m-0 max-w-md font-sans text-base leading-relaxed text-[#30251f]">
+            <p className="m-0 max-w-md font-sans text-lg leading-snug text-[#30251f]">
                 {text.description}
             </p>
 
@@ -59,7 +56,7 @@ export default function TrialRequest({ listing }) {
                     href={whatsappUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className={`${buttonClass} mt-2`}
+                    className={`${buttonClass} mt-3`}
                 >
                     {text.button}
                     <MarketplaceIcon name="arrow" className="h-5 w-5" />
@@ -68,7 +65,7 @@ export default function TrialRequest({ listing }) {
                 <Link
                     to={urls.signIn}
                     state={{ from: listingPath }}
-                    className={`${buttonClass} mt-2`}
+                    className={`${buttonClass} mt-3`}
                 >
                     {text.button}
                     <MarketplaceIcon name="arrow" className="h-5 w-5" />
