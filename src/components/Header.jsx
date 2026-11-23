@@ -126,40 +126,18 @@ export default function Header() {
                         >
                             {text.checkingSession}
                         </span>
-                    ) : user && (
+                    ) : !user && (
                         <Link
-                            to={urls.myListings}
-                            className={`${authClass} hidden sm:inline-flex`}
+                            to={urls.listItem}
+                            className={`${authClass} inline-flex gap-2`}
                         >
-                            {text.myListings}
+                            <MarketplaceIcon
+                                name="plus"
+                                className="h-4 w-4"
+                            />
+
+                            {text.listItem}
                         </Link>
-                    )}
-
-                    <Link
-                        to={urls.listItem}
-                        className={`${authClass} gap-2 ${user ? 'hidden sm:inline-flex' : 'inline-flex'}`}
-                    >
-                        <MarketplaceIcon
-                            name="plus"
-                            className="h-4 w-4"
-                        />
-
-                        {text.listItem}
-                    </Link>
-
-                    {!isLoading && user && (
-                        <button
-                            type="button"
-                            onClick={handleLogout}
-                            disabled={isSigningOut}
-                            className={`${authClass} hidden sm:inline-flex`}
-                        >
-                            {
-                                isSigningOut
-                                    ? text.signingOut
-                                    : text.signOut
-                            }
-                        </button>
                     )}
 
                     {!isLoading && user && (

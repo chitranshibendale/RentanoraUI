@@ -83,7 +83,9 @@ export default function AccountMenu({ user, onSignOut, isSigningOut }) {
                 onClick={() => setIsOpen(true)}
                 className="
                     inline-flex cursor-pointer items-center justify-center
-                    border-0 bg-transparent p-0
+                    rounded-full border-0 bg-transparent p-0
+                    focus-visible:outline-2 focus-visible:outline-offset-2
+                    focus-visible:outline-[#570b24]
                 "
             >
                 <Avatar user={user} className="hidden h-11 w-11 text-base sm:flex" />

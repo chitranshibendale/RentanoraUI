@@ -11,7 +11,7 @@ export const PAGE_SEO = {
     [urls.home]: {
         title: 'Rentanora | Affordable Rentals for Everyday Living',
         description:
-            'Explore affordable rentals for furniture, electronics, appliances, homes, clothing, tools and vehicles. Rent what you need or list your items on Rentanora.',
+            'Explore affordable rentals for clothing, furniture, electronics, appliances and homes. Rent what you need or list your items on Rentanora.',
         indexable: true,
     },
 

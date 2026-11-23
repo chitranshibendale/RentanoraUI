@@ -99,7 +99,7 @@ const userDisplayStrings = {
         titleSecondLine: 'Rent what you need.',
         titleThirdLine: 'Share what you own.',
         subtitle:
-            'A complete marketplace for fashion, furniture, electronics, appliances, homes, tools and vehicles.',
+            'A complete marketplace for fashion, furniture, electronics, appliances and homes.',
 
         heroImageAlt:
             'An armchair, side table and camera representing everyday rentals',
@@ -146,18 +146,6 @@ const userDisplayStrings = {
                 id: 'homes-spaces',
                 title: 'Homes & Spaces',
                 imageAlt: 'A bright furnished apartment',
-                isLaunched: false,
-            },
-            {
-                id: 'tools-equipment',
-                title: 'Tools & Equipment',
-                imageAlt: 'A drill, toolbox and ladder',
-                isLaunched: false,
-            },
-            {
-                id: 'vehicles',
-                title: 'Vehicles',
-                imageAlt: 'A bicycle and scooter',
                 isLaunched: false,
             },
         ],
@@ -210,7 +198,7 @@ const userDisplayStrings = {
                 id: 'available-categories',
                 question: 'What can I rent on Rentanora?',
                 answer:
-                    'Clothing & Accessories is currently open for browsing. Furniture, Electronics & Appliances, Homes & Spaces, Tools & Equipment, and Vehicles are coming soon.',
+                    'Clothing & Accessories is currently open for browsing. Furniture, Electronics & Appliances, and Homes & Spaces are coming soon.',
             },
             {
                 id: 'rental-availability',

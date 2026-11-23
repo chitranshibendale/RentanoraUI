@@ -8,8 +8,6 @@ import clothingImage from '../assets/categories/clothing.webp';
 import furnitureImage from '../assets/categories/furniture.webp';
 import electronicsAppliancesImage from '../assets/categories/electronics-appliances.webp';
 import homesSpacesImage from '../assets/categories/homes-spaces.webp';
-import toolsEquipmentImage from '../assets/categories/tools-equipment.webp';
-import vehiclesImage from '../assets/categories/vehicles.webp';
 
 export const homeImages = {
     hero: heroImage,
@@ -20,8 +18,6 @@ const categoryImages = {
     furniture: furnitureImage,
     'electronics-appliances': electronicsAppliancesImage,
     'homes-spaces': homesSpacesImage,
-    'tools-equipment': toolsEquipmentImage,
-    vehicles: vehiclesImage,
 };
 
 export const rentalCategories =
