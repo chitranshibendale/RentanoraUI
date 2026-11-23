@@ -127,16 +127,14 @@ export default function ListingDetails() {
                 )}
 
                 {loadState === LOAD_STATE.LOADED && (
-                    <div className="mt-6 grid items-start gap-8 lg:grid-cols-[1.05fr_1fr] lg:gap-x-12">
-                        <div className="lg:col-start-1 lg:row-start-1">
-                            <PhotoGallery
-                                key={listing.listingId}
-                                title={listing.title}
-                                imageIds={listing.imageIds}
-                            />
-                        </div>
+                    <div className="mt-6 grid gap-8 lg:grid-cols-[1.05fr_1fr] lg:gap-12">
+                        <PhotoGallery
+                            key={listing.listingId}
+                            title={listing.title}
+                            imageIds={listing.imageIds}
+                        />
 
-                        <div className="grid content-start gap-6 lg:col-start-2 lg:row-span-2 lg:row-start-1">
+                        <div className="grid content-start gap-6">
                             <div>
                                 <div className="mb-3 flex flex-wrap gap-2 font-sans text-xs font-semibold">
                                     <span className="rounded-full bg-[#e8f1dc] px-3 py-1 text-[#356319]">
@@ -182,9 +180,7 @@ export default function ListingDetails() {
                             </Link>
 
                             <DetailRows title={text.itemDetails} rows={itemRows(text, listing.details)} />
-                        </div>
 
-                        <div className="lg:col-start-1 lg:row-start-2">
                             <TrialRequest listing={listing} />
                         </div>
                     </div>

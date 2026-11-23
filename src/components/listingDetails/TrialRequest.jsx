@@ -42,7 +42,7 @@ export default function TrialRequest({ listing }) {
         >
             <h2
                 id="trial-request-title"
-                className="m-0 text-[clamp(1.8rem,3vw,2.4rem)] font-semibold leading-tight text-[#6e1a1a]"
+                className="m-0 text-2xl font-semibold leading-tight text-[#6e1a1a]"
             >
                 {text.title}
             </h2>
