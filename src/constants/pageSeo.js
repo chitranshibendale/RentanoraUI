@@ -36,6 +36,12 @@ export const PAGE_SEO = {
         indexable: true,
     },
 
+    [urls.privacy]: {
+        title: 'Privacy Policy | Rentanora',
+        description: 'How Rentanora collects, uses and protects your personal data.',
+        indexable: true,
+    },
+
     [urls.shop]: {
         title: 'Shop New | Rentanora',
         description:

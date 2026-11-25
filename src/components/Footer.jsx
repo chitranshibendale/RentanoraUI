@@ -29,7 +29,7 @@ export default function Footer({ links = {} }) {
     ];
 
     const policyLinks = [
-        { key: 'privacy', label: text.privacy },
+        { key: 'privacy', label: text.privacy, to: urls.privacy },
         { key: 'terms', label: text.terms },
         { key: 'rentalPolicy', label: text.rentalPolicy },
         { key: 'sellerPolicy', label: text.sellerPolicy },
@@ -127,11 +127,15 @@ export default function Footer({ links = {} }) {
                 <p>{text.copyright(new Date().getFullYear())}</p>
 
                 <ul className="footer-policy-list">
-                    {policyLinks.map(({ key, label }) => (
+                    {policyLinks.map(({ key, label, to }) => (
                         <li key={key}>
-                            <FooterLink href={links[key]}>
-                                {label}
-                            </FooterLink>
+                            {to ? (
+                                <Link to={to}>{label}</Link>
+                            ) : (
+                                <FooterLink href={links[key]}>
+                                    {label}
+                                </FooterLink>
+                            )}
                         </li>
                     ))}
                 </ul>

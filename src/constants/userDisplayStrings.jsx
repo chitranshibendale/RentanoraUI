@@ -267,6 +267,81 @@ const userDisplayStrings = {
         sellerPolicy: 'Seller Policy',
         copyright: year => `© ${year} Rentanora. All rights reserved.`,
     },
+    privacy: {
+        title: 'Privacy Policy',
+        updated: 'Last updated: 26 November 2026',
+        intro:
+            'Rentanora (“we”, “us”) runs rentanora.com, a marketplace where people rent and list clothing and other ' +
+            'items. This policy explains what personal data we collect, why we collect it and the choices you have. ' +
+            'It is written to follow India’s Digital Personal Data Protection Act, 2023.',
+        sections: [
+            {
+                title: 'Information we collect',
+                items: [
+                    'Account details you give us: your name, email address, phone number, city, state, country and pincode. ' +
+                    'Your password is stored only in a secure, one-way encrypted form; nobody at Rentanora can see it.',
+                    'If you sign in with Google: the name and email address on your Google account.',
+                    'Listings you create: item details, prices and photos.',
+                    'Messages you send us on WhatsApp, for example about orders, trials or the influencer programme.',
+                    'Basic technical data, such as IP address and browser type, needed to run and secure the site. We keep ' +
+                    'your sign-in session in your browser’s storage. We do not use advertising cookies or trackers.',
+                ],
+            },
+            {
+                title: 'How we use it',
+                items: [
+                    'To create and secure your account and verify your email address.',
+                    'To publish your listings and handle rentals, trials and purchases.',
+                    'To contact you about your account, orders and listings.',
+                    'To prevent fraud and misuse, and to meet our legal obligations.',
+                ],
+                note: 'We do not sell your personal data.',
+            },
+            {
+                title: 'What other people can see',
+                text:
+                    'Published listings show the item’s title, photos, details and price. Your name, email address, phone ' +
+                    'number and address are not shown on listings.',
+            },
+            {
+                title: 'Who we share it with',
+                text:
+                    'Only with services that run Rentanora on our behalf: Amazon Web Services (hosting, storage, sign-in and ' +
+                    'emails), Google (if you choose Google sign-in) and WhatsApp (when you message us). We may also share ' +
+                    'data when the law requires it.',
+            },
+            {
+                title: 'Where it is stored and how it is protected',
+                text:
+                    'Your data is stored with Amazon Web Services in the United States. It is encrypted in transit (HTTPS) ' +
+                    'and access is restricted to what is needed to run the service.',
+            },
+            {
+                title: 'How long we keep it',
+                text:
+                    'We keep your data while your account is active. If you ask us to delete your account, we delete or ' +
+                    'anonymise your personal data within a reasonable time, unless the law requires us to keep it.',
+            },
+            {
+                title: 'Your rights',
+                text:
+                    'You can ask to access, correct or delete your personal data, withdraw your consent, nominate someone ' +
+                    'to act for you, or raise a complaint. Contact us using the details below.',
+            },
+            {
+                title: 'Children',
+                text: 'Rentanora is meant for people aged 18 and over.',
+            },
+            {
+                title: 'Changes to this policy',
+                text: 'If we change this policy, we will update this page and the date at the top.',
+            },
+            {
+                title: 'Contact and grievance officer',
+                text: 'Chitranshi Bendale, Founder, Rentanora. Email: chitranshibendale@rentanora.com',
+            },
+        ],
+    },
     backendStatus: {
         checking: 'Checking backend connection…',
         connected: 'Backend connected successfully.',
