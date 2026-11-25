@@ -95,7 +95,7 @@ function createVerificationState() {
     };
 }
 
-export default function SignUpForm({ onSignIn }) {
+export default function SignUpForm({ onSignIn, socialSignIn }) {
     const text = userDisplayStrings.signUp;
 
     const { login } = useAuth();
@@ -523,6 +523,8 @@ export default function SignUpForm({ onSignIn }) {
             >
                 {text.title}
             </h2>
+
+            {socialSignIn}
 
             <form
                 onSubmit={handleSubmit}
