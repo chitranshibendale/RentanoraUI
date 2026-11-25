@@ -1,8 +1,10 @@
 # Rentanora UI — project context
 
-Last updated: 2026-11-24 (IST, UTC+05:30)
+Last updated: 2026-11-26 (IST, UTC+05:30)
 
 ## CURRENT STATUS (2026-11-24) — read this first; older sections below are history
+
+**PR review workflow (user, 2026-11-26) — overrides "commit and push to main" below:** every change (code, infrastructure, context files) is made on a new branch (`feat/…`, `fix/…`, `docs/…`), committed in small described commits, pushed, and opened as a **pull request**. **The user reviews and merges; the assistant never pushes or merges to `main`.** Merging to `main` deploys the UI and backend automatically; the proxy is deployed by the assistant (sam) only after the user has merged, from updated `main`. Without the GitHub CLI, PRs are opened via `https://github.com/chitranshibendale/<repo>/compare/main...<branch>?expand=1`. The repos are private on the free plan, so GitHub does not enforce this; it is a working rule.
 
 **Working mode (user):** the assistant edits, lints (`npm run lint`), builds (`npm run build`), checks pages in the browser, then commits and pushes itself in small commits with descriptive bodies. **Pushing to `main` deploys to production** (GitHub Actions → S3 + CloudFront, live within ~1 minute). Reuse components; UI text in `userDisplayStrings`; icons in `MarketplaceIcon`; no unnecessary comments; no unit tests for now. **Update this file (this CURRENT STATUS section and the Recent change log) after every change, and commit it.**
 
