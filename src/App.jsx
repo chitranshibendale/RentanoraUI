@@ -19,6 +19,7 @@ import AuthPage from './pages/AuthPage.jsx';
 import Earn from './pages/Earn.jsx';
 import InfluencerProgram from './pages/InfluencerProgram.jsx';
 import Shop from './pages/Shop.jsx';
+import AuthCallback from './pages/AuthCallback.jsx';
 import PrivacyPolicy from './pages/PrivacyPolicy.jsx';
 
 import urls from './constants/urls.js';
@@ -102,6 +103,11 @@ export default function App() {
                     <Route
                         path={urls.shop}
                         element={<Shop />}
+                    />
+
+                    <Route
+                        path={urls.authCallback}
+                        element={<AuthCallback />}
                     />
 
                     <Route
