@@ -3,6 +3,7 @@ const urls = {
     about: '/about',
     signIn: '/signin',
     signUp: '/signup',
+    authCallback: '/auth/callback',
     howItWorks: '/how-it-works',
     browse: '/browse',
     shop: '/shop',

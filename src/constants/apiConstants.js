@@ -56,6 +56,13 @@ export const API_CREDENTIALS_MODE = 'omit';
 export const API_ERROR_PREFIX = 'API request failed:';
 export const PHOTO_UPLOAD_ERROR_PREFIX = 'Photo upload failed:';
 export const AUTH_STORAGE_KEY = 'rentanora.auth';
+export const COGNITO_OAUTH = Object.freeze({
+    DOMAIN: 'https://us-east-1tnco83hfo.auth.us-east-1.amazoncognito.com',
+    CLIENT_ID: '5ulu6p23a5nnfmnbk7measv53t',
+    GOOGLE_PROVIDER: 'Google',
+    SCOPES: 'openid email profile aws.cognito.signin.user.admin',
+    PENDING_KEY: 'rentanora.oauth',
+});
 
 export const AUTH_ERROR_MESSAGES = Object.freeze({
     INVALID_LOGIN_RESPONSE:

@@ -106,6 +106,10 @@ export const PAGE_SEO = {
  */
 export const DYNAMIC_PAGE_SEO = [
     {
+        prefix: '/auth/callback',
+        seo: { title: 'Signing in | Rentanora', description: 'Finishing sign-in to Rentanora.', indexable: false },
+    },
+    {
         prefix: '/listing/',
         seo: {
             title: 'Listing details | Rentanora',

@@ -39,6 +39,15 @@ const userDisplayStrings = {
         rentButton: 'Explore rentals',
         homeButton: 'Back to home',
     },
+    googleSignIn: {
+        button: 'Continue with Google',
+        redirecting: 'Opening Google…',
+        or: 'or',
+        signingIn: 'Signing you in…',
+        failedTitle: 'Google sign-in didn’t finish',
+        failedText: 'Please try again, or sign in with your email and password.',
+        backToSignIn: 'Back to sign in',
+    },
     account: {
         openMenu: 'Open menu',
         closeMenu: 'Close menu',
