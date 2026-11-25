@@ -19,6 +19,7 @@ export default function AuthCallback() {
 
         completeGoogleSignIn(new URLSearchParams(window.location.search))
             .then(async returnTo => {
+                if (!returnTo) return;
                 await refreshUser();
                 navigate(returnTo, { replace: true });
             })

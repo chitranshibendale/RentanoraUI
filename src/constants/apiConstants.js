@@ -62,6 +62,7 @@ export const COGNITO_OAUTH = Object.freeze({
     GOOGLE_PROVIDER: 'Google',
     SCOPES: 'openid email profile aws.cognito.signin.user.admin',
     PENDING_KEY: 'rentanora.oauth',
+    ACCOUNT_LINKED: 'ACCOUNT_LINKED',
 });
 
 export const AUTH_ERROR_MESSAGES = Object.freeze({

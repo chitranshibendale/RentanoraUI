@@ -22,10 +22,10 @@ function redirectUri() {
     return `${window.location.origin}${urls.authCallback}`;
 }
 
-export async function startGoogleSignIn(returnTo) {
+export async function startGoogleSignIn(returnTo, isRetry = false) {
     const verifier = randomString(48);
     const state = randomString(24);
-    sessionStorage.setItem(COGNITO_OAUTH.PENDING_KEY, JSON.stringify({ verifier, state, returnTo }));
+    sessionStorage.setItem(COGNITO_OAUTH.PENDING_KEY, JSON.stringify({ verifier, state, returnTo, isRetry }));
 
     const params = new URLSearchParams({
         identity_provider: COGNITO_OAUTH.GOOGLE_PROVIDER,
@@ -44,6 +44,12 @@ export async function startGoogleSignIn(returnTo) {
 export async function completeGoogleSignIn(searchParams) {
     const pending = JSON.parse(sessionStorage.getItem(COGNITO_OAUTH.PENDING_KEY) ?? 'null');
     sessionStorage.removeItem(COGNITO_OAUTH.PENDING_KEY);
+
+    const accountLinked = searchParams.get('error_description')?.includes(COGNITO_OAUTH.ACCOUNT_LINKED);
+    if (pending && !pending.isRetry && accountLinked && searchParams.get('state') === pending.state) {
+        await startGoogleSignIn(pending.returnTo, true);
+        return null;
+    }
 
     const code = searchParams.get('code');
     if (!pending || !code || searchParams.get('state') !== pending.state) {
