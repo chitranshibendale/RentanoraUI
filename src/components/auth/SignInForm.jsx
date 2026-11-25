@@ -15,7 +15,7 @@ const inputClassName = `
     focus-visible:outline-[#570b24]
 `;
 
-export default function SignInForm({ onSignUp }) {
+export default function SignInForm({ onSignUp, socialSignIn }) {
     const text = userDisplayStrings.signIn;
     const { login } = useAuth();
 
@@ -77,6 +77,8 @@ export default function SignInForm({ onSignUp }) {
                     {text.subtitle}
                 </p>
             </div>
+
+            {socialSignIn}
 
             <form
                 onSubmit={handleSubmit}

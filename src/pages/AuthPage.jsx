@@ -7,6 +7,7 @@ import {
 
 import AuthLayout from '../components/auth/AuthLayout.jsx';
 import SignInForm from '../components/auth/SignInForm.jsx';
+import GoogleSignInButton from '../components/auth/GoogleSignInButton.jsx';
 
 import { useAuth } from '../context/AuthContext.jsx';
 import urls from '../constants/urls.js';
@@ -40,10 +41,16 @@ export default function AuthPage() {
         <AuthLayout>
             {showSignUp ? (
                 <Suspense fallback={null}>
-                    <SignUpForm onSignIn={() => openAuthMode('signin')} />
+                    <SignUpForm
+                        onSignIn={() => openAuthMode('signin')}
+                        socialSignIn={<GoogleSignInButton returnTo={returnTo} />}
+                    />
                 </Suspense>
             ) : (
-                <SignInForm onSignUp={() => openAuthMode('signup')} />
+                <SignInForm
+                    onSignUp={() => openAuthMode('signup')}
+                    socialSignIn={<GoogleSignInButton returnTo={returnTo} />}
+                />
             )}
         </AuthLayout>
     );
