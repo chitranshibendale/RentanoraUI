@@ -16,7 +16,11 @@ export default function GoogleSignInButton({ returnTo }) {
     }
 
     return (
-        <div className="mb-6 grid gap-5">
+        <div className="grid gap-5">
+            <p className={`m-0 flex items-center gap-3 font-sans text-xs uppercase tracking-wide text-[#8b7d72] ${dividerLine}`}>
+                {text.or}
+            </p>
+
             <button
                 type="button"
                 onClick={handleClick}
@@ -36,10 +40,6 @@ export default function GoogleSignInButton({ returnTo }) {
                 </svg>
                 {isRedirecting ? text.redirecting : text.button}
             </button>
-
-            <p className={`m-0 flex items-center gap-3 font-sans text-xs uppercase tracking-wide text-[#8b7d72] ${dividerLine}`}>
-                {text.or}
-            </p>
         </div>
     );
 }

@@ -78,8 +78,6 @@ export default function SignInForm({ onSignUp, socialSignIn }) {
                 </p>
             </div>
 
-            {socialSignIn}
-
             <form
                 onSubmit={handleSubmit}
                 aria-busy={isSubmitting}
@@ -201,6 +199,8 @@ export default function SignInForm({ onSignUp, socialSignIn }) {
                         text.submit
                     )}
                 </button>
+
+                {socialSignIn}
 
                 <p
                     className="
