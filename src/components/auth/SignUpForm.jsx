@@ -524,8 +524,6 @@ export default function SignUpForm({ onSignIn, socialSignIn }) {
                 {text.title}
             </h2>
 
-            {socialSignIn}
-
             <form
                 onSubmit={handleSubmit}
                 onChange={() => setSubmitMessage('')}
@@ -813,6 +811,8 @@ export default function SignUpForm({ onSignIn, socialSignIn }) {
                 >
                     {isSubmitting ? text.submitting : text.submit}
                 </button>
+
+                {socialSignIn}
 
                 <p
                     className="
