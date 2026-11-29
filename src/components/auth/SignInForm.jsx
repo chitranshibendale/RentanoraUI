@@ -15,7 +15,7 @@ const inputClassName = `
     focus-visible:outline-[#570b24]
 `;
 
-export default function SignInForm({ onSignUp, socialSignIn }) {
+export default function SignInForm({ onSignUp, onForgotPassword, notice, defaultEmail, socialSignIn }) {
     const text = userDisplayStrings.signIn;
     const { login } = useAuth();
 
@@ -78,6 +78,19 @@ export default function SignInForm({ onSignUp, socialSignIn }) {
                 </p>
             </div>
 
+            {notice && (
+                <p
+                    role="status"
+                    className="
+                        mt-0 mb-5 rounded-xl bg-[#e7f3e9]
+                        px-4 py-3 font-sans text-sm
+                        leading-relaxed text-[#24572f]
+                    "
+                >
+                    {notice}
+                </p>
+            )}
+
             <form
                 onSubmit={handleSubmit}
                 aria-busy={isSubmitting}
@@ -99,6 +112,7 @@ export default function SignInForm({ onSignUp, socialSignIn }) {
                         autoCapitalize="none"
                         spellCheck={false}
                         placeholder={text.emailPlaceholder}
+                        defaultValue={defaultEmail}
                         className={inputClassName}
                         readOnly={isSubmitting}
                         required
@@ -149,11 +163,13 @@ export default function SignInForm({ onSignUp, socialSignIn }) {
 
                 <button
                     type="button"
-                    disabled
+                    onClick={onForgotPassword}
+                    disabled={isSubmitting}
                     className="
-                        justify-self-end border-0 bg-transparent
-                        p-0 font-sans text-sm text-[#75675c]
-                        disabled:cursor-not-allowed
+                        justify-self-end cursor-pointer border-0 bg-transparent
+                        p-0 font-sans text-sm font-semibold text-[#570b24]
+                        underline-offset-4 hover:underline
+                        disabled:cursor-wait disabled:opacity-60
                     "
                 >
                     {text.forgotPassword}
