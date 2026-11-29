@@ -41,6 +41,15 @@ export async function startGoogleSignIn(returnTo, isRetry = false) {
     window.location.assign(`${COGNITO_OAUTH.DOMAIN}/oauth2/authorize?${params}`);
 }
 
+export function endCognitoSession() {
+    const params = new URLSearchParams({
+        client_id: COGNITO_OAUTH.CLIENT_ID,
+        logout_uri: `${window.location.origin}${urls.home}`,
+    });
+
+    window.location.assign(`${COGNITO_OAUTH.DOMAIN}/logout?${params}`);
+}
+
 export async function completeGoogleSignIn(searchParams) {
     const pending = JSON.parse(sessionStorage.getItem(COGNITO_OAUTH.PENDING_KEY) ?? 'null');
     sessionStorage.removeItem(COGNITO_OAUTH.PENDING_KEY);
