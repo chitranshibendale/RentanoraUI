@@ -7,6 +7,12 @@ export const AUTH_API_PATHS = Object.freeze({
     START_VERIFICATION: '/auth/verification/session',
     SEND_VERIFICATION_CODE: '/auth/verification/send-code',
     CONFIRM_VERIFICATION_CODE: '/auth/verification/confirm-code',
+    RESET_PASSWORD: '/auth/password/reset',
+});
+
+export const VERIFICATION_PURPOSE = Object.freeze({
+    SIGN_UP: 'sign-up',
+    PASSWORD_RESET: 'password-reset',
 });
 
 export const LISTING_API_PATHS = Object.freeze({

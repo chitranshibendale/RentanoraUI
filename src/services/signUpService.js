@@ -27,10 +27,10 @@ export function startVerification() {
     return postJson(AUTH_API_PATHS.START_VERIFICATION);
 }
 
-export function sendVerificationCode(sessionToken, channel, destination) {
+export function sendVerificationCode(sessionToken, channel, destination, purpose) {
     return postJson(
         AUTH_API_PATHS.SEND_VERIFICATION_CODE,
-        { channel, destination },
+        purpose ? { channel, destination, purpose } : { channel, destination },
         sessionToken,
     );
 }
@@ -45,4 +45,8 @@ export function confirmVerificationCode(sessionToken, channel, destination, code
 
 export function signUp(sessionToken, details) {
     return postJson(AUTH_API_PATHS.SIGN_UP, details, sessionToken);
+}
+
+export function resetPassword(sessionToken, email, newPassword) {
+    return postJson(AUTH_API_PATHS.RESET_PASSWORD, { email, newPassword }, sessionToken);
 }
