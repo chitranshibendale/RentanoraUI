@@ -6,6 +6,7 @@ import {
 } from '../constants/apiConstants.js';
 
 import { apiRequest } from './api.js';
+import { endCognitoSession } from './googleSignIn.js';
 
 import {
     clearAccessToken,
@@ -36,6 +37,7 @@ export async function signIn(email, password) {
 
 export async function signOut() {
     clearAccessToken();
+    endCognitoSession();
 }
 
 export async function getCurrentUser() {
